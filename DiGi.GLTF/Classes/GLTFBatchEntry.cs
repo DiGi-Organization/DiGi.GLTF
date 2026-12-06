@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 namespace DiGi.GLTF.Classes
 {
     /// <summary>
@@ -27,7 +29,37 @@ namespace DiGi.GLTF.Classes
             VertexCount = vertexCount;
             IndexStart = indexStart;
             IndexCount = indexCount;
+            Ranges = [new GLTFBatchRange(batchIndex, vertexStart, vertexCount, indexStart, indexCount, "mesh")];
         }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="GLTFBatchEntry"/> class for an object made of several parts.
+        /// <para>The batch, vertex and index members describe the first range, for consumers that read a single range.</para>
+        /// </summary>
+        /// <param name="reference">The unique reference identifying the source object.</param>
+        /// <param name="name">The display name of the source object.</param>
+        /// <param name="properties">The JSON string with the properties of the source object. This value can be null.</param>
+        /// <param name="ranges">The <see cref="GLTFBatchRange"/> parts of the object, in the order surface, line sets, point sets; at least one.</param>
+        public GLTFBatchEntry(string? reference, string? name, string? properties, List<GLTFBatchRange> ranges)
+        {
+            Reference = reference;
+            Name = name;
+            Properties = properties;
+            Ranges = ranges;
+
+            if (ranges.Count > 0)
+            {
+                GLTFBatchRange gLTFBatchRange = ranges[0];
+                BatchIndex = gLTFBatchRange.BatchIndex;
+                VertexStart = gLTFBatchRange.VertexStart;
+                VertexCount = gLTFBatchRange.VertexCount;
+                IndexStart = gLTFBatchRange.IndexStart;
+                IndexCount = gLTFBatchRange.IndexCount;
+            }
+        }
+
+        /// <summary> Gets the <see cref="GLTFBatchRange"/> parts of the object, in the order surface, line sets, point sets. </summary>
+        public List<GLTFBatchRange> Ranges { get; }
 
         /// <summary> Gets the index of the <see cref="GLTFBatch"/> containing the object geometry. </summary>
         public int BatchIndex { get; }

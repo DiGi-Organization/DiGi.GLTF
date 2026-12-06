@@ -70,6 +70,71 @@ The component\-wise minimum of the positions \(3 floats\)\.
 `max` [System\.Single](https://learn.microsoft.com/en-us/dotnet/api/system.single 'System\.Single')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
 
 The component\-wise maximum of the positions \(3 floats\)\.
+
+<a name='DiGi.GLTF.Classes.GLTFBatch.GLTFBatch(int,double,bool,float[],byte[],float[],int[],float[],float[])'></a>
+
+## GLTFBatch\(int, double, bool, float\[\], byte\[\], float\[\], int\[\], float\[\], float\[\]\) Constructor
+
+Initializes a new instance of the [GLTFBatch](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFBatch 'DiGi\.GLTF\.Classes\.GLTFBatch') class with the given glTF primitive mode\.
+
+```csharp
+public GLTFBatch(int mode, double pixelSize, bool blended, float[] positions, byte[] colors, float[] objectIds, int[] indexes, float[] min, float[] max);
+```
+#### Parameters
+
+<a name='DiGi.GLTF.Classes.GLTFBatch.GLTFBatch(int,double,bool,float[],byte[],float[],int[],float[],float[]).mode'></a>
+
+`mode` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The glTF primitive mode: 4 triangles, 1 lines, 0 points\.
+
+<a name='DiGi.GLTF.Classes.GLTFBatch.GLTFBatch(int,double,bool,float[],byte[],float[],int[],float[],float[]).pixelSize'></a>
+
+`pixelSize` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The line thickness or point size in screen pixels; [System\.Double\.NaN](https://learn.microsoft.com/en-us/dotnet/api/system.double.nan 'System\.Double\.NaN') for triangles or the viewer default\.
+
+<a name='DiGi.GLTF.Classes.GLTFBatch.GLTFBatch(int,double,bool,float[],byte[],float[],int[],float[],float[]).blended'></a>
+
+`blended` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+A value indicating whether the batch requires alpha blending \(any contained object is semi\-transparent\)\.
+
+<a name='DiGi.GLTF.Classes.GLTFBatch.GLTFBatch(int,double,bool,float[],byte[],float[],int[],float[],float[]).positions'></a>
+
+`positions` [System\.Single](https://learn.microsoft.com/en-us/dotnet/api/system.single 'System\.Single')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+The packed vertex positions \(3 floats per vertex\)\.
+
+<a name='DiGi.GLTF.Classes.GLTFBatch.GLTFBatch(int,double,bool,float[],byte[],float[],int[],float[],float[]).colors'></a>
+
+`colors` [System\.Byte](https://learn.microsoft.com/en-us/dotnet/api/system.byte 'System\.Byte')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+The packed vertex colors \(4 bytes RGBA per vertex, normalized\)\.
+
+<a name='DiGi.GLTF.Classes.GLTFBatch.GLTFBatch(int,double,bool,float[],byte[],float[],int[],float[],float[]).objectIds'></a>
+
+`objectIds` [System\.Single](https://learn.microsoft.com/en-us/dotnet/api/system.single 'System\.Single')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+The packed per\-vertex object identifiers \(1 float per vertex\) indexing the batch entry list\.
+
+<a name='DiGi.GLTF.Classes.GLTFBatch.GLTFBatch(int,double,bool,float[],byte[],float[],int[],float[],float[]).indexes'></a>
+
+`indexes` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+The packed indices \(3 per triangle, 2 per line segment, none for points\)\.
+
+<a name='DiGi.GLTF.Classes.GLTFBatch.GLTFBatch(int,double,bool,float[],byte[],float[],int[],float[],float[]).min'></a>
+
+`min` [System\.Single](https://learn.microsoft.com/en-us/dotnet/api/system.single 'System\.Single')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+The component\-wise minimum of the positions \(3 floats\)\.
+
+<a name='DiGi.GLTF.Classes.GLTFBatch.GLTFBatch(int,double,bool,float[],byte[],float[],int[],float[],float[]).max'></a>
+
+`max` [System\.Single](https://learn.microsoft.com/en-us/dotnet/api/system.single 'System\.Single')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+The component\-wise maximum of the positions \(3 floats\)\.
 ### Properties
 
 <a name='DiGi.GLTF.Classes.GLTFBatch.Blended'></a>
@@ -137,6 +202,19 @@ public float[] Min { get; }
 #### Property Value
 [System\.Single](https://learn.microsoft.com/en-us/dotnet/api/system.single 'System\.Single')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
 
+<a name='DiGi.GLTF.Classes.GLTFBatch.Mode'></a>
+
+## GLTFBatch\.Mode Property
+
+Gets the glTF primitive mode: 4 triangles, 1 lines, 0 points\.
+
+```csharp
+public int Mode { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
 <a name='DiGi.GLTF.Classes.GLTFBatch.ObjectIds'></a>
 
 ## GLTFBatch\.ObjectIds Property
@@ -149,6 +227,19 @@ public float[] ObjectIds { get; }
 
 #### Property Value
 [System\.Single](https://learn.microsoft.com/en-us/dotnet/api/system.single 'System\.Single')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+<a name='DiGi.GLTF.Classes.GLTFBatch.PixelSize'></a>
+
+## GLTFBatch\.PixelSize Property
+
+Gets the line thickness or point size in screen pixels; [System\.Double\.NaN](https://learn.microsoft.com/en-us/dotnet/api/system.double.nan 'System\.Double\.NaN') for triangles or the viewer default\.
+
+```csharp
+public double PixelSize { get; }
+```
+
+#### Property Value
+[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
 
 <a name='DiGi.GLTF.Classes.GLTFBatch.Positions'></a>
 
@@ -236,6 +327,43 @@ The first index of the object within the merged index buffer\.
 `indexCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The number of indices of the object\.
+
+<a name='DiGi.GLTF.Classes.GLTFBatchEntry.GLTFBatchEntry(string,string,string,System.Collections.Generic.List_DiGi.GLTF.Classes.GLTFBatchRange_)'></a>
+
+## GLTFBatchEntry\(string, string, string, List\<GLTFBatchRange\>\) Constructor
+
+Initializes a new instance of the [GLTFBatchEntry](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFBatchEntry 'DiGi\.GLTF\.Classes\.GLTFBatchEntry') class for an object made of several parts\.
+
+The batch, vertex and index members describe the first range, for consumers that read a single range.
+
+```csharp
+public GLTFBatchEntry(string? reference, string? name, string? properties, System.Collections.Generic.List<DiGi.GLTF.Classes.GLTFBatchRange> ranges);
+```
+#### Parameters
+
+<a name='DiGi.GLTF.Classes.GLTFBatchEntry.GLTFBatchEntry(string,string,string,System.Collections.Generic.List_DiGi.GLTF.Classes.GLTFBatchRange_).reference'></a>
+
+`reference` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The unique reference identifying the source object\.
+
+<a name='DiGi.GLTF.Classes.GLTFBatchEntry.GLTFBatchEntry(string,string,string,System.Collections.Generic.List_DiGi.GLTF.Classes.GLTFBatchRange_).name'></a>
+
+`name` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The display name of the source object\.
+
+<a name='DiGi.GLTF.Classes.GLTFBatchEntry.GLTFBatchEntry(string,string,string,System.Collections.Generic.List_DiGi.GLTF.Classes.GLTFBatchRange_).properties'></a>
+
+`properties` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The JSON string with the properties of the source object\. This value can be null\.
+
+<a name='DiGi.GLTF.Classes.GLTFBatchEntry.GLTFBatchEntry(string,string,string,System.Collections.Generic.List_DiGi.GLTF.Classes.GLTFBatchRange_).ranges'></a>
+
+`ranges` [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[GLTFBatchRange](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFBatchRange 'DiGi\.GLTF\.Classes\.GLTFBatchRange')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+The [GLTFBatchRange](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFBatchRange 'DiGi\.GLTF\.Classes\.GLTFBatchRange') parts of the object, in the order surface, line sets, point sets; at least one\.
 ### Properties
 
 <a name='DiGi.GLTF.Classes.GLTFBatchEntry.BatchIndex'></a>
@@ -303,6 +431,19 @@ public string? Properties { get; }
 #### Property Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
+<a name='DiGi.GLTF.Classes.GLTFBatchEntry.Ranges'></a>
+
+## GLTFBatchEntry\.Ranges Property
+
+Gets the [GLTFBatchRange](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFBatchRange 'DiGi\.GLTF\.Classes\.GLTFBatchRange') parts of the object, in the order surface, line sets, point sets\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.GLTF.Classes.GLTFBatchRange> Ranges { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[GLTFBatchRange](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFBatchRange 'DiGi\.GLTF\.Classes\.GLTFBatchRange')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
 <a name='DiGi.GLTF.Classes.GLTFBatchEntry.Reference'></a>
 
 ## GLTFBatchEntry\.Reference Property
@@ -334,6 +475,145 @@ public int VertexCount { get; }
 ## GLTFBatchEntry\.VertexStart Property
 
 Gets the first vertex of the object within the merged vertex buffers\.
+
+```csharp
+public int VertexStart { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.GLTF.Classes.GLTFBatchRange'></a>
+
+## GLTFBatchRange Class
+
+Represents one part of a batched object \(its surface, a line set or a point set\): the [GLTFBatch](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFBatch 'DiGi\.GLTF\.Classes\.GLTFBatch') holding it and its contiguous vertex and index ranges\.
+
+```csharp
+public class GLTFBatchRange
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → GLTFBatchRange
+### Constructors
+
+<a name='DiGi.GLTF.Classes.GLTFBatchRange.GLTFBatchRange(int,int,int,int,int,string)'></a>
+
+## GLTFBatchRange\(int, int, int, int, int, string\) Constructor
+
+Initializes a new instance of the [GLTFBatchRange](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFBatchRange 'DiGi\.GLTF\.Classes\.GLTFBatchRange') class\.
+
+```csharp
+public GLTFBatchRange(int batchIndex, int vertexStart, int vertexCount, int indexStart, int indexCount, string kind);
+```
+#### Parameters
+
+<a name='DiGi.GLTF.Classes.GLTFBatchRange.GLTFBatchRange(int,int,int,int,int,string).batchIndex'></a>
+
+`batchIndex` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The index of the [GLTFBatch](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFBatch 'DiGi\.GLTF\.Classes\.GLTFBatch') containing the part\.
+
+<a name='DiGi.GLTF.Classes.GLTFBatchRange.GLTFBatchRange(int,int,int,int,int,string).vertexStart'></a>
+
+`vertexStart` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The first vertex of the part within the batch vertex buffers\.
+
+<a name='DiGi.GLTF.Classes.GLTFBatchRange.GLTFBatchRange(int,int,int,int,int,string).vertexCount'></a>
+
+`vertexCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of vertices of the part\.
+
+<a name='DiGi.GLTF.Classes.GLTFBatchRange.GLTFBatchRange(int,int,int,int,int,string).indexStart'></a>
+
+`indexStart` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The first index of the part within the batch index buffer\.
+
+<a name='DiGi.GLTF.Classes.GLTFBatchRange.GLTFBatchRange(int,int,int,int,int,string).indexCount'></a>
+
+`indexCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of indices of the part \(0 for points\)\.
+
+<a name='DiGi.GLTF.Classes.GLTFBatchRange.GLTFBatchRange(int,int,int,int,int,string).kind'></a>
+
+`kind` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The kind of the part: mesh, lines or points\.
+### Properties
+
+<a name='DiGi.GLTF.Classes.GLTFBatchRange.BatchIndex'></a>
+
+## GLTFBatchRange\.BatchIndex Property
+
+Gets the index of the [GLTFBatch](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFBatch 'DiGi\.GLTF\.Classes\.GLTFBatch') containing the part\.
+
+```csharp
+public int BatchIndex { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.GLTF.Classes.GLTFBatchRange.IndexCount'></a>
+
+## GLTFBatchRange\.IndexCount Property
+
+Gets the number of indices of the part \(0 for points\)\.
+
+```csharp
+public int IndexCount { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.GLTF.Classes.GLTFBatchRange.IndexStart'></a>
+
+## GLTFBatchRange\.IndexStart Property
+
+Gets the first index of the part within the batch index buffer\.
+
+```csharp
+public int IndexStart { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.GLTF.Classes.GLTFBatchRange.Kind'></a>
+
+## GLTFBatchRange\.Kind Property
+
+Gets the kind of the part: mesh, lines or points\.
+
+```csharp
+public string Kind { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.GLTF.Classes.GLTFBatchRange.VertexCount'></a>
+
+## GLTFBatchRange\.VertexCount Property
+
+Gets the number of vertices of the part\.
+
+```csharp
+public int VertexCount { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.GLTF.Classes.GLTFBatchRange.VertexStart'></a>
+
+## GLTFBatchRange\.VertexStart Property
+
+Gets the first vertex of the part within the batch vertex buffers\.
 
 ```csharp
 public int VertexStart { get; }
@@ -497,6 +777,124 @@ public DiGi.Geometry.Spatial.Classes.Point3D? Target { get; }
 
 #### Property Value
 [DiGi\.Geometry\.Spatial\.Classes\.Point3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.classes.point3d 'DiGi\.Geometry\.Spatial\.Classes\.Point3D')
+
+<a name='DiGi.GLTF.Classes.GLTFConversionSummary'></a>
+
+## GLTFConversionSummary Class
+
+Summarises a conversion of objects to a [GLTFScene](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFScene 'DiGi\.GLTF\.Classes\.GLTFScene'): how many nodes of each kind were drawn, how many objects of each type could not be drawn, and how many were hidden by their appearance\.
+
+```csharp
+public class GLTFConversionSummary : DiGi.Core.Classes.SerializableObject, DiGi.GLTF.Interfaces.IGLTFSerializableObject, DiGi.GLTF.Interfaces.IGLTFObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → GLTFConversionSummary
+
+Implements [IGLTFSerializableObject](DiGi.GLTF.Interfaces.md#DiGi.GLTF.Interfaces.IGLTFSerializableObject 'DiGi\.GLTF\.Interfaces\.IGLTFSerializableObject'), [IGLTFObject](DiGi.GLTF.Interfaces.md#DiGi.GLTF.Interfaces.IGLTFObject 'DiGi\.GLTF\.Interfaces\.IGLTFObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.GLTF.Classes.GLTFConversionSummary.GLTFConversionSummary(DiGi.GLTF.Classes.GLTFConversionSummary)'></a>
+
+## GLTFConversionSummary\(GLTFConversionSummary\) Constructor
+
+Initializes a new instance of the [GLTFConversionSummary](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFConversionSummary 'DiGi\.GLTF\.Classes\.GLTFConversionSummary') class by copying an existing [GLTFConversionSummary](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFConversionSummary 'DiGi\.GLTF\.Classes\.GLTFConversionSummary') instance\.
+
+```csharp
+public GLTFConversionSummary(DiGi.GLTF.Classes.GLTFConversionSummary? gLTFConversionSummary);
+```
+#### Parameters
+
+<a name='DiGi.GLTF.Classes.GLTFConversionSummary.GLTFConversionSummary(DiGi.GLTF.Classes.GLTFConversionSummary).gLTFConversionSummary'></a>
+
+`gLTFConversionSummary` [GLTFConversionSummary](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFConversionSummary 'DiGi\.GLTF\.Classes\.GLTFConversionSummary')
+
+The [GLTFConversionSummary](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFConversionSummary 'DiGi\.GLTF\.Classes\.GLTFConversionSummary') instance to copy from\. This value can be null\.
+
+<a name='DiGi.GLTF.Classes.GLTFConversionSummary.GLTFConversionSummary(System.Collections.Generic.IDictionary_string,int_,System.Collections.Generic.IDictionary_string,int_,int)'></a>
+
+## GLTFConversionSummary\(IDictionary\<string,int\>, IDictionary\<string,int\>, int\) Constructor
+
+Initializes a new instance of the [GLTFConversionSummary](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFConversionSummary 'DiGi\.GLTF\.Classes\.GLTFConversionSummary') class\.
+
+```csharp
+public GLTFConversionSummary(System.Collections.Generic.IDictionary<string,int>? drawn, System.Collections.Generic.IDictionary<string,int>? notDrawn, int hidden);
+```
+#### Parameters
+
+<a name='DiGi.GLTF.Classes.GLTFConversionSummary.GLTFConversionSummary(System.Collections.Generic.IDictionary_string,int_,System.Collections.Generic.IDictionary_string,int_,int).drawn'></a>
+
+`drawn` [System\.Collections\.Generic\.IDictionary&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.idictionary-2 'System\.Collections\.Generic\.IDictionary\`2')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[,](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.idictionary-2 'System\.Collections\.Generic\.IDictionary\`2')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.idictionary-2 'System\.Collections\.Generic\.IDictionary\`2')
+
+The number of drawn nodes per node name \(the short type name of the source\)\. This value can be null\.
+
+<a name='DiGi.GLTF.Classes.GLTFConversionSummary.GLTFConversionSummary(System.Collections.Generic.IDictionary_string,int_,System.Collections.Generic.IDictionary_string,int_,int).notDrawn'></a>
+
+`notDrawn` [System\.Collections\.Generic\.IDictionary&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.idictionary-2 'System\.Collections\.Generic\.IDictionary\`2')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[,](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.idictionary-2 'System\.Collections\.Generic\.IDictionary\`2')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.idictionary-2 'System\.Collections\.Generic\.IDictionary\`2')
+
+The number of objects that could not be drawn per short type name\. This value can be null\.
+
+<a name='DiGi.GLTF.Classes.GLTFConversionSummary.GLTFConversionSummary(System.Collections.Generic.IDictionary_string,int_,System.Collections.Generic.IDictionary_string,int_,int).hidden'></a>
+
+`hidden` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of objects hidden by their appearance\.
+
+<a name='DiGi.GLTF.Classes.GLTFConversionSummary.GLTFConversionSummary(System.Text.Json.Nodes.JsonObject)'></a>
+
+## GLTFConversionSummary\(JsonObject\) Constructor
+
+Initializes a new instance of the [GLTFConversionSummary](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFConversionSummary 'DiGi\.GLTF\.Classes\.GLTFConversionSummary') class using the specified [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')\.
+
+```csharp
+public GLTFConversionSummary(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.GLTF.Classes.GLTFConversionSummary.GLTFConversionSummary(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject') containing the data to initialize the summary\. This value can be null\.
+### Properties
+
+<a name='DiGi.GLTF.Classes.GLTFConversionSummary.Drawn'></a>
+
+## GLTFConversionSummary\.Drawn Property
+
+Gets a copy of the number of drawn nodes per node name \(the short type name of the source\)\.
+
+```csharp
+public System.Collections.Generic.Dictionary<string,int>? Drawn { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.Dictionary&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[,](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')
+
+<a name='DiGi.GLTF.Classes.GLTFConversionSummary.Hidden'></a>
+
+## GLTFConversionSummary\.Hidden Property
+
+Gets the number of objects hidden by their appearance\.
+
+```csharp
+public int Hidden { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.GLTF.Classes.GLTFConversionSummary.NotDrawn'></a>
+
+## GLTFConversionSummary\.NotDrawn Property
+
+Gets a copy of the number of objects that could not be drawn per short type name\.
+
+```csharp
+public System.Collections.Generic.Dictionary<string,int>? NotDrawn { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.Dictionary&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[,](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')
 
 <a name='DiGi.GLTF.Classes.GLTFLight'></a>
 
@@ -673,6 +1071,216 @@ public DiGi.Geometry.Spatial.Classes.Point3D? Position { get; }
 #### Property Value
 [DiGi\.Geometry\.Spatial\.Classes\.Point3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.classes.point3d 'DiGi\.Geometry\.Spatial\.Classes\.Point3D')
 
+<a name='DiGi.GLTF.Classes.GLTFLineSet'></a>
+
+## GLTFLineSet Class
+
+Represents a set of line segments of a [GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Classes\.GLTFNode') drawn with one colour, opacity and screen\-space thickness\.
+
+```csharp
+public class GLTFLineSet : DiGi.Core.Classes.SerializableObject, DiGi.GLTF.Interfaces.IGLTFSerializableObject, DiGi.GLTF.Interfaces.IGLTFObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → GLTFLineSet
+
+Implements [IGLTFSerializableObject](DiGi.GLTF.Interfaces.md#DiGi.GLTF.Interfaces.IGLTFSerializableObject 'DiGi\.GLTF\.Interfaces\.IGLTFSerializableObject'), [IGLTFObject](DiGi.GLTF.Interfaces.md#DiGi.GLTF.Interfaces.IGLTFObject 'DiGi\.GLTF\.Interfaces\.IGLTFObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.GLTF.Classes.GLTFLineSet.GLTFLineSet(bool,System.Collections.Generic.List_DiGi.Geometry.Spatial.Classes.Segment3D_,DiGi.Core.Classes.Color,double,double)'></a>
+
+## GLTFLineSet\(bool, List\<Segment3D\>, Color, double, double\) Constructor
+
+Initializes a new instance of the [GLTFLineSet](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFLineSet 'DiGi\.GLTF\.Classes\.GLTFLineSet') class adopting the given instances without cloning\.
+
+Performance path for large scene generation: the caller transfers ownership of [segment3Ds](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFLineSet.GLTFLineSet(bool,System.Collections.Generic.List_DiGi.Geometry.Spatial.Classes.Segment3D_,DiGi.Core.Classes.Color,double,double).segment3Ds 'DiGi\.GLTF\.Classes\.GLTFLineSet\.GLTFLineSet\(bool, System\.Collections\.Generic\.List\<DiGi\.Geometry\.Spatial\.Classes\.Segment3D\>, DiGi\.Core\.Classes\.Color, double, double\)\.segment3Ds') and [color](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFLineSet.GLTFLineSet(bool,System.Collections.Generic.List_DiGi.Geometry.Spatial.Classes.Segment3D_,DiGi.Core.Classes.Color,double,double).color 'DiGi\.GLTF\.Classes\.GLTFLineSet\.GLTFLineSet\(bool, System\.Collections\.Generic\.List\<DiGi\.Geometry\.Spatial\.Classes\.Segment3D\>, DiGi\.Core\.Classes\.Color, double, double\)\.color') and must not mutate them afterwards.
+
+```csharp
+internal GLTFLineSet(bool adopt, System.Collections.Generic.List<DiGi.Geometry.Spatial.Classes.Segment3D>? segment3Ds, DiGi.Core.Classes.Color? color, double opacity, double thickness);
+```
+#### Parameters
+
+<a name='DiGi.GLTF.Classes.GLTFLineSet.GLTFLineSet(bool,System.Collections.Generic.List_DiGi.Geometry.Spatial.Classes.Segment3D_,DiGi.Core.Classes.Color,double,double).adopt'></a>
+
+`adopt` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+Signature discriminator; always pass true\.
+
+<a name='DiGi.GLTF.Classes.GLTFLineSet.GLTFLineSet(bool,System.Collections.Generic.List_DiGi.Geometry.Spatial.Classes.Segment3D_,DiGi.Core.Classes.Color,double,double).segment3Ds'></a>
+
+`segment3Ds` [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Geometry\.Spatial\.Classes\.Segment3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.classes.segment3d 'DiGi\.Geometry\.Spatial\.Classes\.Segment3D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+The [DiGi\.Geometry\.Spatial\.Classes\.Segment3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.classes.segment3d 'DiGi\.Geometry\.Spatial\.Classes\.Segment3D') list adopted by the set\. This value can be null\.
+
+<a name='DiGi.GLTF.Classes.GLTFLineSet.GLTFLineSet(bool,System.Collections.Generic.List_DiGi.Geometry.Spatial.Classes.Segment3D_,DiGi.Core.Classes.Color,double,double).color'></a>
+
+`color` [DiGi\.Core\.Classes\.Color](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.color 'DiGi\.Core\.Classes\.Color')
+
+The [DiGi\.Core\.Classes\.Color](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.color 'DiGi\.Core\.Classes\.Color') adopted by the set\. This value can be null\.
+
+<a name='DiGi.GLTF.Classes.GLTFLineSet.GLTFLineSet(bool,System.Collections.Generic.List_DiGi.Geometry.Spatial.Classes.Segment3D_,DiGi.Core.Classes.Color,double,double).opacity'></a>
+
+`opacity` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The opacity of the lines\.
+
+<a name='DiGi.GLTF.Classes.GLTFLineSet.GLTFLineSet(bool,System.Collections.Generic.List_DiGi.Geometry.Spatial.Classes.Segment3D_,DiGi.Core.Classes.Color,double,double).thickness'></a>
+
+`thickness` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The line thickness in screen pixels\.
+
+<a name='DiGi.GLTF.Classes.GLTFLineSet.GLTFLineSet(DiGi.GLTF.Classes.GLTFLineSet)'></a>
+
+## GLTFLineSet\(GLTFLineSet\) Constructor
+
+Initializes a new instance of the [GLTFLineSet](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFLineSet 'DiGi\.GLTF\.Classes\.GLTFLineSet') class by copying an existing [GLTFLineSet](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFLineSet 'DiGi\.GLTF\.Classes\.GLTFLineSet') instance\.
+
+```csharp
+public GLTFLineSet(DiGi.GLTF.Classes.GLTFLineSet? gLTFLineSet);
+```
+#### Parameters
+
+<a name='DiGi.GLTF.Classes.GLTFLineSet.GLTFLineSet(DiGi.GLTF.Classes.GLTFLineSet).gLTFLineSet'></a>
+
+`gLTFLineSet` [GLTFLineSet](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFLineSet 'DiGi\.GLTF\.Classes\.GLTFLineSet')
+
+The [GLTFLineSet](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFLineSet 'DiGi\.GLTF\.Classes\.GLTFLineSet') instance to copy from\. This value can be null\.
+
+<a name='DiGi.GLTF.Classes.GLTFLineSet.GLTFLineSet(System.Collections.Generic.IEnumerable_DiGi.Geometry.Spatial.Classes.Segment3D_,DiGi.Core.Classes.Color,double,double)'></a>
+
+## GLTFLineSet\(IEnumerable\<Segment3D\>, Color, double, double\) Constructor
+
+Initializes a new instance of the [GLTFLineSet](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFLineSet 'DiGi\.GLTF\.Classes\.GLTFLineSet') class\.
+
+```csharp
+public GLTFLineSet(System.Collections.Generic.IEnumerable<DiGi.Geometry.Spatial.Classes.Segment3D>? segment3Ds, DiGi.Core.Classes.Color? color, double opacity, double thickness);
+```
+#### Parameters
+
+<a name='DiGi.GLTF.Classes.GLTFLineSet.GLTFLineSet(System.Collections.Generic.IEnumerable_DiGi.Geometry.Spatial.Classes.Segment3D_,DiGi.Core.Classes.Color,double,double).segment3Ds'></a>
+
+`segment3Ds` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[DiGi\.Geometry\.Spatial\.Classes\.Segment3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.classes.segment3d 'DiGi\.Geometry\.Spatial\.Classes\.Segment3D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The [DiGi\.Geometry\.Spatial\.Classes\.Segment3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.classes.segment3d 'DiGi\.Geometry\.Spatial\.Classes\.Segment3D') instances of the set\. This value can be null\.
+
+<a name='DiGi.GLTF.Classes.GLTFLineSet.GLTFLineSet(System.Collections.Generic.IEnumerable_DiGi.Geometry.Spatial.Classes.Segment3D_,DiGi.Core.Classes.Color,double,double).color'></a>
+
+`color` [DiGi\.Core\.Classes\.Color](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.color 'DiGi\.Core\.Classes\.Color')
+
+The [DiGi\.Core\.Classes\.Color](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.color 'DiGi\.Core\.Classes\.Color') of the lines\. If this value is null, the colour of the node is used\.
+
+<a name='DiGi.GLTF.Classes.GLTFLineSet.GLTFLineSet(System.Collections.Generic.IEnumerable_DiGi.Geometry.Spatial.Classes.Segment3D_,DiGi.Core.Classes.Color,double,double).opacity'></a>
+
+`opacity` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The opacity of the lines where 1 is fully opaque and 0 is fully transparent\.
+
+<a name='DiGi.GLTF.Classes.GLTFLineSet.GLTFLineSet(System.Collections.Generic.IEnumerable_DiGi.Geometry.Spatial.Classes.Segment3D_,DiGi.Core.Classes.Color,double,double).thickness'></a>
+
+`thickness` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The line thickness in screen pixels; [System\.Double\.NaN](https://learn.microsoft.com/en-us/dotnet/api/system.double.nan 'System\.Double\.NaN') or a value less than or equal to 0 means the viewer default\.
+
+<a name='DiGi.GLTF.Classes.GLTFLineSet.GLTFLineSet(System.Text.Json.Nodes.JsonObject)'></a>
+
+## GLTFLineSet\(JsonObject\) Constructor
+
+Initializes a new instance of the [GLTFLineSet](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFLineSet 'DiGi\.GLTF\.Classes\.GLTFLineSet') class using the specified [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')\.
+
+```csharp
+public GLTFLineSet(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.GLTF.Classes.GLTFLineSet.GLTFLineSet(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject') containing the data to initialize the set\. This value can be null\.
+### Properties
+
+<a name='DiGi.GLTF.Classes.GLTFLineSet.Color'></a>
+
+## GLTFLineSet\.Color Property
+
+Gets the [DiGi\.Core\.Classes\.Color](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.color 'DiGi\.Core\.Classes\.Color') of the lines; null means the colour of the node\.
+
+```csharp
+public DiGi.Core.Classes.Color? Color { get; }
+```
+
+#### Property Value
+[DiGi\.Core\.Classes\.Color](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.color 'DiGi\.Core\.Classes\.Color')
+
+<a name='DiGi.GLTF.Classes.GLTFLineSet.Color_Direct'></a>
+
+## GLTFLineSet\.Color\_Direct Property
+
+Gets the [DiGi\.Core\.Classes\.Color](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.color 'DiGi\.Core\.Classes\.Color') of the lines without cloning\.
+
+Performance path for large scene generation: the returned instance must not be mutated.
+
+```csharp
+internal DiGi.Core.Classes.Color? Color_Direct { internal get; }
+```
+
+#### Property Value
+[DiGi\.Core\.Classes\.Color](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.color 'DiGi\.Core\.Classes\.Color')
+
+<a name='DiGi.GLTF.Classes.GLTFLineSet.Opacity'></a>
+
+## GLTFLineSet\.Opacity Property
+
+Gets the opacity of the lines where 1 is fully opaque and 0 is fully transparent\.
+
+```csharp
+public double Opacity { get; }
+```
+
+#### Property Value
+[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+<a name='DiGi.GLTF.Classes.GLTFLineSet.Segment3Ds'></a>
+
+## GLTFLineSet\.Segment3Ds Property
+
+Gets copies of the [DiGi\.Geometry\.Spatial\.Classes\.Segment3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.classes.segment3d 'DiGi\.Geometry\.Spatial\.Classes\.Segment3D') instances of the set\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.Geometry.Spatial.Classes.Segment3D>? Segment3Ds { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Geometry\.Spatial\.Classes\.Segment3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.classes.segment3d 'DiGi\.Geometry\.Spatial\.Classes\.Segment3D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.GLTF.Classes.GLTFLineSet.Segment3Ds_Direct'></a>
+
+## GLTFLineSet\.Segment3Ds\_Direct Property
+
+Gets the [DiGi\.Geometry\.Spatial\.Classes\.Segment3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.classes.segment3d 'DiGi\.Geometry\.Spatial\.Classes\.Segment3D') instances of the set without cloning\.
+
+Performance path for large scene generation: the returned instances must not be mutated.
+
+```csharp
+internal System.Collections.Generic.List<DiGi.Geometry.Spatial.Classes.Segment3D>? Segment3Ds_Direct { internal get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Geometry\.Spatial\.Classes\.Segment3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.classes.segment3d 'DiGi\.Geometry\.Spatial\.Classes\.Segment3D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.GLTF.Classes.GLTFLineSet.Thickness'></a>
+
+## GLTFLineSet\.Thickness Property
+
+Gets the line thickness in screen pixels; [System\.Double\.NaN](https://learn.microsoft.com/en-us/dotnet/api/system.double.nan 'System\.Double\.NaN') or a value less than or equal to 0 means the viewer default\.
+
+```csharp
+public double Thickness { get; }
+```
+
+#### Property Value
+[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
 <a name='DiGi.GLTF.Classes.GLTFModel'></a>
 
 ## GLTFModel Class
@@ -806,60 +1414,72 @@ Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system
 Implements [IGLTFSerializableObject](DiGi.GLTF.Interfaces.md#DiGi.GLTF.Interfaces.IGLTFSerializableObject 'DiGi\.GLTF\.Interfaces\.IGLTFSerializableObject'), [IGLTFObject](DiGi.GLTF.Interfaces.md#DiGi.GLTF.Interfaces.IGLTFObject 'DiGi\.GLTF\.Interfaces\.IGLTFObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
 ### Constructors
 
-<a name='DiGi.GLTF.Classes.GLTFNode.GLTFNode(bool,string,string,DiGi.Geometry.Spatial.Classes.Mesh3D,DiGi.Core.Classes.Color,double,string)'></a>
+<a name='DiGi.GLTF.Classes.GLTFNode.GLTFNode(bool,string,string,DiGi.Geometry.Spatial.Classes.Mesh3D,DiGi.Core.Classes.Color,double,string,System.Collections.Generic.List_DiGi.GLTF.Classes.GLTFLineSet_,System.Collections.Generic.List_DiGi.GLTF.Classes.GLTFPointSet_)'></a>
 
-## GLTFNode\(bool, string, string, Mesh3D, Color, double, string\) Constructor
+## GLTFNode\(bool, string, string, Mesh3D, Color, double, string, List\<GLTFLineSet\>, List\<GLTFPointSet\>\) Constructor
 
 Initializes a new instance of the [GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Classes\.GLTFNode') class adopting the given instances without cloning\.
 
-Performance path for large scene generation: the caller transfers ownership of [mesh3D](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode.GLTFNode(bool,string,string,DiGi.Geometry.Spatial.Classes.Mesh3D,DiGi.Core.Classes.Color,double,string).mesh3D 'DiGi\.GLTF\.Classes\.GLTFNode\.GLTFNode\(bool, string, string, DiGi\.Geometry\.Spatial\.Classes\.Mesh3D, DiGi\.Core\.Classes\.Color, double, string\)\.mesh3D') and [color](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode.GLTFNode(bool,string,string,DiGi.Geometry.Spatial.Classes.Mesh3D,DiGi.Core.Classes.Color,double,string).color 'DiGi\.GLTF\.Classes\.GLTFNode\.GLTFNode\(bool, string, string, DiGi\.Geometry\.Spatial\.Classes\.Mesh3D, DiGi\.Core\.Classes\.Color, double, string\)\.color') and must not mutate them afterwards.
+Performance path for large scene generation: the caller transfers ownership of [mesh3D](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode.GLTFNode(bool,string,string,DiGi.Geometry.Spatial.Classes.Mesh3D,DiGi.Core.Classes.Color,double,string,System.Collections.Generic.List_DiGi.GLTF.Classes.GLTFLineSet_,System.Collections.Generic.List_DiGi.GLTF.Classes.GLTFPointSet_).mesh3D 'DiGi\.GLTF\.Classes\.GLTFNode\.GLTFNode\(bool, string, string, DiGi\.Geometry\.Spatial\.Classes\.Mesh3D, DiGi\.Core\.Classes\.Color, double, string, System\.Collections\.Generic\.List\<DiGi\.GLTF\.Classes\.GLTFLineSet\>, System\.Collections\.Generic\.List\<DiGi\.GLTF\.Classes\.GLTFPointSet\>\)\.mesh3D'), [color](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode.GLTFNode(bool,string,string,DiGi.Geometry.Spatial.Classes.Mesh3D,DiGi.Core.Classes.Color,double,string,System.Collections.Generic.List_DiGi.GLTF.Classes.GLTFLineSet_,System.Collections.Generic.List_DiGi.GLTF.Classes.GLTFPointSet_).color 'DiGi\.GLTF\.Classes\.GLTFNode\.GLTFNode\(bool, string, string, DiGi\.Geometry\.Spatial\.Classes\.Mesh3D, DiGi\.Core\.Classes\.Color, double, string, System\.Collections\.Generic\.List\<DiGi\.GLTF\.Classes\.GLTFLineSet\>, System\.Collections\.Generic\.List\<DiGi\.GLTF\.Classes\.GLTFPointSet\>\)\.color'), [lineSets](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode.GLTFNode(bool,string,string,DiGi.Geometry.Spatial.Classes.Mesh3D,DiGi.Core.Classes.Color,double,string,System.Collections.Generic.List_DiGi.GLTF.Classes.GLTFLineSet_,System.Collections.Generic.List_DiGi.GLTF.Classes.GLTFPointSet_).lineSets 'DiGi\.GLTF\.Classes\.GLTFNode\.GLTFNode\(bool, string, string, DiGi\.Geometry\.Spatial\.Classes\.Mesh3D, DiGi\.Core\.Classes\.Color, double, string, System\.Collections\.Generic\.List\<DiGi\.GLTF\.Classes\.GLTFLineSet\>, System\.Collections\.Generic\.List\<DiGi\.GLTF\.Classes\.GLTFPointSet\>\)\.lineSets') and [pointSets](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode.GLTFNode(bool,string,string,DiGi.Geometry.Spatial.Classes.Mesh3D,DiGi.Core.Classes.Color,double,string,System.Collections.Generic.List_DiGi.GLTF.Classes.GLTFLineSet_,System.Collections.Generic.List_DiGi.GLTF.Classes.GLTFPointSet_).pointSets 'DiGi\.GLTF\.Classes\.GLTFNode\.GLTFNode\(bool, string, string, DiGi\.Geometry\.Spatial\.Classes\.Mesh3D, DiGi\.Core\.Classes\.Color, double, string, System\.Collections\.Generic\.List\<DiGi\.GLTF\.Classes\.GLTFLineSet\>, System\.Collections\.Generic\.List\<DiGi\.GLTF\.Classes\.GLTFPointSet\>\)\.pointSets') and must not mutate them afterwards.
 
 ```csharp
-internal GLTFNode(bool adopt, string? name, string? reference, DiGi.Geometry.Spatial.Classes.Mesh3D? mesh3D, DiGi.Core.Classes.Color? color, double opacity, string? properties);
+internal GLTFNode(bool adopt, string? name, string? reference, DiGi.Geometry.Spatial.Classes.Mesh3D? mesh3D, DiGi.Core.Classes.Color? color, double opacity, string? properties, System.Collections.Generic.List<DiGi.GLTF.Classes.GLTFLineSet>? lineSets=null, System.Collections.Generic.List<DiGi.GLTF.Classes.GLTFPointSet>? pointSets=null);
 ```
 #### Parameters
 
-<a name='DiGi.GLTF.Classes.GLTFNode.GLTFNode(bool,string,string,DiGi.Geometry.Spatial.Classes.Mesh3D,DiGi.Core.Classes.Color,double,string).adopt'></a>
+<a name='DiGi.GLTF.Classes.GLTFNode.GLTFNode(bool,string,string,DiGi.Geometry.Spatial.Classes.Mesh3D,DiGi.Core.Classes.Color,double,string,System.Collections.Generic.List_DiGi.GLTF.Classes.GLTFLineSet_,System.Collections.Generic.List_DiGi.GLTF.Classes.GLTFPointSet_).adopt'></a>
 
 `adopt` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
 
 Signature discriminator; always pass true\.
 
-<a name='DiGi.GLTF.Classes.GLTFNode.GLTFNode(bool,string,string,DiGi.Geometry.Spatial.Classes.Mesh3D,DiGi.Core.Classes.Color,double,string).name'></a>
+<a name='DiGi.GLTF.Classes.GLTFNode.GLTFNode(bool,string,string,DiGi.Geometry.Spatial.Classes.Mesh3D,DiGi.Core.Classes.Color,double,string,System.Collections.Generic.List_DiGi.GLTF.Classes.GLTFLineSet_,System.Collections.Generic.List_DiGi.GLTF.Classes.GLTFPointSet_).name'></a>
 
 `name` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The display name of the node\.
 
-<a name='DiGi.GLTF.Classes.GLTFNode.GLTFNode(bool,string,string,DiGi.Geometry.Spatial.Classes.Mesh3D,DiGi.Core.Classes.Color,double,string).reference'></a>
+<a name='DiGi.GLTF.Classes.GLTFNode.GLTFNode(bool,string,string,DiGi.Geometry.Spatial.Classes.Mesh3D,DiGi.Core.Classes.Color,double,string,System.Collections.Generic.List_DiGi.GLTF.Classes.GLTFLineSet_,System.Collections.Generic.List_DiGi.GLTF.Classes.GLTFPointSet_).reference'></a>
 
 `reference` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The unique reference identifying the source object of the node\.
 
-<a name='DiGi.GLTF.Classes.GLTFNode.GLTFNode(bool,string,string,DiGi.Geometry.Spatial.Classes.Mesh3D,DiGi.Core.Classes.Color,double,string).mesh3D'></a>
+<a name='DiGi.GLTF.Classes.GLTFNode.GLTFNode(bool,string,string,DiGi.Geometry.Spatial.Classes.Mesh3D,DiGi.Core.Classes.Color,double,string,System.Collections.Generic.List_DiGi.GLTF.Classes.GLTFLineSet_,System.Collections.Generic.List_DiGi.GLTF.Classes.GLTFPointSet_).mesh3D'></a>
 
 `mesh3D` [DiGi\.Geometry\.Spatial\.Classes\.Mesh3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.classes.mesh3d 'DiGi\.Geometry\.Spatial\.Classes\.Mesh3D')
 
 The triangulated [DiGi\.Geometry\.Spatial\.Classes\.Mesh3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.classes.mesh3d 'DiGi\.Geometry\.Spatial\.Classes\.Mesh3D') geometry adopted by the node\. This value can be null\.
 
-<a name='DiGi.GLTF.Classes.GLTFNode.GLTFNode(bool,string,string,DiGi.Geometry.Spatial.Classes.Mesh3D,DiGi.Core.Classes.Color,double,string).color'></a>
+<a name='DiGi.GLTF.Classes.GLTFNode.GLTFNode(bool,string,string,DiGi.Geometry.Spatial.Classes.Mesh3D,DiGi.Core.Classes.Color,double,string,System.Collections.Generic.List_DiGi.GLTF.Classes.GLTFLineSet_,System.Collections.Generic.List_DiGi.GLTF.Classes.GLTFPointSet_).color'></a>
 
 `color` [DiGi\.Core\.Classes\.Color](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.color 'DiGi\.Core\.Classes\.Color')
 
 The [DiGi\.Core\.Classes\.Color](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.color 'DiGi\.Core\.Classes\.Color') adopted by the node\. This value can be null\.
 
-<a name='DiGi.GLTF.Classes.GLTFNode.GLTFNode(bool,string,string,DiGi.Geometry.Spatial.Classes.Mesh3D,DiGi.Core.Classes.Color,double,string).opacity'></a>
+<a name='DiGi.GLTF.Classes.GLTFNode.GLTFNode(bool,string,string,DiGi.Geometry.Spatial.Classes.Mesh3D,DiGi.Core.Classes.Color,double,string,System.Collections.Generic.List_DiGi.GLTF.Classes.GLTFLineSet_,System.Collections.Generic.List_DiGi.GLTF.Classes.GLTFPointSet_).opacity'></a>
 
 `opacity` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
 
 The opacity of the node where 1 is fully opaque and 0 is fully transparent\.
 
-<a name='DiGi.GLTF.Classes.GLTFNode.GLTFNode(bool,string,string,DiGi.Geometry.Spatial.Classes.Mesh3D,DiGi.Core.Classes.Color,double,string).properties'></a>
+<a name='DiGi.GLTF.Classes.GLTFNode.GLTFNode(bool,string,string,DiGi.Geometry.Spatial.Classes.Mesh3D,DiGi.Core.Classes.Color,double,string,System.Collections.Generic.List_DiGi.GLTF.Classes.GLTFLineSet_,System.Collections.Generic.List_DiGi.GLTF.Classes.GLTFPointSet_).properties'></a>
 
 `properties` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The JSON string with the properties of the source object\. This value can be null\.
+
+<a name='DiGi.GLTF.Classes.GLTFNode.GLTFNode(bool,string,string,DiGi.Geometry.Spatial.Classes.Mesh3D,DiGi.Core.Classes.Color,double,string,System.Collections.Generic.List_DiGi.GLTF.Classes.GLTFLineSet_,System.Collections.Generic.List_DiGi.GLTF.Classes.GLTFPointSet_).lineSets'></a>
+
+`lineSets` [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[GLTFLineSet](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFLineSet 'DiGi\.GLTF\.Classes\.GLTFLineSet')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+The [GLTFLineSet](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFLineSet 'DiGi\.GLTF\.Classes\.GLTFLineSet') list adopted by the node\. This value can be null\.
+
+<a name='DiGi.GLTF.Classes.GLTFNode.GLTFNode(bool,string,string,DiGi.Geometry.Spatial.Classes.Mesh3D,DiGi.Core.Classes.Color,double,string,System.Collections.Generic.List_DiGi.GLTF.Classes.GLTFLineSet_,System.Collections.Generic.List_DiGi.GLTF.Classes.GLTFPointSet_).pointSets'></a>
+
+`pointSets` [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[GLTFPointSet](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFPointSet 'DiGi\.GLTF\.Classes\.GLTFPointSet')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+The [GLTFPointSet](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFPointSet 'DiGi\.GLTF\.Classes\.GLTFPointSet') list adopted by the node\. This value can be null\.
 
 <a name='DiGi.GLTF.Classes.GLTFNode.GLTFNode(DiGi.GLTF.Classes.GLTFNode)'></a>
 
@@ -882,7 +1502,9 @@ The [GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Clas
 
 ## GLTFNode\(string, string, Mesh3D, Color, double, string\) Constructor
 
-Initializes a new instance of the [GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Classes\.GLTFNode') class\.
+Initializes a new instance of the [GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Classes\.GLTFNode') class with surface geometry only\.
+
+Kept next to the overload with line and point sets for compatibility with existing callers; it leaves [LineSets](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode.LineSets 'DiGi\.GLTF\.Classes\.GLTFNode\.LineSets') and [PointSets](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode.PointSets 'DiGi\.GLTF\.Classes\.GLTFNode\.PointSets') null.
 
 ```csharp
 public GLTFNode(string? name, string? reference, DiGi.Geometry.Spatial.Classes.Mesh3D? mesh3D, DiGi.Core.Classes.Color? color, double opacity, string? properties);
@@ -924,6 +1546,67 @@ The opacity of the node where 1 is fully opaque and 0 is fully transparent\.
 `properties` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The JSON string with the properties of the source object displayed in the properties panel\. This value can be null\.
+
+<a name='DiGi.GLTF.Classes.GLTFNode.GLTFNode(string,string,DiGi.Geometry.Spatial.Classes.Mesh3D,DiGi.Core.Classes.Color,double,string,System.Collections.Generic.IEnumerable_DiGi.GLTF.Classes.GLTFLineSet_,System.Collections.Generic.IEnumerable_DiGi.GLTF.Classes.GLTFPointSet_)'></a>
+
+## GLTFNode\(string, string, Mesh3D, Color, double, string, IEnumerable\<GLTFLineSet\>, IEnumerable\<GLTFPointSet\>\) Constructor
+
+Initializes a new instance of the [GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Classes\.GLTFNode') class with surface geometry, line sets and point sets\.
+
+A node without [mesh3D](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode.GLTFNode(string,string,DiGi.Geometry.Spatial.Classes.Mesh3D,DiGi.Core.Classes.Color,double,string,System.Collections.Generic.IEnumerable_DiGi.GLTF.Classes.GLTFLineSet_,System.Collections.Generic.IEnumerable_DiGi.GLTF.Classes.GLTFPointSet_).mesh3D 'DiGi\.GLTF\.Classes\.GLTFNode\.GLTFNode\(string, string, DiGi\.Geometry\.Spatial\.Classes\.Mesh3D, DiGi\.Core\.Classes\.Color, double, string, System\.Collections\.Generic\.IEnumerable\<DiGi\.GLTF\.Classes\.GLTFLineSet\>, System\.Collections\.Generic\.IEnumerable\<DiGi\.GLTF\.Classes\.GLTFPointSet\>\)\.mesh3D') but with line or point sets is valid.
+
+```csharp
+public GLTFNode(string? name, string? reference, DiGi.Geometry.Spatial.Classes.Mesh3D? mesh3D, DiGi.Core.Classes.Color? color, double opacity, string? properties, System.Collections.Generic.IEnumerable<DiGi.GLTF.Classes.GLTFLineSet>? lineSets, System.Collections.Generic.IEnumerable<DiGi.GLTF.Classes.GLTFPointSet>? pointSets);
+```
+#### Parameters
+
+<a name='DiGi.GLTF.Classes.GLTFNode.GLTFNode(string,string,DiGi.Geometry.Spatial.Classes.Mesh3D,DiGi.Core.Classes.Color,double,string,System.Collections.Generic.IEnumerable_DiGi.GLTF.Classes.GLTFLineSet_,System.Collections.Generic.IEnumerable_DiGi.GLTF.Classes.GLTFPointSet_).name'></a>
+
+`name` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The display name of the node\.
+
+<a name='DiGi.GLTF.Classes.GLTFNode.GLTFNode(string,string,DiGi.Geometry.Spatial.Classes.Mesh3D,DiGi.Core.Classes.Color,double,string,System.Collections.Generic.IEnumerable_DiGi.GLTF.Classes.GLTFLineSet_,System.Collections.Generic.IEnumerable_DiGi.GLTF.Classes.GLTFPointSet_).reference'></a>
+
+`reference` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The unique reference identifying the source object of the node\.
+
+<a name='DiGi.GLTF.Classes.GLTFNode.GLTFNode(string,string,DiGi.Geometry.Spatial.Classes.Mesh3D,DiGi.Core.Classes.Color,double,string,System.Collections.Generic.IEnumerable_DiGi.GLTF.Classes.GLTFLineSet_,System.Collections.Generic.IEnumerable_DiGi.GLTF.Classes.GLTFPointSet_).mesh3D'></a>
+
+`mesh3D` [DiGi\.Geometry\.Spatial\.Classes\.Mesh3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.classes.mesh3d 'DiGi\.Geometry\.Spatial\.Classes\.Mesh3D')
+
+The triangulated [Mesh3D](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode.Mesh3D 'DiGi\.GLTF\.Classes\.GLTFNode\.Mesh3D') surface geometry of the node\. This value can be null\.
+
+<a name='DiGi.GLTF.Classes.GLTFNode.GLTFNode(string,string,DiGi.Geometry.Spatial.Classes.Mesh3D,DiGi.Core.Classes.Color,double,string,System.Collections.Generic.IEnumerable_DiGi.GLTF.Classes.GLTFLineSet_,System.Collections.Generic.IEnumerable_DiGi.GLTF.Classes.GLTFPointSet_).color'></a>
+
+`color` [DiGi\.Core\.Classes\.Color](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.color 'DiGi\.Core\.Classes\.Color')
+
+The [Color](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode.Color 'DiGi\.GLTF\.Classes\.GLTFNode\.Color') used to render the surface\. This value can be null\.
+
+<a name='DiGi.GLTF.Classes.GLTFNode.GLTFNode(string,string,DiGi.Geometry.Spatial.Classes.Mesh3D,DiGi.Core.Classes.Color,double,string,System.Collections.Generic.IEnumerable_DiGi.GLTF.Classes.GLTFLineSet_,System.Collections.Generic.IEnumerable_DiGi.GLTF.Classes.GLTFPointSet_).opacity'></a>
+
+`opacity` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The opacity of the surface where 1 is fully opaque and 0 is fully transparent\.
+
+<a name='DiGi.GLTF.Classes.GLTFNode.GLTFNode(string,string,DiGi.Geometry.Spatial.Classes.Mesh3D,DiGi.Core.Classes.Color,double,string,System.Collections.Generic.IEnumerable_DiGi.GLTF.Classes.GLTFLineSet_,System.Collections.Generic.IEnumerable_DiGi.GLTF.Classes.GLTFPointSet_).properties'></a>
+
+`properties` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The JSON string with the properties of the source object displayed in the properties panel\. This value can be null\.
+
+<a name='DiGi.GLTF.Classes.GLTFNode.GLTFNode(string,string,DiGi.Geometry.Spatial.Classes.Mesh3D,DiGi.Core.Classes.Color,double,string,System.Collections.Generic.IEnumerable_DiGi.GLTF.Classes.GLTFLineSet_,System.Collections.Generic.IEnumerable_DiGi.GLTF.Classes.GLTFPointSet_).lineSets'></a>
+
+`lineSets` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[GLTFLineSet](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFLineSet 'DiGi\.GLTF\.Classes\.GLTFLineSet')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The [GLTFLineSet](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFLineSet 'DiGi\.GLTF\.Classes\.GLTFLineSet') instances of the node\. This value can be null\.
+
+<a name='DiGi.GLTF.Classes.GLTFNode.GLTFNode(string,string,DiGi.Geometry.Spatial.Classes.Mesh3D,DiGi.Core.Classes.Color,double,string,System.Collections.Generic.IEnumerable_DiGi.GLTF.Classes.GLTFLineSet_,System.Collections.Generic.IEnumerable_DiGi.GLTF.Classes.GLTFPointSet_).pointSets'></a>
+
+`pointSets` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[GLTFPointSet](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFPointSet 'DiGi\.GLTF\.Classes\.GLTFPointSet')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The [GLTFPointSet](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFPointSet 'DiGi\.GLTF\.Classes\.GLTFPointSet') instances of the node\. This value can be null\.
 
 <a name='DiGi.GLTF.Classes.GLTFNode.GLTFNode(System.Text.Json.Nodes.JsonObject)'></a>
 
@@ -970,6 +1653,34 @@ internal DiGi.Core.Classes.Color? Color_Direct { internal get; }
 
 #### Property Value
 [DiGi\.Core\.Classes\.Color](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.color 'DiGi\.Core\.Classes\.Color')
+
+<a name='DiGi.GLTF.Classes.GLTFNode.LineSets'></a>
+
+## GLTFNode\.LineSets Property
+
+Gets copies of the [GLTFLineSet](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFLineSet 'DiGi\.GLTF\.Classes\.GLTFLineSet') instances of the node\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.GLTF.Classes.GLTFLineSet>? LineSets { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[GLTFLineSet](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFLineSet 'DiGi\.GLTF\.Classes\.GLTFLineSet')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.GLTF.Classes.GLTFNode.LineSets_Direct'></a>
+
+## GLTFNode\.LineSets\_Direct Property
+
+Gets the [GLTFLineSet](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFLineSet 'DiGi\.GLTF\.Classes\.GLTFLineSet') instances of the node without cloning\.
+
+Performance path for large scene generation: the returned instances must not be mutated.
+
+```csharp
+internal System.Collections.Generic.List<DiGi.GLTF.Classes.GLTFLineSet>? LineSets_Direct { internal get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[GLTFLineSet](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFLineSet 'DiGi\.GLTF\.Classes\.GLTFLineSet')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
 
 <a name='DiGi.GLTF.Classes.GLTFNode.Mesh3D'></a>
 
@@ -1024,6 +1735,34 @@ public double Opacity { get; }
 
 #### Property Value
 [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+<a name='DiGi.GLTF.Classes.GLTFNode.PointSets'></a>
+
+## GLTFNode\.PointSets Property
+
+Gets copies of the [GLTFPointSet](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFPointSet 'DiGi\.GLTF\.Classes\.GLTFPointSet') instances of the node\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.GLTF.Classes.GLTFPointSet>? PointSets { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[GLTFPointSet](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFPointSet 'DiGi\.GLTF\.Classes\.GLTFPointSet')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.GLTF.Classes.GLTFNode.PointSets_Direct'></a>
+
+## GLTFNode\.PointSets\_Direct Property
+
+Gets the [GLTFPointSet](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFPointSet 'DiGi\.GLTF\.Classes\.GLTFPointSet') instances of the node without cloning\.
+
+Performance path for large scene generation: the returned instances must not be mutated.
+
+```csharp
+internal System.Collections.Generic.List<DiGi.GLTF.Classes.GLTFPointSet>? PointSets_Direct { internal get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[GLTFPointSet](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFPointSet 'DiGi\.GLTF\.Classes\.GLTFPointSet')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
 
 <a name='DiGi.GLTF.Classes.GLTFNode.Properties'></a>
 
@@ -1154,6 +1893,216 @@ The distance tolerance used during triangulation\.
 #### Returns
 [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Classes\.GLTFNode')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
 A list of [GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Classes\.GLTFNode') instances, or null if the object cannot be converted\.
+
+<a name='DiGi.GLTF.Classes.GLTFPointSet'></a>
+
+## GLTFPointSet Class
+
+Represents a set of points of a [GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Classes\.GLTFNode') drawn with one colour, opacity and screen\-space size\.
+
+```csharp
+public class GLTFPointSet : DiGi.Core.Classes.SerializableObject, DiGi.GLTF.Interfaces.IGLTFSerializableObject, DiGi.GLTF.Interfaces.IGLTFObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → GLTFPointSet
+
+Implements [IGLTFSerializableObject](DiGi.GLTF.Interfaces.md#DiGi.GLTF.Interfaces.IGLTFSerializableObject 'DiGi\.GLTF\.Interfaces\.IGLTFSerializableObject'), [IGLTFObject](DiGi.GLTF.Interfaces.md#DiGi.GLTF.Interfaces.IGLTFObject 'DiGi\.GLTF\.Interfaces\.IGLTFObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.GLTF.Classes.GLTFPointSet.GLTFPointSet(bool,System.Collections.Generic.List_DiGi.Geometry.Spatial.Classes.Point3D_,DiGi.Core.Classes.Color,double,double)'></a>
+
+## GLTFPointSet\(bool, List\<Point3D\>, Color, double, double\) Constructor
+
+Initializes a new instance of the [GLTFPointSet](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFPointSet 'DiGi\.GLTF\.Classes\.GLTFPointSet') class adopting the given instances without cloning\.
+
+Performance path for large scene generation: the caller transfers ownership of [point3Ds](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFPointSet.GLTFPointSet(bool,System.Collections.Generic.List_DiGi.Geometry.Spatial.Classes.Point3D_,DiGi.Core.Classes.Color,double,double).point3Ds 'DiGi\.GLTF\.Classes\.GLTFPointSet\.GLTFPointSet\(bool, System\.Collections\.Generic\.List\<DiGi\.Geometry\.Spatial\.Classes\.Point3D\>, DiGi\.Core\.Classes\.Color, double, double\)\.point3Ds') and [color](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFPointSet.GLTFPointSet(bool,System.Collections.Generic.List_DiGi.Geometry.Spatial.Classes.Point3D_,DiGi.Core.Classes.Color,double,double).color 'DiGi\.GLTF\.Classes\.GLTFPointSet\.GLTFPointSet\(bool, System\.Collections\.Generic\.List\<DiGi\.Geometry\.Spatial\.Classes\.Point3D\>, DiGi\.Core\.Classes\.Color, double, double\)\.color') and must not mutate them afterwards.
+
+```csharp
+internal GLTFPointSet(bool adopt, System.Collections.Generic.List<DiGi.Geometry.Spatial.Classes.Point3D>? point3Ds, DiGi.Core.Classes.Color? color, double opacity, double size);
+```
+#### Parameters
+
+<a name='DiGi.GLTF.Classes.GLTFPointSet.GLTFPointSet(bool,System.Collections.Generic.List_DiGi.Geometry.Spatial.Classes.Point3D_,DiGi.Core.Classes.Color,double,double).adopt'></a>
+
+`adopt` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+Signature discriminator; always pass true\.
+
+<a name='DiGi.GLTF.Classes.GLTFPointSet.GLTFPointSet(bool,System.Collections.Generic.List_DiGi.Geometry.Spatial.Classes.Point3D_,DiGi.Core.Classes.Color,double,double).point3Ds'></a>
+
+`point3Ds` [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Geometry\.Spatial\.Classes\.Point3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.classes.point3d 'DiGi\.Geometry\.Spatial\.Classes\.Point3D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+The [DiGi\.Geometry\.Spatial\.Classes\.Point3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.classes.point3d 'DiGi\.Geometry\.Spatial\.Classes\.Point3D') list adopted by the set\. This value can be null\.
+
+<a name='DiGi.GLTF.Classes.GLTFPointSet.GLTFPointSet(bool,System.Collections.Generic.List_DiGi.Geometry.Spatial.Classes.Point3D_,DiGi.Core.Classes.Color,double,double).color'></a>
+
+`color` [DiGi\.Core\.Classes\.Color](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.color 'DiGi\.Core\.Classes\.Color')
+
+The [DiGi\.Core\.Classes\.Color](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.color 'DiGi\.Core\.Classes\.Color') adopted by the set\. This value can be null\.
+
+<a name='DiGi.GLTF.Classes.GLTFPointSet.GLTFPointSet(bool,System.Collections.Generic.List_DiGi.Geometry.Spatial.Classes.Point3D_,DiGi.Core.Classes.Color,double,double).opacity'></a>
+
+`opacity` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The opacity of the points\.
+
+<a name='DiGi.GLTF.Classes.GLTFPointSet.GLTFPointSet(bool,System.Collections.Generic.List_DiGi.Geometry.Spatial.Classes.Point3D_,DiGi.Core.Classes.Color,double,double).size'></a>
+
+`size` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The point size in screen pixels\.
+
+<a name='DiGi.GLTF.Classes.GLTFPointSet.GLTFPointSet(DiGi.GLTF.Classes.GLTFPointSet)'></a>
+
+## GLTFPointSet\(GLTFPointSet\) Constructor
+
+Initializes a new instance of the [GLTFPointSet](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFPointSet 'DiGi\.GLTF\.Classes\.GLTFPointSet') class by copying an existing [GLTFPointSet](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFPointSet 'DiGi\.GLTF\.Classes\.GLTFPointSet') instance\.
+
+```csharp
+public GLTFPointSet(DiGi.GLTF.Classes.GLTFPointSet? gLTFPointSet);
+```
+#### Parameters
+
+<a name='DiGi.GLTF.Classes.GLTFPointSet.GLTFPointSet(DiGi.GLTF.Classes.GLTFPointSet).gLTFPointSet'></a>
+
+`gLTFPointSet` [GLTFPointSet](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFPointSet 'DiGi\.GLTF\.Classes\.GLTFPointSet')
+
+The [GLTFPointSet](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFPointSet 'DiGi\.GLTF\.Classes\.GLTFPointSet') instance to copy from\. This value can be null\.
+
+<a name='DiGi.GLTF.Classes.GLTFPointSet.GLTFPointSet(System.Collections.Generic.IEnumerable_DiGi.Geometry.Spatial.Classes.Point3D_,DiGi.Core.Classes.Color,double,double)'></a>
+
+## GLTFPointSet\(IEnumerable\<Point3D\>, Color, double, double\) Constructor
+
+Initializes a new instance of the [GLTFPointSet](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFPointSet 'DiGi\.GLTF\.Classes\.GLTFPointSet') class\.
+
+```csharp
+public GLTFPointSet(System.Collections.Generic.IEnumerable<DiGi.Geometry.Spatial.Classes.Point3D>? point3Ds, DiGi.Core.Classes.Color? color, double opacity, double size);
+```
+#### Parameters
+
+<a name='DiGi.GLTF.Classes.GLTFPointSet.GLTFPointSet(System.Collections.Generic.IEnumerable_DiGi.Geometry.Spatial.Classes.Point3D_,DiGi.Core.Classes.Color,double,double).point3Ds'></a>
+
+`point3Ds` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[DiGi\.Geometry\.Spatial\.Classes\.Point3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.classes.point3d 'DiGi\.Geometry\.Spatial\.Classes\.Point3D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The [DiGi\.Geometry\.Spatial\.Classes\.Point3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.classes.point3d 'DiGi\.Geometry\.Spatial\.Classes\.Point3D') instances of the set\. This value can be null\.
+
+<a name='DiGi.GLTF.Classes.GLTFPointSet.GLTFPointSet(System.Collections.Generic.IEnumerable_DiGi.Geometry.Spatial.Classes.Point3D_,DiGi.Core.Classes.Color,double,double).color'></a>
+
+`color` [DiGi\.Core\.Classes\.Color](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.color 'DiGi\.Core\.Classes\.Color')
+
+The [DiGi\.Core\.Classes\.Color](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.color 'DiGi\.Core\.Classes\.Color') of the points\. If this value is null, the colour of the node is used\.
+
+<a name='DiGi.GLTF.Classes.GLTFPointSet.GLTFPointSet(System.Collections.Generic.IEnumerable_DiGi.Geometry.Spatial.Classes.Point3D_,DiGi.Core.Classes.Color,double,double).opacity'></a>
+
+`opacity` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The opacity of the points where 1 is fully opaque and 0 is fully transparent\.
+
+<a name='DiGi.GLTF.Classes.GLTFPointSet.GLTFPointSet(System.Collections.Generic.IEnumerable_DiGi.Geometry.Spatial.Classes.Point3D_,DiGi.Core.Classes.Color,double,double).size'></a>
+
+`size` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The point size in screen pixels; [System\.Double\.NaN](https://learn.microsoft.com/en-us/dotnet/api/system.double.nan 'System\.Double\.NaN') or a value less than or equal to 0 means the viewer default\.
+
+<a name='DiGi.GLTF.Classes.GLTFPointSet.GLTFPointSet(System.Text.Json.Nodes.JsonObject)'></a>
+
+## GLTFPointSet\(JsonObject\) Constructor
+
+Initializes a new instance of the [GLTFPointSet](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFPointSet 'DiGi\.GLTF\.Classes\.GLTFPointSet') class using the specified [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')\.
+
+```csharp
+public GLTFPointSet(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.GLTF.Classes.GLTFPointSet.GLTFPointSet(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject') containing the data to initialize the set\. This value can be null\.
+### Properties
+
+<a name='DiGi.GLTF.Classes.GLTFPointSet.Color'></a>
+
+## GLTFPointSet\.Color Property
+
+Gets the [DiGi\.Core\.Classes\.Color](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.color 'DiGi\.Core\.Classes\.Color') of the points; null means the colour of the node\.
+
+```csharp
+public DiGi.Core.Classes.Color? Color { get; }
+```
+
+#### Property Value
+[DiGi\.Core\.Classes\.Color](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.color 'DiGi\.Core\.Classes\.Color')
+
+<a name='DiGi.GLTF.Classes.GLTFPointSet.Color_Direct'></a>
+
+## GLTFPointSet\.Color\_Direct Property
+
+Gets the [DiGi\.Core\.Classes\.Color](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.color 'DiGi\.Core\.Classes\.Color') of the points without cloning\.
+
+Performance path for large scene generation: the returned instance must not be mutated.
+
+```csharp
+internal DiGi.Core.Classes.Color? Color_Direct { internal get; }
+```
+
+#### Property Value
+[DiGi\.Core\.Classes\.Color](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.color 'DiGi\.Core\.Classes\.Color')
+
+<a name='DiGi.GLTF.Classes.GLTFPointSet.Opacity'></a>
+
+## GLTFPointSet\.Opacity Property
+
+Gets the opacity of the points where 1 is fully opaque and 0 is fully transparent\.
+
+```csharp
+public double Opacity { get; }
+```
+
+#### Property Value
+[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+<a name='DiGi.GLTF.Classes.GLTFPointSet.Point3Ds'></a>
+
+## GLTFPointSet\.Point3Ds Property
+
+Gets copies of the [DiGi\.Geometry\.Spatial\.Classes\.Point3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.classes.point3d 'DiGi\.Geometry\.Spatial\.Classes\.Point3D') instances of the set\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.Geometry.Spatial.Classes.Point3D>? Point3Ds { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Geometry\.Spatial\.Classes\.Point3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.classes.point3d 'DiGi\.Geometry\.Spatial\.Classes\.Point3D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.GLTF.Classes.GLTFPointSet.Point3Ds_Direct'></a>
+
+## GLTFPointSet\.Point3Ds\_Direct Property
+
+Gets the [DiGi\.Geometry\.Spatial\.Classes\.Point3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.classes.point3d 'DiGi\.Geometry\.Spatial\.Classes\.Point3D') instances of the set without cloning\.
+
+Performance path for large scene generation: the returned instances must not be mutated.
+
+```csharp
+internal System.Collections.Generic.List<DiGi.Geometry.Spatial.Classes.Point3D>? Point3Ds_Direct { internal get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Geometry\.Spatial\.Classes\.Point3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.classes.point3d 'DiGi\.Geometry\.Spatial\.Classes\.Point3D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.GLTF.Classes.GLTFPointSet.Size'></a>
+
+## GLTFPointSet\.Size Property
+
+Gets the point size in screen pixels; [System\.Double\.NaN](https://learn.microsoft.com/en-us/dotnet/api/system.double.nan 'System\.Double\.NaN') or a value less than or equal to 0 means the viewer default\.
+
+```csharp
+public double Size { get; }
+```
+
+#### Property Value
+[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
 
 <a name='DiGi.GLTF.Classes.GLTFScene'></a>
 

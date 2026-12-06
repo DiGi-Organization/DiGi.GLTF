@@ -54,7 +54,7 @@ namespace DiGi.GLTF
             List<GLTFBatch> gLTFBatches_Temp = [];
             foreach (GLTFBatch gLTFBatch in gLTFBatches)
             {
-                if (gLTFBatch is not null && gLTFBatch.Positions.Length > 0 && gLTFBatch.Indexes.Length > 0)
+                if (gLTFBatch is not null && gLTFBatch.Positions.Length > 0 && (gLTFBatch.Indexes.Length > 0 || gLTFBatch.Mode == 0))
                 {
                     gLTFBatches_Temp.Add(gLTFBatch);
                 }
@@ -65,7 +65,7 @@ namespace DiGi.GLTF
                 return null;
             }
 
-            // Binary buffer layout: per batch [positions | colors | objectIds | indices].
+            // Binary buffer layout: per batch [positions | colors | objectIds | indices]; point batches have no indices.
             // All sections are naturally 4-byte aligned (float32, 4 x uint8 per vertex, float32, uint32).
             int[][] byteOffsets = new int[gLTFBatches_Temp.Count][];
             int binaryLength = 0;
@@ -141,6 +141,15 @@ namespace DiGi.GLTF
                 utf8JsonWriter.WriteEndObject();
                 utf8JsonWriter.WriteEndArray();
 
+                // Buffer views and accessors are numbered with running counters: point batches have no index buffer view.
+                int[] accessorIndexes = new int[gLTFBatches.Count];
+                int accessorCount = 0;
+                for (int i = 0; i < gLTFBatches.Count; i++)
+                {
+                    accessorIndexes[i] = accessorCount;
+                    accessorCount += gLTFBatches[i].Indexes.Length > 0 ? 4 : 3;
+                }
+
                 utf8JsonWriter.WriteStartArray("bufferViews");
                 for (int i = 0; i < gLTFBatches.Count; i++)
                 {
@@ -148,7 +157,10 @@ namespace DiGi.GLTF
                     WriteBufferView(utf8JsonWriter, byteOffsets[i][0], gLTFBatch.Positions.Length * sizeof(float), 34962);
                     WriteBufferView(utf8JsonWriter, byteOffsets[i][1], gLTFBatch.Colors.Length, 34962);
                     WriteBufferView(utf8JsonWriter, byteOffsets[i][2], gLTFBatch.ObjectIds.Length * sizeof(float), 34962);
-                    WriteBufferView(utf8JsonWriter, byteOffsets[i][3], gLTFBatch.Indexes.Length * sizeof(int), 34963);
+                    if (gLTFBatch.Indexes.Length > 0)
+                    {
+                        WriteBufferView(utf8JsonWriter, byteOffsets[i][3], gLTFBatch.Indexes.Length * sizeof(int), 34963);
+                    }
                 }
                 utf8JsonWriter.WriteEndArray();
 
@@ -157,7 +169,9 @@ namespace DiGi.GLTF
                 {
                     GLTFBatch gLTFBatch = gLTFBatches[i];
                     int vertexCount = gLTFBatch.ObjectIds.Length;
-                    int bufferViewIndex = i * 4;
+
+                    // Buffer views and accessors share the same numbering.
+                    int bufferViewIndex = accessorIndexes[i];
 
                     // POSITION (min/max are required by the glTF specification).
                     utf8JsonWriter.WriteStartObject();
@@ -194,33 +208,54 @@ namespace DiGi.GLTF
                     utf8JsonWriter.WriteString("type", "SCALAR");
                     utf8JsonWriter.WriteEndObject();
 
-                    // Indices.
-                    utf8JsonWriter.WriteStartObject();
-                    utf8JsonWriter.WriteNumber("bufferView", bufferViewIndex + 3);
-                    utf8JsonWriter.WriteNumber("componentType", 5125);
-                    utf8JsonWriter.WriteNumber("count", gLTFBatch.Indexes.Length);
-                    utf8JsonWriter.WriteString("type", "SCALAR");
-                    utf8JsonWriter.WriteEndObject();
+                    // Indices (none for points).
+                    if (gLTFBatch.Indexes.Length > 0)
+                    {
+                        utf8JsonWriter.WriteStartObject();
+                        utf8JsonWriter.WriteNumber("bufferView", bufferViewIndex + 3);
+                        utf8JsonWriter.WriteNumber("componentType", 5125);
+                        utf8JsonWriter.WriteNumber("count", gLTFBatch.Indexes.Length);
+                        utf8JsonWriter.WriteString("type", "SCALAR");
+                        utf8JsonWriter.WriteEndObject();
+                    }
                 }
                 utf8JsonWriter.WriteEndArray();
+
+                bool unlit = false;
 
                 utf8JsonWriter.WriteStartArray("materials");
                 for (int i = 0; i < gLTFBatches.Count; i++)
                 {
+                    GLTFBatch gLTFBatch = gLTFBatches[i];
+
                     utf8JsonWriter.WriteStartObject();
-                    utf8JsonWriter.WriteString("name", gLTFBatches[i].Blended ? "Batched blended" : "Batched opaque");
-                    utf8JsonWriter.WriteStartObject("pbrMetallicRoughness");
-                    utf8JsonWriter.WriteStartArray("baseColorFactor");
-                    utf8JsonWriter.WriteNumberValue(1);
-                    utf8JsonWriter.WriteNumberValue(1);
-                    utf8JsonWriter.WriteNumberValue(1);
-                    utf8JsonWriter.WriteNumberValue(1);
-                    utf8JsonWriter.WriteEndArray();
-                    utf8JsonWriter.WriteNumber("metallicFactor", 0);
-                    utf8JsonWriter.WriteNumber("roughnessFactor", 0.9);
-                    utf8JsonWriter.WriteEndObject();
-                    utf8JsonWriter.WriteBoolean("doubleSided", true);
-                    if (gLTFBatches[i].Blended)
+                    if (gLTFBatch.Mode == 4)
+                    {
+                        utf8JsonWriter.WriteString("name", gLTFBatch.Blended ? "Batched blended" : "Batched opaque");
+                        utf8JsonWriter.WriteStartObject("pbrMetallicRoughness");
+                        utf8JsonWriter.WriteStartArray("baseColorFactor");
+                        utf8JsonWriter.WriteNumberValue(1);
+                        utf8JsonWriter.WriteNumberValue(1);
+                        utf8JsonWriter.WriteNumberValue(1);
+                        utf8JsonWriter.WriteNumberValue(1);
+                        utf8JsonWriter.WriteEndArray();
+                        utf8JsonWriter.WriteNumber("metallicFactor", 0);
+                        utf8JsonWriter.WriteNumber("roughnessFactor", 0.9);
+                        utf8JsonWriter.WriteEndObject();
+                        utf8JsonWriter.WriteBoolean("doubleSided", true);
+                    }
+                    else
+                    {
+                        // Lines and points are unlit: their vertex colors are shown as they are.
+                        unlit = true;
+                        utf8JsonWriter.WriteString("name", string.Concat("Batched ", BatchKind(gLTFBatch.Mode), gLTFBatch.Blended ? " blended" : " opaque"));
+                        utf8JsonWriter.WriteStartObject("extensions");
+                        utf8JsonWriter.WriteStartObject("KHR_materials_unlit");
+                        utf8JsonWriter.WriteEndObject();
+                        utf8JsonWriter.WriteEndObject();
+                    }
+
+                    if (gLTFBatch.Blended)
                     {
                         utf8JsonWriter.WriteString("alphaMode", "BLEND");
                     }
@@ -228,32 +263,62 @@ namespace DiGi.GLTF
                 }
                 utf8JsonWriter.WriteEndArray();
 
+                if (unlit)
+                {
+                    utf8JsonWriter.WriteStartArray("extensionsUsed");
+                    utf8JsonWriter.WriteStringValue("KHR_materials_unlit");
+                    utf8JsonWriter.WriteEndArray();
+                }
+
                 utf8JsonWriter.WriteStartArray("meshes");
                 for (int i = 0; i < gLTFBatches.Count; i++)
                 {
+                    GLTFBatch gLTFBatch = gLTFBatches[i];
+                    int accessorIndex = accessorIndexes[i];
+
                     utf8JsonWriter.WriteStartObject();
-                    utf8JsonWriter.WriteString("name", gLTFBatches[i].Blended ? "Batch blended" : "Batch opaque");
+                    utf8JsonWriter.WriteString("name", gLTFBatch.Mode == 4 ? (gLTFBatch.Blended ? "Batch blended" : "Batch opaque") : string.Concat("Batch ", BatchKind(gLTFBatch.Mode), gLTFBatch.Blended ? " blended" : " opaque"));
                     utf8JsonWriter.WriteStartArray("primitives");
                     utf8JsonWriter.WriteStartObject();
                     utf8JsonWriter.WriteStartObject("attributes");
-                    utf8JsonWriter.WriteNumber("POSITION", i * 4);
-                    utf8JsonWriter.WriteNumber("COLOR_0", i * 4 + 1);
-                    utf8JsonWriter.WriteNumber("_OBJECTID", i * 4 + 2);
+                    utf8JsonWriter.WriteNumber("POSITION", accessorIndex);
+                    utf8JsonWriter.WriteNumber("COLOR_0", accessorIndex + 1);
+                    utf8JsonWriter.WriteNumber("_OBJECTID", accessorIndex + 2);
                     utf8JsonWriter.WriteEndObject();
-                    utf8JsonWriter.WriteNumber("indices", i * 4 + 3);
+                    if (gLTFBatch.Indexes.Length > 0)
+                    {
+                        utf8JsonWriter.WriteNumber("indices", accessorIndex + 3);
+                    }
                     utf8JsonWriter.WriteNumber("material", i);
-                    utf8JsonWriter.WriteNumber("mode", 4);
+                    utf8JsonWriter.WriteNumber("mode", gLTFBatch.Mode);
+                    if (gLTFBatch.Mode != 4 && gLTFBatch.PixelSize > 0)
+                    {
+                        utf8JsonWriter.WriteStartObject("extras");
+                        utf8JsonWriter.WriteNumber(gLTFBatch.Mode == 1 ? "thickness" : "size", gLTFBatch.PixelSize);
+                        utf8JsonWriter.WriteEndObject();
+                    }
                     utf8JsonWriter.WriteEndObject();
                     utf8JsonWriter.WriteEndArray();
                     utf8JsonWriter.WriteEndObject();
                 }
                 utf8JsonWriter.WriteEndArray();
 
+                // Node extras end up in the userData of the object three.js creates for the node.
                 utf8JsonWriter.WriteStartArray("nodes");
                 for (int i = 0; i < gLTFBatches.Count; i++)
                 {
+                    GLTFBatch gLTFBatch = gLTFBatches[i];
+
                     utf8JsonWriter.WriteStartObject();
                     utf8JsonWriter.WriteNumber("mesh", i);
+                    utf8JsonWriter.WriteStartObject("extras");
+                    utf8JsonWriter.WriteNumber("batchIndex", i);
+                    utf8JsonWriter.WriteString("kind", BatchKind(gLTFBatch.Mode));
+                    if (gLTFBatch.Mode != 4 && gLTFBatch.PixelSize > 0)
+                    {
+                        utf8JsonWriter.WriteNumber(gLTFBatch.Mode == 1 ? "thickness" : "size", gLTFBatch.PixelSize);
+                    }
+                    utf8JsonWriter.WriteEndObject();
                     utf8JsonWriter.WriteEndObject();
                 }
                 utf8JsonWriter.WriteEndArray();
@@ -286,6 +351,19 @@ namespace DiGi.GLTF
                         utf8JsonWriter.WriteNumber("vertexCount", gLTFBatchEntry.VertexCount);
                         utf8JsonWriter.WriteNumber("indexStart", gLTFBatchEntry.IndexStart);
                         utf8JsonWriter.WriteNumber("indexCount", gLTFBatchEntry.IndexCount);
+                        utf8JsonWriter.WriteStartArray("ranges");
+                        foreach (GLTFBatchRange gLTFBatchRange in gLTFBatchEntry.Ranges)
+                        {
+                            utf8JsonWriter.WriteStartObject();
+                            utf8JsonWriter.WriteNumber("batchIndex", gLTFBatchRange.BatchIndex);
+                            utf8JsonWriter.WriteNumber("vertexStart", gLTFBatchRange.VertexStart);
+                            utf8JsonWriter.WriteNumber("vertexCount", gLTFBatchRange.VertexCount);
+                            utf8JsonWriter.WriteNumber("indexStart", gLTFBatchRange.IndexStart);
+                            utf8JsonWriter.WriteNumber("indexCount", gLTFBatchRange.IndexCount);
+                            utf8JsonWriter.WriteString("kind", gLTFBatchRange.Kind);
+                            utf8JsonWriter.WriteEndObject();
+                        }
+                        utf8JsonWriter.WriteEndArray();
                         utf8JsonWriter.WritePropertyName("properties");
                         if (string.IsNullOrWhiteSpace(gLTFBatchEntry.Properties))
                         {
@@ -406,6 +484,11 @@ namespace DiGi.GLTF
             utf8JsonWriter.WriteNumber("Y", y);
             utf8JsonWriter.WriteNumber("Z", z);
             utf8JsonWriter.WriteEndObject();
+        }
+
+        private static string BatchKind(int mode)
+        {
+            return mode == 1 ? "lines" : mode == 0 ? "points" : "mesh";
         }
 
         private static void WriteBufferView(Utf8JsonWriter utf8JsonWriter, int byteOffset, int byteLength, int target)

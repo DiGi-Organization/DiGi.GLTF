@@ -81,10 +81,13 @@ public interface IGLTFObject : DiGi.Core.Interfaces.IObject
 
 Derived  
 ↳ [GLTFCamera](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFCamera 'DiGi\.GLTF\.Classes\.GLTFCamera')  
+↳ [GLTFConversionSummary](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFConversionSummary 'DiGi\.GLTF\.Classes\.GLTFConversionSummary')  
 ↳ [GLTFLight](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFLight 'DiGi\.GLTF\.Classes\.GLTFLight')  
+↳ [GLTFLineSet](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFLineSet 'DiGi\.GLTF\.Classes\.GLTFLineSet')  
 ↳ [GLTFModel](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFModel 'DiGi\.GLTF\.Classes\.GLTFModel')  
 ↳ [GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Classes\.GLTFNode')  
 ↳ [GLTFNodeConverter&lt;TSerializableObject&gt;](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNodeConverter_TSerializableObject_ 'DiGi\.GLTF\.Classes\.GLTFNodeConverter\<TSerializableObject\>')  
+↳ [GLTFPointSet](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFPointSet 'DiGi\.GLTF\.Classes\.GLTFPointSet')  
 ↳ [GLTFScene](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFScene 'DiGi\.GLTF\.Classes\.GLTFScene')  
 ↳ [IGLTFNodeConverter](DiGi.GLTF.Interfaces.md#DiGi.GLTF.Interfaces.IGLTFNodeConverter 'DiGi\.GLTF\.Interfaces\.IGLTFNodeConverter')  
 ↳ [IGLTFSerializableObject](DiGi.GLTF.Interfaces.md#DiGi.GLTF.Interfaces.IGLTFSerializableObject 'DiGi\.GLTF\.Interfaces\.IGLTFSerializableObject')
@@ -103,9 +106,12 @@ public interface IGLTFSerializableObject : DiGi.GLTF.Interfaces.IGLTFObject, DiG
 
 Derived  
 ↳ [GLTFCamera](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFCamera 'DiGi\.GLTF\.Classes\.GLTFCamera')  
+↳ [GLTFConversionSummary](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFConversionSummary 'DiGi\.GLTF\.Classes\.GLTFConversionSummary')  
 ↳ [GLTFLight](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFLight 'DiGi\.GLTF\.Classes\.GLTFLight')  
+↳ [GLTFLineSet](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFLineSet 'DiGi\.GLTF\.Classes\.GLTFLineSet')  
 ↳ [GLTFModel](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFModel 'DiGi\.GLTF\.Classes\.GLTFModel')  
 ↳ [GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Classes\.GLTFNode')  
+↳ [GLTFPointSet](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFPointSet 'DiGi\.GLTF\.Classes\.GLTFPointSet')  
 ↳ [GLTFScene](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFScene 'DiGi\.GLTF\.Classes\.GLTFScene')
 
 Implements [IGLTFObject](DiGi.GLTF.Interfaces.md#DiGi.GLTF.Interfaces.IGLTFObject 'DiGi\.GLTF\.Interfaces\.IGLTFObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')

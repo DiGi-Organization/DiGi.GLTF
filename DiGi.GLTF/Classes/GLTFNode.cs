@@ -1,6 +1,7 @@
 using DiGi.Core.Classes;
 using DiGi.Geometry.Spatial.Classes;
 using DiGi.GLTF.Interfaces;
+using System.Collections.Generic;
 using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
 
@@ -29,8 +30,15 @@ namespace DiGi.GLTF.Classes
         [JsonInclude, JsonPropertyName(nameof(Properties))]
         private readonly string? properties;
 
+        [JsonInclude, JsonPropertyName(nameof(LineSets))]
+        private readonly List<GLTFLineSet>? lineSets;
+
+        [JsonInclude, JsonPropertyName(nameof(PointSets))]
+        private readonly List<GLTFPointSet>? pointSets;
+
         /// <summary>
-        /// Initializes a new instance of the <see cref="GLTFNode"/> class.
+        /// Initializes a new instance of the <see cref="GLTFNode"/> class with surface geometry only.
+        /// <para>Kept next to the overload with line and point sets for compatibility with existing callers; it leaves <see cref="LineSets"/> and <see cref="PointSets"/> null.</para>
         /// </summary>
         /// <param name="name">The display name of the node.</param>
         /// <param name="reference">The unique reference identifying the source object of the node.</param>
@@ -49,8 +57,56 @@ namespace DiGi.GLTF.Classes
         }
 
         /// <summary>
+        /// Initializes a new instance of the <see cref="GLTFNode"/> class with surface geometry, line sets and point sets.
+        /// <para>A node without <paramref name="mesh3D"/> but with line or point sets is valid.</para>
+        /// </summary>
+        /// <param name="name">The display name of the node.</param>
+        /// <param name="reference">The unique reference identifying the source object of the node.</param>
+        /// <param name="mesh3D">The triangulated <see cref="Mesh3D"/> surface geometry of the node. This value can be null.</param>
+        /// <param name="color">The <see cref="Color"/> used to render the surface. This value can be null.</param>
+        /// <param name="opacity">The opacity of the surface where 1 is fully opaque and 0 is fully transparent.</param>
+        /// <param name="properties">The JSON string with the properties of the source object displayed in the properties panel. This value can be null.</param>
+        /// <param name="lineSets">The <see cref="GLTFLineSet"/> instances of the node. This value can be null.</param>
+        /// <param name="pointSets">The <see cref="GLTFPointSet"/> instances of the node. This value can be null.</param>
+        public GLTFNode(
+            string? name,
+            string? reference,
+            Mesh3D? mesh3D,
+            Color? color,
+            double opacity,
+            string? properties,
+            IEnumerable<GLTFLineSet>? lineSets,
+            IEnumerable<GLTFPointSet>? pointSets)
+            : this(name, reference, mesh3D, color, opacity, properties)
+        {
+            if (lineSets != null)
+            {
+                this.lineSets = [];
+                foreach (GLTFLineSet gLTFLineSet in lineSets)
+                {
+                    if (gLTFLineSet != null)
+                    {
+                        this.lineSets.Add(new GLTFLineSet(gLTFLineSet));
+                    }
+                }
+            }
+
+            if (pointSets != null)
+            {
+                this.pointSets = [];
+                foreach (GLTFPointSet gLTFPointSet in pointSets)
+                {
+                    if (gLTFPointSet != null)
+                    {
+                        this.pointSets.Add(new GLTFPointSet(gLTFPointSet));
+                    }
+                }
+            }
+        }
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="GLTFNode"/> class adopting the given instances without cloning.
-        /// <para>Performance path for large scene generation: the caller transfers ownership of <paramref name="mesh3D"/> and <paramref name="color"/> and must not mutate them afterwards.</para>
+        /// <para>Performance path for large scene generation: the caller transfers ownership of <paramref name="mesh3D"/>, <paramref name="color"/>, <paramref name="lineSets"/> and <paramref name="pointSets"/> and must not mutate them afterwards.</para>
         /// </summary>
         /// <param name="adopt">Signature discriminator; always pass true.</param>
         /// <param name="name">The display name of the node.</param>
@@ -59,7 +115,18 @@ namespace DiGi.GLTF.Classes
         /// <param name="color">The <see cref="Core.Classes.Color"/> adopted by the node. This value can be null.</param>
         /// <param name="opacity">The opacity of the node where 1 is fully opaque and 0 is fully transparent.</param>
         /// <param name="properties">The JSON string with the properties of the source object. This value can be null.</param>
-        internal GLTFNode(bool adopt, string? name, string? reference, Mesh3D? mesh3D, Color? color, double opacity, string? properties)
+        /// <param name="lineSets">The <see cref="GLTFLineSet"/> list adopted by the node. This value can be null.</param>
+        /// <param name="pointSets">The <see cref="GLTFPointSet"/> list adopted by the node. This value can be null.</param>
+        internal GLTFNode(
+            bool adopt,
+            string? name,
+            string? reference,
+            Mesh3D? mesh3D,
+            Color? color,
+            double opacity,
+            string? properties,
+            List<GLTFLineSet>? lineSets = null,
+            List<GLTFPointSet>? pointSets = null)
         {
             this.name = name;
             this.reference = reference;
@@ -67,6 +134,8 @@ namespace DiGi.GLTF.Classes
             this.color = color;
             this.opacity = opacity;
             this.properties = properties;
+            this.lineSets = lineSets;
+            this.pointSets = pointSets;
         }
 
         /// <summary>
@@ -84,6 +153,30 @@ namespace DiGi.GLTF.Classes
                 color = Core.Query.Clone(gLTFNode.color);
                 opacity = gLTFNode.opacity;
                 properties = gLTFNode.properties;
+
+                if (gLTFNode.lineSets != null)
+                {
+                    lineSets = [];
+                    foreach (GLTFLineSet gLTFLineSet in gLTFNode.lineSets)
+                    {
+                        if (gLTFLineSet != null)
+                        {
+                            lineSets.Add(new GLTFLineSet(gLTFLineSet));
+                        }
+                    }
+                }
+
+                if (gLTFNode.pointSets != null)
+                {
+                    pointSets = [];
+                    foreach (GLTFPointSet gLTFPointSet in gLTFNode.pointSets)
+                    {
+                        if (gLTFPointSet != null)
+                        {
+                            pointSets.Add(new GLTFPointSet(gLTFPointSet));
+                        }
+                    }
+                }
             }
         }
 
@@ -143,6 +236,78 @@ namespace DiGi.GLTF.Classes
             get
             {
                 return color;
+            }
+        }
+
+        /// <summary>
+        /// Gets copies of the <see cref="GLTFLineSet"/> instances of the node.
+        /// </summary>
+        [JsonIgnore]
+        public List<GLTFLineSet>? LineSets
+        {
+            get
+            {
+                if (lineSets == null)
+                {
+                    return null;
+                }
+
+                List<GLTFLineSet> result = new(lineSets.Count);
+                foreach (GLTFLineSet gLTFLineSet in lineSets)
+                {
+                    result.Add(new GLTFLineSet(gLTFLineSet));
+                }
+
+                return result;
+            }
+        }
+
+        /// <summary>
+        /// Gets the <see cref="GLTFLineSet"/> instances of the node without cloning.
+        /// <para>Performance path for large scene generation: the returned instances must not be mutated.</para>
+        /// </summary>
+        [JsonIgnore]
+        internal List<GLTFLineSet>? LineSets_Direct
+        {
+            get
+            {
+                return lineSets;
+            }
+        }
+
+        /// <summary>
+        /// Gets copies of the <see cref="GLTFPointSet"/> instances of the node.
+        /// </summary>
+        [JsonIgnore]
+        public List<GLTFPointSet>? PointSets
+        {
+            get
+            {
+                if (pointSets == null)
+                {
+                    return null;
+                }
+
+                List<GLTFPointSet> result = new(pointSets.Count);
+                foreach (GLTFPointSet gLTFPointSet in pointSets)
+                {
+                    result.Add(new GLTFPointSet(gLTFPointSet));
+                }
+
+                return result;
+            }
+        }
+
+        /// <summary>
+        /// Gets the <see cref="GLTFPointSet"/> instances of the node without cloning.
+        /// <para>Performance path for large scene generation: the returned instances must not be mutated.</para>
+        /// </summary>
+        [JsonIgnore]
+        internal List<GLTFPointSet>? PointSets_Direct
+        {
+            get
+            {
+                return pointSets;
             }
         }
 

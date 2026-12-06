@@ -8,12 +8,12 @@ namespace DiGi.GLTF
     public static partial class Create
     {
         /// <summary>
-        /// Merges the node geometry of the specified <see cref="Classes.GLTFScene"/> into a minimal set of <see cref="GLTFBatch"/> draw units (one opaque, one alpha-blended when required).
-        /// <para>Per-object styling is baked into vertex colors and per-object identity is encoded as a per-vertex object id, so thousands of objects render with one or two WebGL draw calls while remaining individually selectable. Each object occupies a contiguous vertex and index range recorded in its <see cref="GLTFBatchEntry"/>.</para>
+        /// Merges the node geometry of the specified <see cref="Classes.GLTFScene"/> into a minimal set of <see cref="GLTFBatch"/> draw units.
+        /// <para>Surfaces go into one opaque and one alpha-blended triangle batch (batch indices 0 and 1, or 0 when only one exists), followed by one line batch per (alpha mode, thickness) and one point batch per (alpha mode, size). Per-object styling is baked into vertex colors and per-object identity is encoded as a per-vertex object id, so thousands of objects render with a few WebGL draw calls while remaining individually selectable. Each part of an object occupies a contiguous vertex and index range recorded in the <see cref="GLTFBatchEntry.Ranges"/> of its entry.</para>
         /// </summary>
         /// <param name="gLTFScene">The <see cref="Classes.GLTFScene"/> to be batched. This value can be null.</param>
         /// <param name="gLTFBatchEntries">The identity entries of all batched objects; the list index of an entry is the object id encoded in the vertex attribute.</param>
-        /// <returns>A list of <see cref="GLTFBatch"/> instances (opaque first, blended second when present), or null if the scene has no valid geometry.</returns>
+        /// <returns>A list of <see cref="GLTFBatch"/> instances (opaque triangles, blended triangles, lines, points), or null if the scene has no valid geometry.</returns>
         public static List<GLTFBatch>? GLTFBatches(this GLTFScene? gLTFScene, out List<GLTFBatchEntry> gLTFBatchEntries)
         {
             gLTFBatchEntries = [];
@@ -24,46 +24,88 @@ namespace DiGi.GLTF
                 return null;
             }
 
-            // First pass: count vertices and triangles per alpha group to allocate exact buffers.
-            int vertexCount_Opaque = 0;
-            int triangleCount_Opaque = 0;
-            int vertexCount_Blended = 0;
-            int triangleCount_Blended = 0;
-
-            List<Mesh3D> mesh3Ds = new(gLTFNodes.Count);
+            // First pass: count vertices and indices per (mode, alpha mode, pixel size) group to allocate exact buffers.
+            Dictionary<(int Mode, bool Blended, double PixelSize), int[]> counts = [];
+            List<(int Mode, bool Blended, double PixelSize)> keys = [];
             List<GLTFNode> gLTFNodes_Valid = new(gLTFNodes.Count);
-            List<bool> blendedFlags = new(gLTFNodes.Count);
 
             foreach (GLTFNode gLTFNode in gLTFNodes)
             {
-                Mesh3D? mesh3D = gLTFNode?.Mesh3D_Direct;
-                if (gLTFNode is null || mesh3D is null)
+                if (gLTFNode is null)
                 {
                     continue;
                 }
 
-                int pointsCount = mesh3D.PointsCount;
-                int trianglesCount = mesh3D.TrianglesCount;
-                if (pointsCount <= 0 || trianglesCount <= 0)
+                bool valid = false;
+
+                Mesh3D? mesh3D = gLTFNode.Mesh3D_Direct;
+                if (mesh3D is not null && mesh3D.PointsCount > 0 && mesh3D.TrianglesCount > 0)
                 {
-                    continue;
+                    (int Mode, bool Blended, double PixelSize) key = (4, gLTFNode.Opacity < 1, double.NaN);
+                    if (!counts.TryGetValue(key, out int[]? count))
+                    {
+                        count = new int[2];
+                        counts[key] = count;
+                        keys.Add(key);
+                    }
+
+                    count[0] += mesh3D.PointsCount;
+                    count[1] += mesh3D.TrianglesCount * 3;
+                    valid = true;
                 }
 
-                bool blended = gLTFNode.Opacity < 1;
-
-                mesh3Ds.Add(mesh3D);
-                gLTFNodes_Valid.Add(gLTFNode);
-                blendedFlags.Add(blended);
-
-                if (blended)
+                List<GLTFLineSet>? gLTFLineSets = gLTFNode.LineSets_Direct;
+                if (gLTFLineSets is not null)
                 {
-                    vertexCount_Blended += pointsCount;
-                    triangleCount_Blended += trianglesCount;
+                    foreach (GLTFLineSet gLTFLineSet in gLTFLineSets)
+                    {
+                        int segmentCount = gLTFLineSet?.Segment3Ds_Direct?.Count ?? 0;
+                        if (segmentCount == 0)
+                        {
+                            continue;
+                        }
+
+                        (int Mode, bool Blended, double PixelSize) key = (1, gLTFLineSet!.Opacity < 1, gLTFLineSet.Thickness > 0 ? gLTFLineSet.Thickness : double.NaN);
+                        if (!counts.TryGetValue(key, out int[]? count))
+                        {
+                            count = new int[2];
+                            counts[key] = count;
+                            keys.Add(key);
+                        }
+
+                        count[0] += segmentCount * 2;
+                        count[1] += segmentCount * 2;
+                        valid = true;
+                    }
                 }
-                else
+
+                List<GLTFPointSet>? gLTFPointSets = gLTFNode.PointSets_Direct;
+                if (gLTFPointSets is not null)
                 {
-                    vertexCount_Opaque += pointsCount;
-                    triangleCount_Opaque += trianglesCount;
+                    foreach (GLTFPointSet gLTFPointSet in gLTFPointSets)
+                    {
+                        int pointCount = gLTFPointSet?.Point3Ds_Direct?.Count ?? 0;
+                        if (pointCount == 0)
+                        {
+                            continue;
+                        }
+
+                        (int Mode, bool Blended, double PixelSize) key = (0, gLTFPointSet!.Opacity < 1, gLTFPointSet.Size > 0 ? gLTFPointSet.Size : double.NaN);
+                        if (!counts.TryGetValue(key, out int[]? count))
+                        {
+                            count = new int[2];
+                            counts[key] = count;
+                            keys.Add(key);
+                        }
+
+                        count[0] += pointCount;
+                        valid = true;
+                    }
+                }
+
+                if (valid)
+                {
+                    gLTFNodes_Valid.Add(gLTFNode);
                 }
             }
 
@@ -72,59 +114,128 @@ namespace DiGi.GLTF
                 return null;
             }
 
-            GLTFBatchBuilder? gLTFBatchBuilder_Opaque = vertexCount_Opaque == 0 ? null : new GLTFBatchBuilder(false, vertexCount_Opaque, triangleCount_Opaque);
-            GLTFBatchBuilder? gLTFBatchBuilder_Blended = vertexCount_Blended == 0 ? null : new GLTFBatchBuilder(true, vertexCount_Blended, triangleCount_Blended);
+            // Batch order: opaque triangles, blended triangles, then lines and points in order of first appearance,
+            // so the triangle batch indices stay 0 and 1 for existing viewers.
+            List<(int Mode, bool Blended, double PixelSize)> keys_Ordered = [];
+            foreach ((int Mode, bool Blended, double PixelSize) key in new (int Mode, bool Blended, double PixelSize)[] { (4, false, double.NaN), (4, true, double.NaN) })
+            {
+                if (counts.ContainsKey(key))
+                {
+                    keys_Ordered.Add(key);
+                }
+            }
 
-            int batchIndex_Opaque = 0;
-            int batchIndex_Blended = gLTFBatchBuilder_Opaque is null ? 0 : 1;
+            foreach (int mode in new int[] { 1, 0 })
+            {
+                foreach ((int Mode, bool Blended, double PixelSize) key in keys)
+                {
+                    if (key.Mode == mode)
+                    {
+                        keys_Ordered.Add(key);
+                    }
+                }
+            }
+
+            Dictionary<(int Mode, bool Blended, double PixelSize), int> batchIndexes = [];
+            List<GLTFBatchBuilder> gLTFBatchBuilders = new(keys_Ordered.Count);
+            for (int i = 0; i < keys_Ordered.Count; i++)
+            {
+                (int Mode, bool Blended, double PixelSize) key = keys_Ordered[i];
+                int[] count = counts[key];
+
+                batchIndexes[key] = i;
+                gLTFBatchBuilders.Add(new GLTFBatchBuilder(key.Mode, key.Blended, key.PixelSize, count[0], count[1]));
+            }
 
             // Second pass: pack positions, colors, object ids and indices into the contiguous buffers.
-            for (int i = 0; i < gLTFNodes_Valid.Count; i++)
+            foreach (GLTFNode gLTFNode in gLTFNodes_Valid)
             {
-                GLTFNode gLTFNode = gLTFNodes_Valid[i];
-                Mesh3D mesh3D = mesh3Ds[i];
-                bool blended = blendedFlags[i];
-
-                GLTFBatchBuilder gLTFBatchBuilder = blended ? gLTFBatchBuilder_Blended! : gLTFBatchBuilder_Opaque!;
-
                 int objectId = gLTFBatchEntries.Count;
+                List<GLTFBatchRange> gLTFBatchRanges = [];
 
-                Color? color = gLTFNode.Color_Direct;
-                byte red = color?.Red ?? byte.MaxValue;
-                byte green = color?.Green ?? byte.MaxValue;
-                byte blue = color?.Blue ?? byte.MaxValue;
+                Mesh3D? mesh3D = gLTFNode.Mesh3D_Direct;
+                if (mesh3D is not null && mesh3D.PointsCount > 0 && mesh3D.TrianglesCount > 0)
+                {
+                    int batchIndex = batchIndexes[(4, gLTFNode.Opacity < 1, double.NaN)];
+                    GLTFBatchBuilder gLTFBatchBuilder = gLTFBatchBuilders[batchIndex];
 
-                double opacity = gLTFNode.Opacity < 0 ? 0 : gLTFNode.Opacity > 1 ? 1 : gLTFNode.Opacity;
-                byte alpha = (byte)System.Math.Round(opacity * (color?.Alpha ?? byte.MaxValue));
+                    int vertexStart = gLTFBatchBuilder.VertexCount;
+                    int indexStart = gLTFBatchBuilder.IndexCount;
 
-                int vertexStart = gLTFBatchBuilder.VertexCount;
-                int indexStart = gLTFBatchBuilder.IndexCount;
+                    gLTFBatchBuilder.Add(mesh3D, objectId, Rgba(gLTFNode.Color_Direct, gLTFNode.Opacity));
 
-                gLTFBatchBuilder.Add(mesh3D, objectId, red, green, blue, alpha);
+                    gLTFBatchRanges.Add(new GLTFBatchRange(batchIndex, vertexStart, gLTFBatchBuilder.VertexCount - vertexStart, indexStart, gLTFBatchBuilder.IndexCount - indexStart, "mesh"));
+                }
 
-                gLTFBatchEntries.Add(new GLTFBatchEntry(
-                    gLTFNode.Reference,
-                    gLTFNode.Name,
-                    gLTFNode.Properties,
-                    blended ? batchIndex_Blended : batchIndex_Opaque,
-                    vertexStart,
-                    gLTFBatchBuilder.VertexCount - vertexStart,
-                    indexStart,
-                    gLTFBatchBuilder.IndexCount - indexStart));
+                List<GLTFLineSet>? gLTFLineSets = gLTFNode.LineSets_Direct;
+                if (gLTFLineSets is not null)
+                {
+                    foreach (GLTFLineSet gLTFLineSet in gLTFLineSets)
+                    {
+                        List<Segment3D>? segment3Ds = gLTFLineSet?.Segment3Ds_Direct;
+                        if (segment3Ds is null || segment3Ds.Count == 0)
+                        {
+                            continue;
+                        }
+
+                        int batchIndex = batchIndexes[(1, gLTFLineSet!.Opacity < 1, gLTFLineSet.Thickness > 0 ? gLTFLineSet.Thickness : double.NaN)];
+                        GLTFBatchBuilder gLTFBatchBuilder = gLTFBatchBuilders[batchIndex];
+
+                        int vertexStart = gLTFBatchBuilder.VertexCount;
+                        int indexStart = gLTFBatchBuilder.IndexCount;
+
+                        gLTFBatchBuilder.AddLines(segment3Ds, objectId, Rgba(gLTFLineSet.Color_Direct ?? gLTFNode.Color_Direct, gLTFLineSet.Opacity));
+
+                        gLTFBatchRanges.Add(new GLTFBatchRange(batchIndex, vertexStart, gLTFBatchBuilder.VertexCount - vertexStart, indexStart, gLTFBatchBuilder.IndexCount - indexStart, "lines"));
+                    }
+                }
+
+                List<GLTFPointSet>? gLTFPointSets = gLTFNode.PointSets_Direct;
+                if (gLTFPointSets is not null)
+                {
+                    foreach (GLTFPointSet gLTFPointSet in gLTFPointSets)
+                    {
+                        List<Point3D>? point3Ds = gLTFPointSet?.Point3Ds_Direct;
+                        if (point3Ds is null || point3Ds.Count == 0)
+                        {
+                            continue;
+                        }
+
+                        int batchIndex = batchIndexes[(0, gLTFPointSet!.Opacity < 1, gLTFPointSet.Size > 0 ? gLTFPointSet.Size : double.NaN)];
+                        GLTFBatchBuilder gLTFBatchBuilder = gLTFBatchBuilders[batchIndex];
+
+                        int vertexStart = gLTFBatchBuilder.VertexCount;
+
+                        gLTFBatchBuilder.AddPoints(point3Ds, objectId, Rgba(gLTFPointSet.Color_Direct ?? gLTFNode.Color_Direct, gLTFPointSet.Opacity));
+
+                        gLTFBatchRanges.Add(new GLTFBatchRange(batchIndex, vertexStart, gLTFBatchBuilder.VertexCount - vertexStart, gLTFBatchBuilder.IndexCount, 0, "points"));
+                    }
+                }
+
+                gLTFBatchEntries.Add(new GLTFBatchEntry(gLTFNode.Reference, gLTFNode.Name, gLTFNode.Properties, gLTFBatchRanges));
             }
 
-            List<GLTFBatch> result = [];
-            if (gLTFBatchBuilder_Opaque is not null)
+            List<GLTFBatch> result = new(gLTFBatchBuilders.Count);
+            foreach (GLTFBatchBuilder gLTFBatchBuilder in gLTFBatchBuilders)
             {
-                result.Add(gLTFBatchBuilder_Opaque.ToGLTFBatch());
-            }
-
-            if (gLTFBatchBuilder_Blended is not null)
-            {
-                result.Add(gLTFBatchBuilder_Blended.ToGLTFBatch());
+                result.Add(gLTFBatchBuilder.ToGLTFBatch());
             }
 
             return result;
+
+            // Vertex colour of a part: the colour (white when null) with its alpha scaled by the clamped opacity.
+            static byte[] Rgba(Color? color, double opacity)
+            {
+                double opacity_Clamped = opacity < 0 ? 0 : opacity > 1 ? 1 : opacity;
+
+                return
+                [
+                    color?.Red ?? byte.MaxValue,
+                    color?.Green ?? byte.MaxValue,
+                    color?.Blue ?? byte.MaxValue,
+                    (byte)System.Math.Round(opacity_Clamped * (color?.Alpha ?? byte.MaxValue))
+                ];
+            }
         }
 
         /// <summary>
@@ -132,7 +243,9 @@ namespace DiGi.GLTF
         /// </summary>
         private sealed class GLTFBatchBuilder
         {
+            private readonly int mode;
             private readonly bool blended;
+            private readonly double pixelSize;
             private readonly float[] positions;
             private readonly byte[] colors;
             private readonly float[] objectIds;
@@ -143,13 +256,15 @@ namespace DiGi.GLTF
             private int vertexCount;
             private int indexCount;
 
-            public GLTFBatchBuilder(bool blended, int vertexCapacity, int triangleCapacity)
+            public GLTFBatchBuilder(int mode, bool blended, double pixelSize, int vertexCapacity, int indexCapacity)
             {
+                this.mode = mode;
                 this.blended = blended;
+                this.pixelSize = pixelSize;
                 positions = new float[vertexCapacity * 3];
                 colors = new byte[vertexCapacity * 4];
                 objectIds = new float[vertexCapacity];
-                indexes = new int[triangleCapacity * 3];
+                indexes = new int[indexCapacity];
             }
 
             public int IndexCount
@@ -168,7 +283,7 @@ namespace DiGi.GLTF
                 }
             }
 
-            public void Add(Mesh3D mesh3D, int objectId, byte red, byte green, byte blue, byte alpha)
+            public void Add(Mesh3D mesh3D, int objectId, byte[] rgba)
             {
                 int vertexOffset = vertexCount;
 
@@ -179,37 +294,9 @@ namespace DiGi.GLTF
                     return;
                 }
 
-                float objectIdValue = objectId;
-
                 for (int i = 0; i < point3Ds.Count; i++)
                 {
-                    Point3D point3D = point3Ds[i];
-
-                    float x = (float)point3D.X;
-                    float y = (float)point3D.Y;
-                    float z = (float)point3D.Z;
-
-                    int positionOffset = vertexCount * 3;
-                    positions[positionOffset] = x;
-                    positions[positionOffset + 1] = y;
-                    positions[positionOffset + 2] = z;
-
-                    if (x < min[0]) min[0] = x;
-                    if (y < min[1]) min[1] = y;
-                    if (z < min[2]) min[2] = z;
-                    if (x > max[0]) max[0] = x;
-                    if (y > max[1]) max[1] = y;
-                    if (z > max[2]) max[2] = z;
-
-                    int colorOffset = vertexCount * 4;
-                    colors[colorOffset] = red;
-                    colors[colorOffset + 1] = green;
-                    colors[colorOffset + 2] = blue;
-                    colors[colorOffset + 3] = alpha;
-
-                    objectIds[vertexCount] = objectIdValue;
-
-                    vertexCount++;
+                    AddVertex(point3Ds[i], objectId, rgba);
                 }
 
                 for (int i = 0; i < triangleIndexes.Count; i++)
@@ -222,9 +309,38 @@ namespace DiGi.GLTF
                 }
             }
 
+            public void AddLines(List<Segment3D> segment3Ds, int objectId, byte[] rgba)
+            {
+                foreach (Segment3D segment3D in segment3Ds)
+                {
+                    if (segment3D?.Start is not Point3D start || segment3D.End is not Point3D end)
+                    {
+                        continue;
+                    }
+
+                    indexes[indexCount] = vertexCount;
+                    indexes[indexCount + 1] = vertexCount + 1;
+                    indexCount += 2;
+
+                    AddVertex(start, objectId, rgba);
+                    AddVertex(end, objectId, rgba);
+                }
+            }
+
+            public void AddPoints(List<Point3D> point3Ds, int objectId, byte[] rgba)
+            {
+                foreach (Point3D point3D in point3Ds)
+                {
+                    if (point3D is not null)
+                    {
+                        AddVertex(point3D, objectId, rgba);
+                    }
+                }
+            }
+
             public GLTFBatch ToGLTFBatch()
             {
-                // The buffers were allocated from exact first-pass counts; trim defensively if a mesh was skipped.
+                // The buffers were allocated from exact first-pass counts; trim defensively if anything was skipped.
                 float[] positions_Result = positions;
                 byte[] colors_Result = colors;
                 float[] objectIds_Result = objectIds;
@@ -248,7 +364,37 @@ namespace DiGi.GLTF
                     System.Array.Copy(indexes, indexes_Result, indexes_Result.Length);
                 }
 
-                return new GLTFBatch(blended, positions_Result, colors_Result, objectIds_Result, indexes_Result, min, max);
+                return new GLTFBatch(mode, pixelSize, blended, positions_Result, colors_Result, objectIds_Result, indexes_Result, min, max);
+            }
+
+
+            public void AddVertex(Point3D point3D, int objectId, byte[] rgba)
+            {
+                float x = (float)point3D.X;
+                float y = (float)point3D.Y;
+                float z = (float)point3D.Z;
+
+                int positionOffset = vertexCount * 3;
+                positions[positionOffset] = x;
+                positions[positionOffset + 1] = y;
+                positions[positionOffset + 2] = z;
+
+                if (x < min[0]) min[0] = x;
+                if (y < min[1]) min[1] = y;
+                if (z < min[2]) min[2] = z;
+                if (x > max[0]) max[0] = x;
+                if (y > max[1]) max[1] = y;
+                if (z > max[2]) max[2] = z;
+
+                int colorOffset = vertexCount * 4;
+                colors[colorOffset] = rgba[0];
+                colors[colorOffset + 1] = rgba[1];
+                colors[colorOffset + 2] = rgba[2];
+                colors[colorOffset + 3] = rgba[3];
+
+                objectIds[vertexCount] = objectId;
+
+                vertexCount++;
             }
         }
     }

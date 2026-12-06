@@ -12,10 +12,10 @@ namespace DiGi.GLTF
     public static partial class Create
     {
         /// <summary>
-        /// Creates a <see cref="Classes.GLTFScene"/> from the specified <see cref="GLTFNode"/> instances by translating all geometry to a local origin (0, 0, 0).
+        /// Creates a <see cref="Classes.GLTFScene"/> from the specified <see cref="Classes.GLTFNode"/> instances by translating all geometry to a local origin (0, 0, 0).
         /// <para>The reference point removed from the geometry is calculated from the combined bounding box (its centroid in X and Y, its minimum in Z) and stored in <see cref="GLTFScene.ReferencePoint"/> so the original world coordinates can be restored. This avoids floating-point precision issues in WebGL rendering of large GIS coordinates.</para>
         /// </summary>
-        /// <param name="gLTFNodes">The <see cref="GLTFNode"/> instances holding geometry in world coordinates. This value can be null.</param>
+        /// <param name="gLTFNodes">The <see cref="Classes.GLTFNode"/> instances holding geometry in world coordinates. This value can be null.</param>
         /// <param name="name">The display name of the scene.</param>
         /// <param name="gLTFLights">The <see cref="GLTFLight"/> configuration of the scene. If this value is null, default lighting (ambient light and directional sun light) is created.</param>
         /// <param name="gLTFCamera">The <see cref="GLTFCamera"/> of the scene. If this value is null, a default automatically framing camera is created.</param>
@@ -42,7 +42,7 @@ namespace DiGi.GLTF
 
                 gLTFNodes_Temp.Add(gLTFNode);
 
-                BoundingBox3D? boundingBox3D_Temp = gLTFNode.Mesh3D_Direct?.GetBoundingBox();
+                BoundingBox3D? boundingBox3D_Temp = Query.BoundingBox3D(gLTFNode);
                 if (boundingBox3D_Temp is null)
                 {
                     continue;
@@ -85,7 +85,51 @@ namespace DiGi.GLTF
                         mesh3D.Move(vector3D);
                     }
 
-                    gLTFNodes_Result.Add(new GLTFNode(true, gLTFNode.Name, gLTFNode.Reference, mesh3D, gLTFNode.Color_Direct, gLTFNode.Opacity, gLTFNode.Properties));
+                    List<GLTFLineSet>? gLTFLineSets = null;
+                    if (gLTFNode.LineSets_Direct is List<GLTFLineSet> gLTFLineSets_Node)
+                    {
+                        gLTFLineSets = new(gLTFLineSets_Node.Count);
+                        foreach (GLTFLineSet gLTFLineSet in gLTFLineSets_Node)
+                        {
+                            List<Segment3D>? segment3Ds = null;
+                            if (gLTFLineSet.Segment3Ds_Direct is List<Segment3D> segment3Ds_Set)
+                            {
+                                segment3Ds = new(segment3Ds_Set.Count);
+                                foreach (Segment3D segment3D in segment3Ds_Set)
+                                {
+                                    Segment3D segment3D_Moved = new(segment3D);
+                                    segment3D_Moved.Move(vector3D);
+                                    segment3Ds.Add(segment3D_Moved);
+                                }
+                            }
+
+                            gLTFLineSets.Add(new GLTFLineSet(true, segment3Ds, gLTFLineSet.Color_Direct, gLTFLineSet.Opacity, gLTFLineSet.Thickness));
+                        }
+                    }
+
+                    List<GLTFPointSet>? gLTFPointSets = null;
+                    if (gLTFNode.PointSets_Direct is List<GLTFPointSet> gLTFPointSets_Node)
+                    {
+                        gLTFPointSets = new(gLTFPointSets_Node.Count);
+                        foreach (GLTFPointSet gLTFPointSet in gLTFPointSets_Node)
+                        {
+                            List<Point3D>? point3Ds = null;
+                            if (gLTFPointSet.Point3Ds_Direct is List<Point3D> point3Ds_Set)
+                            {
+                                point3Ds = new(point3Ds_Set.Count);
+                                foreach (Point3D point3D in point3Ds_Set)
+                                {
+                                    Point3D point3D_Moved = new(point3D);
+                                    point3D_Moved.Move(vector3D);
+                                    point3Ds.Add(point3D_Moved);
+                                }
+                            }
+
+                            gLTFPointSets.Add(new GLTFPointSet(true, point3Ds, gLTFPointSet.Color_Direct, gLTFPointSet.Opacity, gLTFPointSet.Size));
+                        }
+                    }
+
+                    gLTFNodes_Result.Add(new GLTFNode(true, gLTFNode.Name, gLTFNode.Reference, mesh3D, gLTFNode.Color_Direct, gLTFNode.Opacity, gLTFNode.Properties, gLTFLineSets, gLTFPointSets));
                 }
             }
 
@@ -97,7 +141,7 @@ namespace DiGi.GLTF
 
         /// <summary>
         /// Creates a <see cref="Classes.GLTFScene"/> from the specified <see cref="ISerializableObject"/> instances.
-        /// <para>Objects are converted through <see cref="Convert.ToGLTF_GLTFNodes(ISerializableObject?, double)"/>: registered <see cref="Interfaces.IGLTFNodeConverter"/> instances are consulted first, then <see cref="GLTFNode"/> pass-through and raw <see cref="IGeometry3D"/> triangulation. Unsupported objects are skipped.</para>
+        /// <para>Objects are converted through <see cref="Convert.ToGLTF_GLTFNodes(ISerializableObject?, double)"/>: registered <see cref="Interfaces.IGLTFNodeConverter"/> instances are consulted first, then <see cref="Classes.GLTFNode"/> pass-through and raw <see cref="IGeometry3D"/> triangulation. Unsupported objects are skipped.</para>
         /// </summary>
         /// <param name="serializableObjects">The <see cref="ISerializableObject"/> instances to be displayed. This value can be null.</param>
         /// <param name="name">The display name of the scene.</param>

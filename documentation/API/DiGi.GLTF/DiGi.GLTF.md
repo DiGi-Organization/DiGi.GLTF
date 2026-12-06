@@ -283,9 +283,9 @@ Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system
 
 ## Create\.GLTFBatches\(this GLTFScene, List\<GLTFBatchEntry\>\) Method
 
-Merges the node geometry of the specified [GLTFScene](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFScene 'DiGi\.GLTF\.Classes\.GLTFScene') into a minimal set of [GLTFBatch](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFBatch 'DiGi\.GLTF\.Classes\.GLTFBatch') draw units \(one opaque, one alpha\-blended when required\)\.
+Merges the node geometry of the specified [GLTFScene](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFScene 'DiGi\.GLTF\.Classes\.GLTFScene') into a minimal set of [GLTFBatch](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFBatch 'DiGi\.GLTF\.Classes\.GLTFBatch') draw units\.
 
-Per-object styling is baked into vertex colors and per-object identity is encoded as a per-vertex object id, so thousands of objects render with one or two WebGL draw calls while remaining individually selectable. Each object occupies a contiguous vertex and index range recorded in its [GLTFBatchEntry](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFBatchEntry 'DiGi\.GLTF\.Classes\.GLTFBatchEntry').
+Surfaces go into one opaque and one alpha-blended triangle batch (batch indices 0 and 1, or 0 when only one exists), followed by one line batch per (alpha mode, thickness) and one point batch per (alpha mode, size). Per-object styling is baked into vertex colors and per-object identity is encoded as a per-vertex object id, so thousands of objects render with a few WebGL draw calls while remaining individually selectable. Each part of an object occupies a contiguous vertex and index range recorded in the [Ranges](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFBatchEntry.Ranges 'DiGi\.GLTF\.Classes\.GLTFBatchEntry\.Ranges') of its entry.
 
 ```csharp
 public static System.Collections.Generic.List<DiGi.GLTF.Classes.GLTFBatch>? GLTFBatches(this DiGi.GLTF.Classes.GLTFScene? gLTFScene, out System.Collections.Generic.List<DiGi.GLTF.Classes.GLTFBatchEntry> gLTFBatchEntries);
@@ -306,7 +306,7 @@ The identity entries of all batched objects; the list index of an entry is the o
 
 #### Returns
 [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[GLTFBatch](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFBatch 'DiGi\.GLTF\.Classes\.GLTFBatch')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
-A list of [GLTFBatch](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFBatch 'DiGi\.GLTF\.Classes\.GLTFBatch') instances \(opaque first, blended second when present\), or null if the scene has no valid geometry\.
+A list of [GLTFBatch](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFBatch 'DiGi\.GLTF\.Classes\.GLTFBatch') instances \(opaque triangles, blended triangles, lines, points\), or null if the scene has no valid geometry\.
 
 <a name='DiGi.GLTF.Create.GLTFLights()'></a>
 
@@ -324,11 +324,193 @@ public static System.Collections.Generic.List<DiGi.GLTF.Classes.GLTFLight> GLTFL
 [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[GLTFLight](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFLight 'DiGi\.GLTF\.Classes\.GLTFLight')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
 A list of [GLTFLight](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFLight 'DiGi\.GLTF\.Classes\.GLTFLight') instances with the default lighting configuration\.
 
+<a name='DiGi.GLTF.Create.GLTFLineSet(thisSystem.Collections.Generic.IEnumerable_DiGi.Geometry.Spatial.Interfaces.ISegmentable3D_,DiGi.Core.Classes.Color,double,double)'></a>
+
+## Create\.GLTFLineSet\(this IEnumerable\<ISegmentable3D\>, Color, double, double\) Method
+
+Creates a [GLTFLineSet](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFLineSet 'DiGi\.GLTF\.Classes\.GLTFLineSet') from the segments of the specified [DiGi\.Geometry\.Spatial\.Interfaces\.ISegmentable3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.isegmentable3d 'DiGi\.Geometry\.Spatial\.Interfaces\.ISegmentable3D') instances\.
+
+```csharp
+public static DiGi.GLTF.Classes.GLTFLineSet? GLTFLineSet(this System.Collections.Generic.IEnumerable<DiGi.Geometry.Spatial.Interfaces.ISegmentable3D>? segmentable3Ds, DiGi.Core.Classes.Color? color, double opacity, double thickness);
+```
+#### Parameters
+
+<a name='DiGi.GLTF.Create.GLTFLineSet(thisSystem.Collections.Generic.IEnumerable_DiGi.Geometry.Spatial.Interfaces.ISegmentable3D_,DiGi.Core.Classes.Color,double,double).segmentable3Ds'></a>
+
+`segmentable3Ds` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[DiGi\.Geometry\.Spatial\.Interfaces\.ISegmentable3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.isegmentable3d 'DiGi\.Geometry\.Spatial\.Interfaces\.ISegmentable3D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The [DiGi\.Geometry\.Spatial\.Interfaces\.ISegmentable3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.isegmentable3d 'DiGi\.Geometry\.Spatial\.Interfaces\.ISegmentable3D') instances whose segments form the set\. This value can be null\.
+
+<a name='DiGi.GLTF.Create.GLTFLineSet(thisSystem.Collections.Generic.IEnumerable_DiGi.Geometry.Spatial.Interfaces.ISegmentable3D_,DiGi.Core.Classes.Color,double,double).color'></a>
+
+`color` [DiGi\.Core\.Classes\.Color](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.color 'DiGi\.Core\.Classes\.Color')
+
+The [DiGi\.Core\.Classes\.Color](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.color 'DiGi\.Core\.Classes\.Color') of the lines\. If this value is null, the colour of the node is used\.
+
+<a name='DiGi.GLTF.Create.GLTFLineSet(thisSystem.Collections.Generic.IEnumerable_DiGi.Geometry.Spatial.Interfaces.ISegmentable3D_,DiGi.Core.Classes.Color,double,double).opacity'></a>
+
+`opacity` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The opacity of the lines where 1 is fully opaque and 0 is fully transparent\.
+
+<a name='DiGi.GLTF.Create.GLTFLineSet(thisSystem.Collections.Generic.IEnumerable_DiGi.Geometry.Spatial.Interfaces.ISegmentable3D_,DiGi.Core.Classes.Color,double,double).thickness'></a>
+
+`thickness` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The line thickness in screen pixels; [System\.Double\.NaN](https://learn.microsoft.com/en-us/dotnet/api/system.double.nan 'System\.Double\.NaN') or a value less than or equal to 0 means the viewer default\.
+
+#### Returns
+[GLTFLineSet](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFLineSet 'DiGi\.GLTF\.Classes\.GLTFLineSet')  
+A [GLTFLineSet](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFLineSet 'DiGi\.GLTF\.Classes\.GLTFLineSet'), or null when there are no segments\.
+
+<a name='DiGi.GLTF.Create.GLTFLineSet(thisSystem.Collections.Generic.IEnumerable_DiGi.Geometry.Spatial.Interfaces.ISegmentable3D_,DiGi.Geometry.Visual.Core.Interfaces.ICurveAppearance)'></a>
+
+## Create\.GLTFLineSet\(this IEnumerable\<ISegmentable3D\>, ICurveAppearance\) Method
+
+Creates a [GLTFLineSet](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFLineSet 'DiGi\.GLTF\.Classes\.GLTFLineSet') from the segments of the specified [DiGi\.Geometry\.Spatial\.Interfaces\.ISegmentable3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.isegmentable3d 'DiGi\.Geometry\.Spatial\.Interfaces\.ISegmentable3D') instances styled by an [DiGi\.Geometry\.Visual\.Core\.Interfaces\.ICurveAppearance](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.icurveappearance 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.ICurveAppearance'): its Color, Opacity and Thickness\.
+
+```csharp
+public static DiGi.GLTF.Classes.GLTFLineSet? GLTFLineSet(this System.Collections.Generic.IEnumerable<DiGi.Geometry.Spatial.Interfaces.ISegmentable3D>? segmentable3Ds, DiGi.Geometry.Visual.Core.Interfaces.ICurveAppearance? curveAppearance);
+```
+#### Parameters
+
+<a name='DiGi.GLTF.Create.GLTFLineSet(thisSystem.Collections.Generic.IEnumerable_DiGi.Geometry.Spatial.Interfaces.ISegmentable3D_,DiGi.Geometry.Visual.Core.Interfaces.ICurveAppearance).segmentable3Ds'></a>
+
+`segmentable3Ds` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[DiGi\.Geometry\.Spatial\.Interfaces\.ISegmentable3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.isegmentable3d 'DiGi\.Geometry\.Spatial\.Interfaces\.ISegmentable3D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The [DiGi\.Geometry\.Spatial\.Interfaces\.ISegmentable3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.isegmentable3d 'DiGi\.Geometry\.Spatial\.Interfaces\.ISegmentable3D') instances whose segments form the set\. This value can be null\.
+
+<a name='DiGi.GLTF.Create.GLTFLineSet(thisSystem.Collections.Generic.IEnumerable_DiGi.Geometry.Spatial.Interfaces.ISegmentable3D_,DiGi.Geometry.Visual.Core.Interfaces.ICurveAppearance).curveAppearance'></a>
+
+`curveAppearance` [DiGi\.Geometry\.Visual\.Core\.Interfaces\.ICurveAppearance](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.icurveappearance 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.ICurveAppearance')
+
+The [DiGi\.Geometry\.Visual\.Core\.Interfaces\.ICurveAppearance](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.icurveappearance 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.ICurveAppearance') of the lines\. If this value is null, the node colour, full opacity and the viewer default thickness are used\.
+
+#### Returns
+[GLTFLineSet](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFLineSet 'DiGi\.GLTF\.Classes\.GLTFLineSet')  
+A [GLTFLineSet](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFLineSet 'DiGi\.GLTF\.Classes\.GLTFLineSet'), or null when there are no segments or the appearance is not visible\.
+
+<a name='DiGi.GLTF.Create.GLTFNode(thisDiGi.Geometry.Spatial.Classes.Mesh3D,System.Collections.Generic.IEnumerable_DiGi.GLTF.Classes.GLTFLineSet_,System.Collections.Generic.IEnumerable_DiGi.GLTF.Classes.GLTFPointSet_,string,string,DiGi.Core.Classes.Color,double,string)'></a>
+
+## Create\.GLTFNode\(this Mesh3D, IEnumerable\<GLTFLineSet\>, IEnumerable\<GLTFPointSet\>, string, string, Color, double, string\) Method
+
+Creates a [GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Classes\.GLTFNode') from a surface part, line sets and point sets\.
+
+```csharp
+public static DiGi.GLTF.Classes.GLTFNode? GLTFNode(this DiGi.Geometry.Spatial.Classes.Mesh3D? mesh3D, System.Collections.Generic.IEnumerable<DiGi.GLTF.Classes.GLTFLineSet?>? gLTFLineSets, System.Collections.Generic.IEnumerable<DiGi.GLTF.Classes.GLTFPointSet?>? gLTFPointSets, string? name, string? reference, DiGi.Core.Classes.Color? color, double opacity, string? properties);
+```
+#### Parameters
+
+<a name='DiGi.GLTF.Create.GLTFNode(thisDiGi.Geometry.Spatial.Classes.Mesh3D,System.Collections.Generic.IEnumerable_DiGi.GLTF.Classes.GLTFLineSet_,System.Collections.Generic.IEnumerable_DiGi.GLTF.Classes.GLTFPointSet_,string,string,DiGi.Core.Classes.Color,double,string).mesh3D'></a>
+
+`mesh3D` [DiGi\.Geometry\.Spatial\.Classes\.Mesh3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.classes.mesh3d 'DiGi\.Geometry\.Spatial\.Classes\.Mesh3D')
+
+The triangulated [Mesh3D\(this IGeometry3D, double\)](DiGi.GLTF.md#DiGi.GLTF.Create.Mesh3D(thisDiGi.Geometry.Spatial.Interfaces.IGeometry3D,double) 'DiGi\.GLTF\.Create\.Mesh3D\(this DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D, double\)') surface of the node\. This value can be null\.
+
+<a name='DiGi.GLTF.Create.GLTFNode(thisDiGi.Geometry.Spatial.Classes.Mesh3D,System.Collections.Generic.IEnumerable_DiGi.GLTF.Classes.GLTFLineSet_,System.Collections.Generic.IEnumerable_DiGi.GLTF.Classes.GLTFPointSet_,string,string,DiGi.Core.Classes.Color,double,string).gLTFLineSets'></a>
+
+`gLTFLineSets` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[GLTFLineSet](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFLineSet 'DiGi\.GLTF\.Classes\.GLTFLineSet')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The [GLTFLineSet](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFLineSet 'DiGi\.GLTF\.Classes\.GLTFLineSet') instances of the node; null entries are skipped\. This value can be null\.
+
+<a name='DiGi.GLTF.Create.GLTFNode(thisDiGi.Geometry.Spatial.Classes.Mesh3D,System.Collections.Generic.IEnumerable_DiGi.GLTF.Classes.GLTFLineSet_,System.Collections.Generic.IEnumerable_DiGi.GLTF.Classes.GLTFPointSet_,string,string,DiGi.Core.Classes.Color,double,string).gLTFPointSets'></a>
+
+`gLTFPointSets` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[GLTFPointSet](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFPointSet 'DiGi\.GLTF\.Classes\.GLTFPointSet')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The [GLTFPointSet](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFPointSet 'DiGi\.GLTF\.Classes\.GLTFPointSet') instances of the node; null entries are skipped\. This value can be null\.
+
+<a name='DiGi.GLTF.Create.GLTFNode(thisDiGi.Geometry.Spatial.Classes.Mesh3D,System.Collections.Generic.IEnumerable_DiGi.GLTF.Classes.GLTFLineSet_,System.Collections.Generic.IEnumerable_DiGi.GLTF.Classes.GLTFPointSet_,string,string,DiGi.Core.Classes.Color,double,string).name'></a>
+
+`name` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The display name of the node\.
+
+<a name='DiGi.GLTF.Create.GLTFNode(thisDiGi.Geometry.Spatial.Classes.Mesh3D,System.Collections.Generic.IEnumerable_DiGi.GLTF.Classes.GLTFLineSet_,System.Collections.Generic.IEnumerable_DiGi.GLTF.Classes.GLTFPointSet_,string,string,DiGi.Core.Classes.Color,double,string).reference'></a>
+
+`reference` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The unique reference identifying the source object of the node\.
+
+<a name='DiGi.GLTF.Create.GLTFNode(thisDiGi.Geometry.Spatial.Classes.Mesh3D,System.Collections.Generic.IEnumerable_DiGi.GLTF.Classes.GLTFLineSet_,System.Collections.Generic.IEnumerable_DiGi.GLTF.Classes.GLTFPointSet_,string,string,DiGi.Core.Classes.Color,double,string).color'></a>
+
+`color` [DiGi\.Core\.Classes\.Color](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.color 'DiGi\.Core\.Classes\.Color')
+
+The [DiGi\.Core\.Classes\.Color](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.color 'DiGi\.Core\.Classes\.Color') of the surface, also used by sets without a colour\. This value can be null\.
+
+<a name='DiGi.GLTF.Create.GLTFNode(thisDiGi.Geometry.Spatial.Classes.Mesh3D,System.Collections.Generic.IEnumerable_DiGi.GLTF.Classes.GLTFLineSet_,System.Collections.Generic.IEnumerable_DiGi.GLTF.Classes.GLTFPointSet_,string,string,DiGi.Core.Classes.Color,double,string).opacity'></a>
+
+`opacity` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The opacity of the surface where 1 is fully opaque and 0 is fully transparent\.
+
+<a name='DiGi.GLTF.Create.GLTFNode(thisDiGi.Geometry.Spatial.Classes.Mesh3D,System.Collections.Generic.IEnumerable_DiGi.GLTF.Classes.GLTFLineSet_,System.Collections.Generic.IEnumerable_DiGi.GLTF.Classes.GLTFPointSet_,string,string,DiGi.Core.Classes.Color,double,string).properties'></a>
+
+`properties` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The JSON string with the properties of the source object\. This value can be null\.
+
+#### Returns
+[GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Classes\.GLTFNode')  
+A [GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Classes\.GLTFNode'), or null when it would have no surface, no line set and no point set\.
+
+<a name='DiGi.GLTF.Create.GLTFNode(thisDiGi.Geometry.Spatial.Interfaces.IGeometry3D,DiGi.Geometry.Visual.Core.Interfaces.IAppearance,string,string,string,double)'></a>
+
+## Create\.GLTFNode\(this IGeometry3D, IAppearance, string, string, string, double\) Method
+
+Creates one [GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Classes\.GLTFNode') from 3D geometry styled by an optional [DiGi\.Geometry\.Visual\.Core\.Interfaces\.IAppearance](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.iappearance 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.IAppearance'), in WORLD coordinates\.
+
+Surfaces ([Mesh3D\(this IGeometry3D, double\)](DiGi.GLTF.md#DiGi.GLTF.Create.Mesh3D(thisDiGi.Geometry.Spatial.Interfaces.IGeometry3D,double) 'DiGi\.GLTF\.Create\.Mesh3D\(this DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D, double\)'), [DiGi\.Geometry\.Spatial\.Classes\.Polyhedron](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.classes.polyhedron 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron'), [DiGi\.Geometry\.Spatial\.Classes\.PolygonalFaceExtrusion](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.classes.polygonalfaceextrusion 'DiGi\.Geometry\.Spatial\.Classes\.PolygonalFaceExtrusion'), [DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.ipolygonalface3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D')) become the node surface, with edge line sets when the appearance asks for them: [DiGi\.Geometry\.Visual\.Core\.Interfaces\.IFaceAppearance](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.ifaceappearance 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.IFaceAppearance') external and internal edges, [DiGi\.Geometry\.Visual\.Core\.Interfaces\.IMeshAppearance](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.imeshappearance 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.IMeshAppearance') boundary and auxiliary edges, [DiGi\.Geometry\.Visual\.Core\.Interfaces\.ISurfaceAppearance\.CurveAppearance](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.isurfaceappearance.curveappearance 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.ISurfaceAppearance\.CurveAppearance') face edges. Curves ([DiGi\.Geometry\.Spatial\.Interfaces\.ISegmentable3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.isegmentable3d 'DiGi\.Geometry\.Spatial\.Interfaces\.ISegmentable3D'), closed [DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonal3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.ipolygonal3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonal3D') included) become an outline line set, plus a point set on their vertices when an [DiGi\.Geometry\.Visual\.Core\.Interfaces\.ICurveAppearance](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.icurveappearance 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.ICurveAppearance') has a point appearance. A [DiGi\.Geometry\.Spatial\.Classes\.Point3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.classes.point3d 'DiGi\.Geometry\.Spatial\.Classes\.Point3D') becomes a point set. The thickness of an [DiGi\.Geometry\.Visual\.Core\.Interfaces\.IPointAppearance](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.ipointappearance 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.IPointAppearance') is the line thickness or point size in screen pixels.
+
+```csharp
+public static DiGi.GLTF.Classes.GLTFNode? GLTFNode(this DiGi.Geometry.Spatial.Interfaces.IGeometry3D? geometry3D, DiGi.Geometry.Visual.Core.Interfaces.IAppearance? appearance, string? name, string? reference, string? properties, double tolerance=1E-06);
+```
+#### Parameters
+
+<a name='DiGi.GLTF.Create.GLTFNode(thisDiGi.Geometry.Spatial.Interfaces.IGeometry3D,DiGi.Geometry.Visual.Core.Interfaces.IAppearance,string,string,string,double).geometry3D'></a>
+
+`geometry3D` [DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.igeometry3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D')
+
+The [DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.igeometry3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D') in world coordinates\. This value can be null\.
+
+<a name='DiGi.GLTF.Create.GLTFNode(thisDiGi.Geometry.Spatial.Interfaces.IGeometry3D,DiGi.Geometry.Visual.Core.Interfaces.IAppearance,string,string,string,double).appearance'></a>
+
+`appearance` [DiGi\.Geometry\.Visual\.Core\.Interfaces\.IAppearance](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.iappearance 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.IAppearance')
+
+The [DiGi\.Geometry\.Visual\.Core\.Interfaces\.IAppearance](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.iappearance 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.IAppearance') styling the geometry\. If this value is null, default colours are used\.
+
+<a name='DiGi.GLTF.Create.GLTFNode(thisDiGi.Geometry.Spatial.Interfaces.IGeometry3D,DiGi.Geometry.Visual.Core.Interfaces.IAppearance,string,string,string,double).name'></a>
+
+`name` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The display name of the node\.
+
+<a name='DiGi.GLTF.Create.GLTFNode(thisDiGi.Geometry.Spatial.Interfaces.IGeometry3D,DiGi.Geometry.Visual.Core.Interfaces.IAppearance,string,string,string,double).reference'></a>
+
+`reference` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The unique reference identifying the source object of the node\.
+
+<a name='DiGi.GLTF.Create.GLTFNode(thisDiGi.Geometry.Spatial.Interfaces.IGeometry3D,DiGi.Geometry.Visual.Core.Interfaces.IAppearance,string,string,string,double).properties'></a>
+
+`properties` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The JSON string with the properties of the source object\. This value can be null\.
+
+<a name='DiGi.GLTF.Create.GLTFNode(thisDiGi.Geometry.Spatial.Interfaces.IGeometry3D,DiGi.Geometry.Visual.Core.Interfaces.IAppearance,string,string,string,double).tolerance'></a>
+
+`tolerance` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The distance tolerance used during triangulation\.
+
+#### Returns
+[GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Classes\.GLTFNode')  
+A [GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Classes\.GLTFNode'), or null when the geometry is null or not supported, or the appearance is not visible\.
+
 <a name='DiGi.GLTF.Create.GLTFNode(thisDiGi.Geometry.Spatial.Interfaces.IGeometry3D,string,string,DiGi.Core.Classes.Color,double,string,double)'></a>
 
 ## Create\.GLTFNode\(this IGeometry3D, string, string, Color, double, string, double\) Method
 
-Creates a [GLTFNode\(this IGeometry3D, string, string, Color, double, string, double\)](DiGi.GLTF.md#DiGi.GLTF.Create.GLTFNode(thisDiGi.Geometry.Spatial.Interfaces.IGeometry3D,string,string,DiGi.Core.Classes.Color,double,string,double) 'DiGi\.GLTF\.Create\.GLTFNode\(this DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D, string, string, DiGi\.Core\.Classes\.Color, double, string, double\)') from the specified [DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.igeometry3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D') by triangulating the geometry and applying the given styling\.
+Creates a [GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Classes\.GLTFNode') from the specified [DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.igeometry3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D') by triangulating the geometry and applying the given styling\.
 
 ```csharp
 public static DiGi.GLTF.Classes.GLTFNode? GLTFNode(this DiGi.Geometry.Spatial.Interfaces.IGeometry3D? geometry3D, string? name=null, string? reference=null, DiGi.Core.Classes.Color? color=null, double opacity=1.0, string? properties=null, double tolerance=1E-06);
@@ -379,7 +561,356 @@ The distance tolerance used during triangulation\.
 
 #### Returns
 [GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Classes\.GLTFNode')  
-A [GLTFNode\(this IGeometry3D, string, string, Color, double, string, double\)](DiGi.GLTF.md#DiGi.GLTF.Create.GLTFNode(thisDiGi.Geometry.Spatial.Interfaces.IGeometry3D,string,string,DiGi.Core.Classes.Color,double,string,double) 'DiGi\.GLTF\.Create\.GLTFNode\(this DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D, string, string, DiGi\.Core\.Classes\.Color, double, string, double\)') holding the triangulated geometry, or null if the geometry is null or not supported\.
+A [GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Classes\.GLTFNode') holding the triangulated geometry, or null if the geometry is null or not supported\.
+
+<a name='DiGi.GLTF.Create.GLTFNodes(thisDiGi.Core.Interfaces.ISerializableObject,string,string,double)'></a>
+
+## Create\.GLTFNodes\(this ISerializableObject, string, string, double\) Method
+
+Converts any object accepted by [IsGLTFConvertible\(this Type\)](DiGi.GLTF.md#DiGi.GLTF.Query.IsGLTFConvertible(thisSystem.Type) 'DiGi\.GLTF\.Query\.IsGLTFConvertible\(this System\.Type\)') to [GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Classes\.GLTFNode') instances in WORLD coordinates, choosing the most specific conversion: [GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Classes\.GLTFNode') pass\-through, [DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisualObject](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.ivisualobject 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisualObject'), [DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisualCollection](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.ivisualcollection 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisualCollection'), [DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisual](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.ivisual 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisual'), [DiGi\.Geometry\.Object\.Core\.Interfaces\.IGeometryObject](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.object.core.interfaces.igeometryobject 'DiGi\.Geometry\.Object\.Core\.Interfaces\.IGeometryObject'), [DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.planar.interfaces.igeometry2d 'DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D'), [DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.igeometry3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D')\.
+
+Curves are outlines and closed polygons are not filled. The registered [IGLTFNodeConverter](DiGi.GLTF.Interfaces.md#DiGi.GLTF.Interfaces.IGLTFNodeConverter 'DiGi\.GLTF\.Interfaces\.IGLTFNodeConverter') path ([ToGLTF\_GLTFNodes\(this ISerializableObject, double\)](DiGi.GLTF.md#DiGi.GLTF.Convert.ToGLTF_GLTFNodes(thisDiGi.Core.Interfaces.ISerializableObject,double) 'DiGi\.GLTF\.Convert\.ToGLTF\_GLTFNodes\(this DiGi\.Core\.Interfaces\.ISerializableObject, double\)')) is not used.
+
+```csharp
+public static System.Collections.Generic.List<DiGi.GLTF.Classes.GLTFNode>? GLTFNodes(this DiGi.Core.Interfaces.ISerializableObject? serializableObject, string? reference, string? properties, double tolerance=1E-06);
+```
+#### Parameters
+
+<a name='DiGi.GLTF.Create.GLTFNodes(thisDiGi.Core.Interfaces.ISerializableObject,string,string,double).serializableObject'></a>
+
+`serializableObject` [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')
+
+The object to convert\. This value can be null\.
+
+<a name='DiGi.GLTF.Create.GLTFNodes(thisDiGi.Core.Interfaces.ISerializableObject,string,string,double).reference'></a>
+
+`reference` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The unique reference identifying the source object\.
+
+<a name='DiGi.GLTF.Create.GLTFNodes(thisDiGi.Core.Interfaces.ISerializableObject,string,string,double).properties'></a>
+
+`properties` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The JSON string with the properties of the source object\. This value can be null\.
+
+<a name='DiGi.GLTF.Create.GLTFNodes(thisDiGi.Core.Interfaces.ISerializableObject,string,string,double).tolerance'></a>
+
+`tolerance` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The distance tolerance used during triangulation\.
+
+#### Returns
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Classes\.GLTFNode')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
+The [GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Classes\.GLTFNode') instances, or null when the object is null, hidden or cannot be drawn\.
+
+<a name='DiGi.GLTF.Create.GLTFNodes(thisDiGi.Geometry.Object.Core.Interfaces.IGeometryObject,string,string,double)'></a>
+
+## Create\.GLTFNodes\(this IGeometryObject, string, string, double\) Method
+
+Converts the geometry of an [DiGi\.Geometry\.Object\.Core\.Interfaces\.IGeometryObject](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.object.core.interfaces.igeometryobject 'DiGi\.Geometry\.Object\.Core\.Interfaces\.IGeometryObject') \(read through [DiGi\.Geometry\.Object\.Core\.Interfaces\.IGeometryObject&lt;&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.object.core.interfaces.igeometryobject-1 'DiGi\.Geometry\.Object\.Core\.Interfaces\.IGeometryObject\`1')\) to [GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Classes\.GLTFNode') instances in WORLD coordinates with default colours\.
+
+```csharp
+public static System.Collections.Generic.List<DiGi.GLTF.Classes.GLTFNode>? GLTFNodes(this DiGi.Geometry.Object.Core.Interfaces.IGeometryObject? geometryObject, string? reference, string? properties, double tolerance=1E-06);
+```
+#### Parameters
+
+<a name='DiGi.GLTF.Create.GLTFNodes(thisDiGi.Geometry.Object.Core.Interfaces.IGeometryObject,string,string,double).geometryObject'></a>
+
+`geometryObject` [DiGi\.Geometry\.Object\.Core\.Interfaces\.IGeometryObject](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.object.core.interfaces.igeometryobject 'DiGi\.Geometry\.Object\.Core\.Interfaces\.IGeometryObject')
+
+The [DiGi\.Geometry\.Object\.Core\.Interfaces\.IGeometryObject](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.object.core.interfaces.igeometryobject 'DiGi\.Geometry\.Object\.Core\.Interfaces\.IGeometryObject') to convert\. This value can be null\.
+
+<a name='DiGi.GLTF.Create.GLTFNodes(thisDiGi.Geometry.Object.Core.Interfaces.IGeometryObject,string,string,double).reference'></a>
+
+`reference` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The unique reference identifying the source object\.
+
+<a name='DiGi.GLTF.Create.GLTFNodes(thisDiGi.Geometry.Object.Core.Interfaces.IGeometryObject,string,string,double).properties'></a>
+
+`properties` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The JSON string with the properties of the source object\. This value can be null\.
+
+<a name='DiGi.GLTF.Create.GLTFNodes(thisDiGi.Geometry.Object.Core.Interfaces.IGeometryObject,string,string,double).tolerance'></a>
+
+`tolerance` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The distance tolerance used during triangulation\.
+
+#### Returns
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Classes\.GLTFNode')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
+A list with one [GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Classes\.GLTFNode') named after the object type, or null when the object has no supported geometry\.
+
+<a name='DiGi.GLTF.Create.GLTFNodes(thisDiGi.Geometry.Planar.Interfaces.IGeometry2D,string,string,double)'></a>
+
+## Create\.GLTFNodes\(this IGeometry2D, string, string, double\) Method
+
+Converts 2D geometry to [GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Classes\.GLTFNode') instances in WORLD coordinates: the geometry is placed on the plane z = 0, then converted like 3D geometry\.
+
+```csharp
+public static System.Collections.Generic.List<DiGi.GLTF.Classes.GLTFNode>? GLTFNodes(this DiGi.Geometry.Planar.Interfaces.IGeometry2D? geometry2D, string? reference, string? properties, double tolerance=1E-06);
+```
+#### Parameters
+
+<a name='DiGi.GLTF.Create.GLTFNodes(thisDiGi.Geometry.Planar.Interfaces.IGeometry2D,string,string,double).geometry2D'></a>
+
+`geometry2D` [DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.planar.interfaces.igeometry2d 'DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D')
+
+The [DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.planar.interfaces.igeometry2d 'DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D') to convert\. This value can be null\.
+
+<a name='DiGi.GLTF.Create.GLTFNodes(thisDiGi.Geometry.Planar.Interfaces.IGeometry2D,string,string,double).reference'></a>
+
+`reference` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The unique reference identifying the source object\.
+
+<a name='DiGi.GLTF.Create.GLTFNodes(thisDiGi.Geometry.Planar.Interfaces.IGeometry2D,string,string,double).properties'></a>
+
+`properties` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The JSON string with the properties of the source object\. This value can be null\.
+
+<a name='DiGi.GLTF.Create.GLTFNodes(thisDiGi.Geometry.Planar.Interfaces.IGeometry2D,string,string,double).tolerance'></a>
+
+`tolerance` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The distance tolerance used during triangulation\.
+
+#### Returns
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Classes\.GLTFNode')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
+A list with one [GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Classes\.GLTFNode') named after the 2D geometry type, or null when the geometry is null or not supported\.
+
+<a name='DiGi.GLTF.Create.GLTFNodes(thisDiGi.Geometry.Spatial.Interfaces.IGeometry3D,string,string,double)'></a>
+
+## Create\.GLTFNodes\(this IGeometry3D, string, string, double\) Method
+
+Converts 3D geometry to [GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Classes\.GLTFNode') instances in WORLD coordinates with default colours\.
+
+Surfaces are filled; curves, closed [DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonal3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.ipolygonal3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonal3D') included, are drawn as outlines; points as points (see [GLTFNode\(this IGeometry3D, IAppearance, string, string, string, double\)](DiGi.GLTF.md#DiGi.GLTF.Create.GLTFNode(thisDiGi.Geometry.Spatial.Interfaces.IGeometry3D,DiGi.Geometry.Visual.Core.Interfaces.IAppearance,string,string,string,double) 'DiGi\.GLTF\.Create\.GLTFNode\(this DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D, DiGi\.Geometry\.Visual\.Core\.Interfaces\.IAppearance, string, string, string, double\)')). Unlike [GLTFNode\(this IGeometry3D, string, string, Color, double, string, double\)](DiGi.GLTF.md#DiGi.GLTF.Create.GLTFNode(thisDiGi.Geometry.Spatial.Interfaces.IGeometry3D,string,string,DiGi.Core.Classes.Color,double,string,double) 'DiGi\.GLTF\.Create\.GLTFNode\(this DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D, string, string, DiGi\.Core\.Classes\.Color, double, string, double\)'), a closed polygon is not filled.
+
+```csharp
+public static System.Collections.Generic.List<DiGi.GLTF.Classes.GLTFNode>? GLTFNodes(this DiGi.Geometry.Spatial.Interfaces.IGeometry3D? geometry3D, string? reference, string? properties, double tolerance=1E-06);
+```
+#### Parameters
+
+<a name='DiGi.GLTF.Create.GLTFNodes(thisDiGi.Geometry.Spatial.Interfaces.IGeometry3D,string,string,double).geometry3D'></a>
+
+`geometry3D` [DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.igeometry3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D')
+
+The [DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.igeometry3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D') to convert\. This value can be null\.
+
+<a name='DiGi.GLTF.Create.GLTFNodes(thisDiGi.Geometry.Spatial.Interfaces.IGeometry3D,string,string,double).reference'></a>
+
+`reference` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The unique reference identifying the source object\.
+
+<a name='DiGi.GLTF.Create.GLTFNodes(thisDiGi.Geometry.Spatial.Interfaces.IGeometry3D,string,string,double).properties'></a>
+
+`properties` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The JSON string with the properties of the source object\. This value can be null\.
+
+<a name='DiGi.GLTF.Create.GLTFNodes(thisDiGi.Geometry.Spatial.Interfaces.IGeometry3D,string,string,double).tolerance'></a>
+
+`tolerance` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The distance tolerance used during triangulation\.
+
+#### Returns
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Classes\.GLTFNode')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
+A list with one [GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Classes\.GLTFNode') named after the geometry type, or null when the geometry is null or not supported\.
+
+<a name='DiGi.GLTF.Create.GLTFNodes(thisDiGi.Geometry.Visual.Core.Interfaces.IVisual,string,string,double)'></a>
+
+## Create\.GLTFNodes\(this IVisual, string, string, double\) Method
+
+Converts an [DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisual](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.ivisual 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisual') to [GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Classes\.GLTFNode') instances in WORLD coordinates, keeping its appearance \(colour, opacity, thickness, edge appearances\)\.
+
+2D geometry is placed on the plane z = 0. All parts of one visual (surface, edges, vertices) form one node. An [DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisualCollection](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.ivisualcollection 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisualCollection') gives one node per visual.
+
+```csharp
+public static System.Collections.Generic.List<DiGi.GLTF.Classes.GLTFNode>? GLTFNodes(this DiGi.Geometry.Visual.Core.Interfaces.IVisual? visual, string? reference, string? properties, double tolerance=1E-06);
+```
+#### Parameters
+
+<a name='DiGi.GLTF.Create.GLTFNodes(thisDiGi.Geometry.Visual.Core.Interfaces.IVisual,string,string,double).visual'></a>
+
+`visual` [DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisual](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.ivisual 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisual')
+
+The [DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisual](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.ivisual 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisual') to convert\. This value can be null\.
+
+<a name='DiGi.GLTF.Create.GLTFNodes(thisDiGi.Geometry.Visual.Core.Interfaces.IVisual,string,string,double).reference'></a>
+
+`reference` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The unique reference identifying the source object\.
+
+<a name='DiGi.GLTF.Create.GLTFNodes(thisDiGi.Geometry.Visual.Core.Interfaces.IVisual,string,string,double).properties'></a>
+
+`properties` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The JSON string with the properties of the source object\. This value can be null\.
+
+<a name='DiGi.GLTF.Create.GLTFNodes(thisDiGi.Geometry.Visual.Core.Interfaces.IVisual,string,string,double).tolerance'></a>
+
+`tolerance` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The distance tolerance used during triangulation\.
+
+#### Returns
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Classes\.GLTFNode')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
+The [GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Classes\.GLTFNode') instances, or null when the visual is null, hidden or its geometry is not supported\.
+
+<a name='DiGi.GLTF.Create.GLTFNodes(thisDiGi.Geometry.Visual.Core.Interfaces.IVisualCollection,string,string,double)'></a>
+
+## Create\.GLTFNodes\(this IVisualCollection, string, string, double\) Method
+
+Converts every [DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisual](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.ivisual 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisual') of an [DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisualCollection](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.ivisualcollection 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisualCollection') to [GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Classes\.GLTFNode') instances in WORLD coordinates\.
+
+The visual at index i gets the reference "<reference>/<i>" and its own JSON as properties, so every node is selectable on its own.
+
+```csharp
+public static System.Collections.Generic.List<DiGi.GLTF.Classes.GLTFNode>? GLTFNodes(this DiGi.Geometry.Visual.Core.Interfaces.IVisualCollection? visualCollection, string? reference, string? properties, double tolerance=1E-06);
+```
+#### Parameters
+
+<a name='DiGi.GLTF.Create.GLTFNodes(thisDiGi.Geometry.Visual.Core.Interfaces.IVisualCollection,string,string,double).visualCollection'></a>
+
+`visualCollection` [DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisualCollection](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.ivisualcollection 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisualCollection')
+
+The [DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisualCollection](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.ivisualcollection 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisualCollection') to convert\. This value can be null\.
+
+<a name='DiGi.GLTF.Create.GLTFNodes(thisDiGi.Geometry.Visual.Core.Interfaces.IVisualCollection,string,string,double).reference'></a>
+
+`reference` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The unique reference identifying the collection\.
+
+<a name='DiGi.GLTF.Create.GLTFNodes(thisDiGi.Geometry.Visual.Core.Interfaces.IVisualCollection,string,string,double).properties'></a>
+
+`properties` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The JSON string with the properties of the collection; not used for the nodes, which carry the JSON of their own visual\.
+
+<a name='DiGi.GLTF.Create.GLTFNodes(thisDiGi.Geometry.Visual.Core.Interfaces.IVisualCollection,string,string,double).tolerance'></a>
+
+`tolerance` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The distance tolerance used during triangulation\.
+
+#### Returns
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Classes\.GLTFNode')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
+The [GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Classes\.GLTFNode') instances, or null when the collection is null or nothing in it can be drawn\.
+
+<a name='DiGi.GLTF.Create.GLTFNodes(thisDiGi.Geometry.Visual.Core.Interfaces.IVisualObject,string,string,double)'></a>
+
+## Create\.GLTFNodes\(this IVisualObject, string, string, double\) Method
+
+Converts the visual of an [DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisualObject](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.ivisualobject 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisualObject') to [GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Classes\.GLTFNode') instances in WORLD coordinates\.
+
+When [properties](DiGi.GLTF.md#DiGi.GLTF.Create.GLTFNodes(thisDiGi.Geometry.Visual.Core.Interfaces.IVisualObject,string,string,double).properties 'DiGi\.GLTF\.Create\.GLTFNodes\(this DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisualObject, string, string, double\)\.properties') is null, the nodes carry the JSON of the object the visual displays ([SourceObject\(this IVisualObject\)](DiGi.GLTF.md#DiGi.GLTF.Query.SourceObject(thisDiGi.Geometry.Visual.Core.Interfaces.IVisualObject) 'DiGi\.GLTF\.Query\.SourceObject\(this DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisualObject\)')), or of the visual object itself when it has none.
+
+```csharp
+public static System.Collections.Generic.List<DiGi.GLTF.Classes.GLTFNode>? GLTFNodes(this DiGi.Geometry.Visual.Core.Interfaces.IVisualObject? visualObject, string? reference, string? properties, double tolerance=1E-06);
+```
+#### Parameters
+
+<a name='DiGi.GLTF.Create.GLTFNodes(thisDiGi.Geometry.Visual.Core.Interfaces.IVisualObject,string,string,double).visualObject'></a>
+
+`visualObject` [DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisualObject](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.ivisualobject 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisualObject')
+
+The [DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisualObject](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.ivisualobject 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisualObject') to convert\. This value can be null\.
+
+<a name='DiGi.GLTF.Create.GLTFNodes(thisDiGi.Geometry.Visual.Core.Interfaces.IVisualObject,string,string,double).reference'></a>
+
+`reference` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The unique reference identifying the source object\.
+
+<a name='DiGi.GLTF.Create.GLTFNodes(thisDiGi.Geometry.Visual.Core.Interfaces.IVisualObject,string,string,double).properties'></a>
+
+`properties` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The JSON string with the properties shown for the nodes; null to use the displayed object\.
+
+<a name='DiGi.GLTF.Create.GLTFNodes(thisDiGi.Geometry.Visual.Core.Interfaces.IVisualObject,string,string,double).tolerance'></a>
+
+`tolerance` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The distance tolerance used during triangulation\.
+
+#### Returns
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Classes\.GLTFNode')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
+The [GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Classes\.GLTFNode') instances, or null when the visual object is null, has no visual or nothing can be drawn\.
+
+<a name='DiGi.GLTF.Create.GLTFPointSet(thisSystem.Collections.Generic.IEnumerable_DiGi.Geometry.Spatial.Classes.Point3D_,DiGi.Core.Classes.Color,double,double)'></a>
+
+## Create\.GLTFPointSet\(this IEnumerable\<Point3D\>, Color, double, double\) Method
+
+Creates a [GLTFPointSet](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFPointSet 'DiGi\.GLTF\.Classes\.GLTFPointSet') from the specified points\.
+
+```csharp
+public static DiGi.GLTF.Classes.GLTFPointSet? GLTFPointSet(this System.Collections.Generic.IEnumerable<DiGi.Geometry.Spatial.Classes.Point3D>? point3Ds, DiGi.Core.Classes.Color? color, double opacity, double size);
+```
+#### Parameters
+
+<a name='DiGi.GLTF.Create.GLTFPointSet(thisSystem.Collections.Generic.IEnumerable_DiGi.Geometry.Spatial.Classes.Point3D_,DiGi.Core.Classes.Color,double,double).point3Ds'></a>
+
+`point3Ds` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[DiGi\.Geometry\.Spatial\.Classes\.Point3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.classes.point3d 'DiGi\.Geometry\.Spatial\.Classes\.Point3D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The [DiGi\.Geometry\.Spatial\.Classes\.Point3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.classes.point3d 'DiGi\.Geometry\.Spatial\.Classes\.Point3D') instances of the set\. This value can be null\.
+
+<a name='DiGi.GLTF.Create.GLTFPointSet(thisSystem.Collections.Generic.IEnumerable_DiGi.Geometry.Spatial.Classes.Point3D_,DiGi.Core.Classes.Color,double,double).color'></a>
+
+`color` [DiGi\.Core\.Classes\.Color](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.color 'DiGi\.Core\.Classes\.Color')
+
+The [DiGi\.Core\.Classes\.Color](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.color 'DiGi\.Core\.Classes\.Color') of the points\. If this value is null, the colour of the node is used\.
+
+<a name='DiGi.GLTF.Create.GLTFPointSet(thisSystem.Collections.Generic.IEnumerable_DiGi.Geometry.Spatial.Classes.Point3D_,DiGi.Core.Classes.Color,double,double).opacity'></a>
+
+`opacity` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The opacity of the points where 1 is fully opaque and 0 is fully transparent\.
+
+<a name='DiGi.GLTF.Create.GLTFPointSet(thisSystem.Collections.Generic.IEnumerable_DiGi.Geometry.Spatial.Classes.Point3D_,DiGi.Core.Classes.Color,double,double).size'></a>
+
+`size` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The point size in screen pixels; [System\.Double\.NaN](https://learn.microsoft.com/en-us/dotnet/api/system.double.nan 'System\.Double\.NaN') or a value less than or equal to 0 means the viewer default\.
+
+#### Returns
+[GLTFPointSet](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFPointSet 'DiGi\.GLTF\.Classes\.GLTFPointSet')  
+A [GLTFPointSet](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFPointSet 'DiGi\.GLTF\.Classes\.GLTFPointSet'), or null when there are no points\.
+
+<a name='DiGi.GLTF.Create.GLTFPointSet(thisSystem.Collections.Generic.IEnumerable_DiGi.Geometry.Spatial.Classes.Point3D_,DiGi.Geometry.Visual.Core.Interfaces.IPointAppearance)'></a>
+
+## Create\.GLTFPointSet\(this IEnumerable\<Point3D\>, IPointAppearance\) Method
+
+Creates a [GLTFPointSet](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFPointSet 'DiGi\.GLTF\.Classes\.GLTFPointSet') from the specified points styled by an [DiGi\.Geometry\.Visual\.Core\.Interfaces\.IPointAppearance](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.ipointappearance 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.IPointAppearance'): its Color, Opacity and Thickness \(the point size\)\.
+
+```csharp
+public static DiGi.GLTF.Classes.GLTFPointSet? GLTFPointSet(this System.Collections.Generic.IEnumerable<DiGi.Geometry.Spatial.Classes.Point3D>? point3Ds, DiGi.Geometry.Visual.Core.Interfaces.IPointAppearance? pointAppearance);
+```
+#### Parameters
+
+<a name='DiGi.GLTF.Create.GLTFPointSet(thisSystem.Collections.Generic.IEnumerable_DiGi.Geometry.Spatial.Classes.Point3D_,DiGi.Geometry.Visual.Core.Interfaces.IPointAppearance).point3Ds'></a>
+
+`point3Ds` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[DiGi\.Geometry\.Spatial\.Classes\.Point3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.classes.point3d 'DiGi\.Geometry\.Spatial\.Classes\.Point3D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The [DiGi\.Geometry\.Spatial\.Classes\.Point3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.classes.point3d 'DiGi\.Geometry\.Spatial\.Classes\.Point3D') instances of the set\. This value can be null\.
+
+<a name='DiGi.GLTF.Create.GLTFPointSet(thisSystem.Collections.Generic.IEnumerable_DiGi.Geometry.Spatial.Classes.Point3D_,DiGi.Geometry.Visual.Core.Interfaces.IPointAppearance).pointAppearance'></a>
+
+`pointAppearance` [DiGi\.Geometry\.Visual\.Core\.Interfaces\.IPointAppearance](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.ipointappearance 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.IPointAppearance')
+
+The [DiGi\.Geometry\.Visual\.Core\.Interfaces\.IPointAppearance](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.ipointappearance 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.IPointAppearance') of the points\. If this value is null, the node colour, full opacity and the viewer default size are used\.
+
+#### Returns
+[GLTFPointSet](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFPointSet 'DiGi\.GLTF\.Classes\.GLTFPointSet')  
+A [GLTFPointSet](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFPointSet 'DiGi\.GLTF\.Classes\.GLTFPointSet'), or null when there are no points or the appearance is not visible\.
 
 <a name='DiGi.GLTF.Create.GLTFScene(thisSystem.Collections.Generic.IEnumerable_DiGi.Core.Interfaces.ISerializableObject_,string,DiGi.Core.Classes.Color,double)'></a>
 
@@ -387,7 +918,7 @@ A [GLTFNode\(this IGeometry3D, string, string, Color, double, string, double\)](
 
 Creates a [GLTFScene](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFScene 'DiGi\.GLTF\.Classes\.GLTFScene') from the specified [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject') instances\.
 
-Objects are converted through [ToGLTF\_GLTFNodes\(this ISerializableObject, double\)](DiGi.GLTF.md#DiGi.GLTF.Convert.ToGLTF_GLTFNodes(thisDiGi.Core.Interfaces.ISerializableObject,double) 'DiGi\.GLTF\.Convert\.ToGLTF\_GLTFNodes\(this DiGi\.Core\.Interfaces\.ISerializableObject, double\)'): registered [IGLTFNodeConverter](DiGi.GLTF.Interfaces.md#DiGi.GLTF.Interfaces.IGLTFNodeConverter 'DiGi\.GLTF\.Interfaces\.IGLTFNodeConverter') instances are consulted first, then [GLTFNode\(this IGeometry3D, string, string, Color, double, string, double\)](DiGi.GLTF.md#DiGi.GLTF.Create.GLTFNode(thisDiGi.Geometry.Spatial.Interfaces.IGeometry3D,string,string,DiGi.Core.Classes.Color,double,string,double) 'DiGi\.GLTF\.Create\.GLTFNode\(this DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D, string, string, DiGi\.Core\.Classes\.Color, double, string, double\)') pass-through and raw [DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.igeometry3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D') triangulation. Unsupported objects are skipped.
+Objects are converted through [ToGLTF\_GLTFNodes\(this ISerializableObject, double\)](DiGi.GLTF.md#DiGi.GLTF.Convert.ToGLTF_GLTFNodes(thisDiGi.Core.Interfaces.ISerializableObject,double) 'DiGi\.GLTF\.Convert\.ToGLTF\_GLTFNodes\(this DiGi\.Core\.Interfaces\.ISerializableObject, double\)'): registered [IGLTFNodeConverter](DiGi.GLTF.Interfaces.md#DiGi.GLTF.Interfaces.IGLTFNodeConverter 'DiGi\.GLTF\.Interfaces\.IGLTFNodeConverter') instances are consulted first, then [GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Classes\.GLTFNode') pass-through and raw [DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.igeometry3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D') triangulation. Unsupported objects are skipped.
 
 ```csharp
 public static DiGi.GLTF.Classes.GLTFScene? GLTFScene(this System.Collections.Generic.IEnumerable<DiGi.Core.Interfaces.ISerializableObject>? serializableObjects, string? name=null, DiGi.Core.Classes.Color? color=null, double tolerance=1E-06);
@@ -426,7 +957,7 @@ A [GLTFScene](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFScene 'DiGi\.GLTF\.Clas
 
 ## Create\.GLTFScene\(this IEnumerable\<GLTFNode\>, string, IEnumerable\<GLTFLight\>, GLTFCamera, Point3D\) Method
 
-Creates a [GLTFScene](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFScene 'DiGi\.GLTF\.Classes\.GLTFScene') from the specified [GLTFNode\(this IGeometry3D, string, string, Color, double, string, double\)](DiGi.GLTF.md#DiGi.GLTF.Create.GLTFNode(thisDiGi.Geometry.Spatial.Interfaces.IGeometry3D,string,string,DiGi.Core.Classes.Color,double,string,double) 'DiGi\.GLTF\.Create\.GLTFNode\(this DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D, string, string, DiGi\.Core\.Classes\.Color, double, string, double\)') instances by translating all geometry to a local origin \(0, 0, 0\)\.
+Creates a [GLTFScene](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFScene 'DiGi\.GLTF\.Classes\.GLTFScene') from the specified [GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Classes\.GLTFNode') instances by translating all geometry to a local origin \(0, 0, 0\)\.
 
 The reference point removed from the geometry is calculated from the combined bounding box (its centroid in X and Y, its minimum in Z) and stored in [ReferencePoint](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFScene.ReferencePoint 'DiGi\.GLTF\.Classes\.GLTFScene\.ReferencePoint') so the original world coordinates can be restored. This avoids floating-point precision issues in WebGL rendering of large GIS coordinates.
 
@@ -439,7 +970,7 @@ public static DiGi.GLTF.Classes.GLTFScene? GLTFScene(this System.Collections.Gen
 
 `gLTFNodes` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Classes\.GLTFNode')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
 
-The [GLTFNode\(this IGeometry3D, string, string, Color, double, string, double\)](DiGi.GLTF.md#DiGi.GLTF.Create.GLTFNode(thisDiGi.Geometry.Spatial.Interfaces.IGeometry3D,string,string,DiGi.Core.Classes.Color,double,string,double) 'DiGi\.GLTF\.Create\.GLTFNode\(this DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D, string, string, DiGi\.Core\.Classes\.Color, double, string, double\)') instances holding geometry in world coordinates\. This value can be null\.
+The [GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Classes\.GLTFNode') instances holding geometry in world coordinates\. This value can be null\.
 
 <a name='DiGi.GLTF.Create.GLTFScene(thisSystem.Collections.Generic.IEnumerable_DiGi.GLTF.Classes.GLTFNode_,string,System.Collections.Generic.IEnumerable_DiGi.GLTF.Classes.GLTFLight_,DiGi.GLTF.Classes.GLTFCamera,DiGi.Geometry.Spatial.Classes.Point3D).name'></a>
 
@@ -468,6 +999,53 @@ When non\-null, the [DiGi\.Geometry\.Spatial\.Classes\.Point3D](https://learn.mi
 #### Returns
 [GLTFScene](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFScene 'DiGi\.GLTF\.Classes\.GLTFScene')  
 A [GLTFScene](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFScene 'DiGi\.GLTF\.Classes\.GLTFScene') with geometry translated to the local origin, or null if [gLTFNodes](DiGi.GLTF.md#DiGi.GLTF.Create.GLTFScene(thisSystem.Collections.Generic.IEnumerable_DiGi.GLTF.Classes.GLTFNode_,string,System.Collections.Generic.IEnumerable_DiGi.GLTF.Classes.GLTFLight_,DiGi.GLTF.Classes.GLTFCamera,DiGi.Geometry.Spatial.Classes.Point3D).gLTFNodes 'DiGi\.GLTF\.Create\.GLTFScene\(this System\.Collections\.Generic\.IEnumerable\<DiGi\.GLTF\.Classes\.GLTFNode\>, string, System\.Collections\.Generic\.IEnumerable\<DiGi\.GLTF\.Classes\.GLTFLight\>, DiGi\.GLTF\.Classes\.GLTFCamera, DiGi\.Geometry\.Spatial\.Classes\.Point3D\)\.gLTFNodes') is null\.
+
+<a name='DiGi.GLTF.Create.GLTFScene(thisSystem.Collections.Generic.IEnumerable_System.Text.Json.Nodes.JsonNode_,string,DiGi.GLTF.Classes.GLTFConversionSummary,double,System.Threading.CancellationToken)'></a>
+
+## Create\.GLTFScene\(this IEnumerable\<JsonNode\>, string, GLTFConversionSummary, double, CancellationToken\) Method
+
+Creates a [GLTFScene](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFScene 'DiGi\.GLTF\.Classes\.GLTFScene') from JSON documents, drawing every geometry and visual object found anywhere in them\.
+
+Each document is searched with `Core.Create.SerializableObjectMatches` for types accepted by [IsGLTFConvertible\(this Type\)](DiGi.GLTF.md#DiGi.GLTF.Query.IsGLTFConvertible(thisSystem.Type) 'DiGi\.GLTF\.Query\.IsGLTFConvertible\(this System\.Type\)'); each match is converted by [GLTFNodes\(this ISerializableObject, string, string, double\)](DiGi.GLTF.md#DiGi.GLTF.Create.GLTFNodes(thisDiGi.Core.Interfaces.ISerializableObject,string,string,double) 'DiGi\.GLTF\.Create\.GLTFNodes\(this DiGi\.Core\.Interfaces\.ISerializableObject, string, string, double\)') with the reference "<document index>:<JSON Pointer>", unique per object, and the object JSON as properties.
+
+```csharp
+public static DiGi.GLTF.Classes.GLTFScene? GLTFScene(this System.Collections.Generic.IEnumerable<System.Text.Json.Nodes.JsonNode?>? jsonNodes, string? name, out DiGi.GLTF.Classes.GLTFConversionSummary? gLTFConversionSummary, double tolerance=1E-06, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GLTF.Create.GLTFScene(thisSystem.Collections.Generic.IEnumerable_System.Text.Json.Nodes.JsonNode_,string,DiGi.GLTF.Classes.GLTFConversionSummary,double,System.Threading.CancellationToken).jsonNodes'></a>
+
+`jsonNodes` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.Text\.Json\.Nodes\.JsonNode](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonnode 'System\.Text\.Json\.Nodes\.JsonNode')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The JSON documents; null entries keep their index\. This value can be null\.
+
+<a name='DiGi.GLTF.Create.GLTFScene(thisSystem.Collections.Generic.IEnumerable_System.Text.Json.Nodes.JsonNode_,string,DiGi.GLTF.Classes.GLTFConversionSummary,double,System.Threading.CancellationToken).name'></a>
+
+`name` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The display name of the scene\.
+
+<a name='DiGi.GLTF.Create.GLTFScene(thisSystem.Collections.Generic.IEnumerable_System.Text.Json.Nodes.JsonNode_,string,DiGi.GLTF.Classes.GLTFConversionSummary,double,System.Threading.CancellationToken).gLTFConversionSummary'></a>
+
+`gLTFConversionSummary` [GLTFConversionSummary](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFConversionSummary 'DiGi\.GLTF\.Classes\.GLTFConversionSummary')
+
+The counts of drawn, not drawn and hidden objects; set whenever [jsonNodes](DiGi.GLTF.md#DiGi.GLTF.Create.GLTFScene(thisSystem.Collections.Generic.IEnumerable_System.Text.Json.Nodes.JsonNode_,string,DiGi.GLTF.Classes.GLTFConversionSummary,double,System.Threading.CancellationToken).jsonNodes 'DiGi\.GLTF\.Create\.GLTFScene\(this System\.Collections\.Generic\.IEnumerable\<System\.Text\.Json\.Nodes\.JsonNode\>, string, DiGi\.GLTF\.Classes\.GLTFConversionSummary, double, System\.Threading\.CancellationToken\)\.jsonNodes') is not null, also when nothing can be drawn\.
+
+<a name='DiGi.GLTF.Create.GLTFScene(thisSystem.Collections.Generic.IEnumerable_System.Text.Json.Nodes.JsonNode_,string,DiGi.GLTF.Classes.GLTFConversionSummary,double,System.Threading.CancellationToken).tolerance'></a>
+
+`tolerance` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The distance tolerance used during triangulation\.
+
+<a name='DiGi.GLTF.Create.GLTFScene(thisSystem.Collections.Generic.IEnumerable_System.Text.Json.Nodes.JsonNode_,string,DiGi.GLTF.Classes.GLTFConversionSummary,double,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token to monitor for cancellation requests\.
+
+#### Returns
+[GLTFScene](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFScene 'DiGi\.GLTF\.Classes\.GLTFScene')  
+A [GLTFScene](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFScene 'DiGi\.GLTF\.Classes\.GLTFScene'), or null when [jsonNodes](DiGi.GLTF.md#DiGi.GLTF.Create.GLTFScene(thisSystem.Collections.Generic.IEnumerable_System.Text.Json.Nodes.JsonNode_,string,DiGi.GLTF.Classes.GLTFConversionSummary,double,System.Threading.CancellationToken).jsonNodes 'DiGi\.GLTF\.Create\.GLTFScene\(this System\.Collections\.Generic\.IEnumerable\<System\.Text\.Json\.Nodes\.JsonNode\>, string, DiGi\.GLTF\.Classes\.GLTFConversionSummary, double, System\.Threading\.CancellationToken\)\.jsonNodes') is null or nothing can be drawn\.
 
 <a name='DiGi.GLTF.Create.InstanceBuilder(thisSharpGLTF.Scenes.SceneBuilder,DiGi.Geometry.Visual.Core.Interfaces.IVisualObject)'></a>
 
@@ -887,11 +1465,34 @@ public static class Query
 Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → Query
 ### Methods
 
+<a name='DiGi.GLTF.Query.Appearance(thisDiGi.Geometry.Visual.Core.Interfaces.IVisual)'></a>
+
+## Query\.Appearance\(this IVisual\) Method
+
+Gets the appearance of an [DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisual](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.ivisual 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisual') through its [DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisual&lt;&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.ivisual-2 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisual\`2') interface\.
+
+The non-generic [DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisual](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.ivisual 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisual') does not expose its appearance, so the generic interface is found by reflection; its Appearance property is the contract.
+
+```csharp
+public static DiGi.Geometry.Visual.Core.Interfaces.IAppearance? Appearance(this DiGi.Geometry.Visual.Core.Interfaces.IVisual? visual);
+```
+#### Parameters
+
+<a name='DiGi.GLTF.Query.Appearance(thisDiGi.Geometry.Visual.Core.Interfaces.IVisual).visual'></a>
+
+`visual` [DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisual](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.ivisual 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisual')
+
+The [DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisual](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.ivisual 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisual') to read\. This value can be null\.
+
+#### Returns
+[DiGi\.Geometry\.Visual\.Core\.Interfaces\.IAppearance](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.iappearance 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.IAppearance')  
+The [DiGi\.Geometry\.Visual\.Core\.Interfaces\.IAppearance](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.iappearance 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.IAppearance') of the visual, or null when the visual is null, does not implement [DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisual&lt;&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.ivisual-2 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisual\`2') or has no appearance\.
+
 <a name='DiGi.GLTF.Query.BoundingBox3D(thisDiGi.GLTF.Classes.GLTFNode)'></a>
 
 ## Query\.BoundingBox3D\(this GLTFNode\) Method
 
-Calculates the axis\-aligned bounding box of the geometry held by the specified [GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Classes\.GLTFNode')\.
+Calculates the axis\-aligned bounding box of the geometry held by the specified [GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Classes\.GLTFNode'): its surface, line sets and point sets\.
 
 ```csharp
 public static DiGi.Geometry.Spatial.Classes.BoundingBox3D? BoundingBox3D(this DiGi.GLTF.Classes.GLTFNode? gLTFNode);
@@ -906,7 +1507,7 @@ The [GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Clas
 
 #### Returns
 [DiGi\.Geometry\.Spatial\.Classes\.BoundingBox3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.classes.boundingbox3d 'DiGi\.Geometry\.Spatial\.Classes\.BoundingBox3D')  
-A [DiGi\.Geometry\.Spatial\.Classes\.BoundingBox3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.classes.boundingbox3d 'DiGi\.Geometry\.Spatial\.Classes\.BoundingBox3D') of the node geometry, or null if the node or its mesh is null\.
+A [DiGi\.Geometry\.Spatial\.Classes\.BoundingBox3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.classes.boundingbox3d 'DiGi\.Geometry\.Spatial\.Classes\.BoundingBox3D') of the node surface, line and point geometry, or null if the node is null or has no geometry\.
 
 <a name='DiGi.GLTF.Query.BoundingBox3D(thisDiGi.GLTF.Classes.GLTFScene)'></a>
 
@@ -930,3 +1531,116 @@ The [GLTFScene](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFScene 'DiGi\.GLTF\.Cl
 #### Returns
 [DiGi\.Geometry\.Spatial\.Classes\.BoundingBox3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.classes.boundingbox3d 'DiGi\.Geometry\.Spatial\.Classes\.BoundingBox3D')  
 A [DiGi\.Geometry\.Spatial\.Classes\.BoundingBox3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.classes.boundingbox3d 'DiGi\.Geometry\.Spatial\.Classes\.BoundingBox3D') covering all node geometry, or null if the scene has no valid geometry\.
+
+<a name='DiGi.GLTF.Query.Geometry(thisDiGi.Geometry.Object.Core.Interfaces.IGeometryObject)'></a>
+
+## Query\.Geometry\(this IGeometryObject\) Method
+
+Gets the geometry of an [DiGi\.Geometry\.Object\.Core\.Interfaces\.IGeometryObject](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.object.core.interfaces.igeometryobject 'DiGi\.Geometry\.Object\.Core\.Interfaces\.IGeometryObject') through its [DiGi\.Geometry\.Object\.Core\.Interfaces\.IGeometryObject&lt;&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.object.core.interfaces.igeometryobject-1 'DiGi\.Geometry\.Object\.Core\.Interfaces\.IGeometryObject\`1') interface\.
+
+The non-generic [DiGi\.Geometry\.Object\.Core\.Interfaces\.IGeometryObject](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.object.core.interfaces.igeometryobject 'DiGi\.Geometry\.Object\.Core\.Interfaces\.IGeometryObject') does not expose its geometry, so the generic interface is found by reflection; its Geometry property is the contract.
+
+```csharp
+public static DiGi.Geometry.Core.Interfaces.IGeometry? Geometry(this DiGi.Geometry.Object.Core.Interfaces.IGeometryObject? geometryObject);
+```
+#### Parameters
+
+<a name='DiGi.GLTF.Query.Geometry(thisDiGi.Geometry.Object.Core.Interfaces.IGeometryObject).geometryObject'></a>
+
+`geometryObject` [DiGi\.Geometry\.Object\.Core\.Interfaces\.IGeometryObject](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.object.core.interfaces.igeometryobject 'DiGi\.Geometry\.Object\.Core\.Interfaces\.IGeometryObject')
+
+The [DiGi\.Geometry\.Object\.Core\.Interfaces\.IGeometryObject](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.object.core.interfaces.igeometryobject 'DiGi\.Geometry\.Object\.Core\.Interfaces\.IGeometryObject') to read\. This value can be null\.
+
+#### Returns
+[DiGi\.Geometry\.Core\.Interfaces\.IGeometry](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.core.interfaces.igeometry 'DiGi\.Geometry\.Core\.Interfaces\.IGeometry')  
+The [DiGi\.Geometry\.Core\.Interfaces\.IGeometry](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.core.interfaces.igeometry 'DiGi\.Geometry\.Core\.Interfaces\.IGeometry') of the object, or null when the object is null, does not implement [DiGi\.Geometry\.Object\.Core\.Interfaces\.IGeometryObject&lt;&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.object.core.interfaces.igeometryobject-1 'DiGi\.Geometry\.Object\.Core\.Interfaces\.IGeometryObject\`1') or has no geometry\.
+
+<a name='DiGi.GLTF.Query.IsGLTFConvertible(thisSystem.Type)'></a>
+
+## Query\.IsGLTFConvertible\(this Type\) Method
+
+Determines whether objects of the specified type can be converted to [GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Classes\.GLTFNode') instances by [GLTFNodes\(this ISerializableObject, string, string, double\)](DiGi.GLTF.md#DiGi.GLTF.Create.GLTFNodes(thisDiGi.Core.Interfaces.ISerializableObject,string,string,double) 'DiGi\.GLTF\.Create\.GLTFNodes\(this DiGi\.Core\.Interfaces\.ISerializableObject, string, string, double\)')\.
+
+True for types assignable to [DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisual](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.ivisual 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisual'), [DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisualCollection](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.ivisualcollection 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisualCollection'), [DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisualObject](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.ivisualobject 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisualObject'), [DiGi\.Geometry\.Object\.Core\.Interfaces\.IGeometryObject](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.object.core.interfaces.igeometryobject 'DiGi\.Geometry\.Object\.Core\.Interfaces\.IGeometryObject'), [DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.igeometry3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D'), [DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.planar.interfaces.igeometry2d 'DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D') or [GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Classes\.GLTFNode'). Using this method loads the geometry and visual assemblies, so `Core.Query.Type` can resolve their type names.
+
+```csharp
+public static bool IsGLTFConvertible(this System.Type? type);
+```
+#### Parameters
+
+<a name='DiGi.GLTF.Query.IsGLTFConvertible(thisSystem.Type).type'></a>
+
+`type` [System\.Type](https://learn.microsoft.com/en-us/dotnet/api/system.type 'System\.Type')
+
+The type to check\. This value can be null\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+True when objects of the type can be converted; otherwise false\.
+
+<a name='DiGi.GLTF.Query.IsVisible(thisDiGi.Core.Interfaces.ISerializableObject)'></a>
+
+## Query\.IsVisible\(this ISerializableObject\) Method
+
+Determines whether the specified object is visible: false only for an [DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisual](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.ivisual 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisual'), or an [DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisualObject](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.ivisualobject 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisualObject') whose visual is one, with an appearance whose Visible is false\.
+
+```csharp
+public static bool IsVisible(this DiGi.Core.Interfaces.ISerializableObject? serializableObject);
+```
+#### Parameters
+
+<a name='DiGi.GLTF.Query.IsVisible(thisDiGi.Core.Interfaces.ISerializableObject).serializableObject'></a>
+
+`serializableObject` [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')
+
+The object to check\. This value can be null\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+False when the object is hidden by its appearance; otherwise true\.
+
+<a name='DiGi.GLTF.Query.SourceObject(thisDiGi.Geometry.Visual.Core.Interfaces.IVisualObject)'></a>
+
+## Query\.SourceObject\(this IVisualObject\) Method
+
+Gets the source object of an [DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisualObject](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.ivisualobject 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisualObject') through its [DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisualObject&lt;&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.ivisualobject-2 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisualObject\`2') interface\.
+
+The non-generic [DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisualObject](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.ivisualobject 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisualObject') does not expose its object, so the generic interface is found by reflection; its Object property is the contract.
+
+```csharp
+public static DiGi.Core.Interfaces.ISerializableObject? SourceObject(this DiGi.Geometry.Visual.Core.Interfaces.IVisualObject? visualObject);
+```
+#### Parameters
+
+<a name='DiGi.GLTF.Query.SourceObject(thisDiGi.Geometry.Visual.Core.Interfaces.IVisualObject).visualObject'></a>
+
+`visualObject` [DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisualObject](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.ivisualobject 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisualObject')
+
+The [DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisualObject](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.ivisualobject 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisualObject') to read\. This value can be null\.
+
+#### Returns
+[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')  
+The [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject') the visual object displays, or null when there is none\.
+
+<a name='DiGi.GLTF.Query.Visual(thisDiGi.Geometry.Visual.Core.Interfaces.IVisualObject)'></a>
+
+## Query\.Visual\(this IVisualObject\) Method
+
+Gets the visual of an [DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisualObject](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.ivisualobject 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisualObject') through its [DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisualObject&lt;&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.ivisualobject-1 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisualObject\`1') interface\.
+
+The non-generic [DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisualObject](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.ivisualobject 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisualObject') does not expose its visual, so the generic interface is found by reflection; its Visual property is the contract.
+
+```csharp
+public static DiGi.Geometry.Visual.Core.Interfaces.IVisual? Visual(this DiGi.Geometry.Visual.Core.Interfaces.IVisualObject? visualObject);
+```
+#### Parameters
+
+<a name='DiGi.GLTF.Query.Visual(thisDiGi.Geometry.Visual.Core.Interfaces.IVisualObject).visualObject'></a>
+
+`visualObject` [DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisualObject](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.ivisualobject 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisualObject')
+
+The [DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisualObject](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.ivisualobject 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisualObject') to read\. This value can be null\.
+
+#### Returns
+[DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisual](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.ivisual 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisual')  
+The [DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisual](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.ivisual 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisual') of the object, or null when the object is null, does not implement [DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisualObject&lt;&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.ivisualobject-1 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.IVisualObject\`1') or has no visual\.

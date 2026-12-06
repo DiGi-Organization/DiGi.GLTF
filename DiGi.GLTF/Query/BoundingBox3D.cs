@@ -7,13 +7,83 @@ namespace DiGi.GLTF
     public static partial class Query
     {
         /// <summary>
-        /// Calculates the axis-aligned bounding box of the geometry held by the specified <see cref="GLTFNode"/>.
+        /// Calculates the axis-aligned bounding box of the geometry held by the specified <see cref="GLTFNode"/>: its surface, line sets and point sets.
         /// </summary>
         /// <param name="gLTFNode">The <see cref="GLTFNode"/> to be evaluated. This value can be null.</param>
-        /// <returns>A <see cref="Geometry.Spatial.Classes.BoundingBox3D"/> of the node geometry, or null if the node or its mesh is null.</returns>
+        /// <returns>A <see cref="Geometry.Spatial.Classes.BoundingBox3D"/> of the node surface, line and point geometry, or null if the node is null or has no geometry.</returns>
         public static BoundingBox3D? BoundingBox3D(this GLTFNode? gLTFNode)
         {
-            return gLTFNode?.Mesh3D?.GetBoundingBox();
+            if (gLTFNode is null)
+            {
+                return null;
+            }
+
+            BoundingBox3D? result = gLTFNode.Mesh3D_Direct?.GetBoundingBox();
+
+            List<GLTFLineSet>? gLTFLineSets = gLTFNode.LineSets_Direct;
+            if (gLTFLineSets is not null)
+            {
+                foreach (GLTFLineSet gLTFLineSet in gLTFLineSets)
+                {
+                    List<Segment3D>? segment3Ds = gLTFLineSet?.Segment3Ds_Direct;
+                    if (segment3Ds is null)
+                    {
+                        continue;
+                    }
+
+                    foreach (Segment3D segment3D in segment3Ds)
+                    {
+                        foreach (Point3D? point3D in new Point3D?[] { segment3D?.Start, segment3D?.End })
+                        {
+                            if (point3D is null)
+                            {
+                                continue;
+                            }
+
+                            if (result is null)
+                            {
+                                result = new BoundingBox3D(point3D, point3D);
+                            }
+                            else
+                            {
+                                result.Add(point3D);
+                            }
+                        }
+                    }
+                }
+            }
+
+            List<GLTFPointSet>? gLTFPointSets = gLTFNode.PointSets_Direct;
+            if (gLTFPointSets is not null)
+            {
+                foreach (GLTFPointSet gLTFPointSet in gLTFPointSets)
+                {
+                    List<Point3D>? point3Ds = gLTFPointSet?.Point3Ds_Direct;
+                    if (point3Ds is null)
+                    {
+                        continue;
+                    }
+
+                    foreach (Point3D point3D in point3Ds)
+                    {
+                        if (point3D is null)
+                        {
+                            continue;
+                        }
+
+                        if (result is null)
+                        {
+                            result = new BoundingBox3D(point3D, point3D);
+                        }
+                        else
+                        {
+                            result.Add(point3D);
+                        }
+                    }
+                }
+            }
+
+            return result;
         }
 
         /// <summary>
