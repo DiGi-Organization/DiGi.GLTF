@@ -11,7 +11,7 @@ namespace DiGi.GLTF
     public static partial class Create
     {
         /// <summary>
-        /// Converts any object accepted by <see cref="Query.IsGLTFConvertible(System.Type?)"/> to <see cref="Classes.GLTFNode"/> instances in WORLD coordinates, choosing the most specific conversion: <see cref="Classes.GLTFNode"/> pass-through, <see cref="IVisualObject"/>, <see cref="IVisualCollection"/>, <see cref="IVisual"/>, <see cref="IGeometryObject"/>, <see cref="IGeometry2D"/>, <see cref="IGeometry3D"/>.
+        /// Converts any object accepted by <see cref="Query.IsGLTFConvertible(System.Type?)"/> to <see cref="Classes.GLTFNode"/> instances in WORLD coordinates, choosing the most specific conversion: <see cref="Classes.GLTFNode"/> pass-through, <see cref="View3D"/> (each object referenced by its Guid), <see cref="View3DObject"/>, <see cref="IVisualObject"/>, <see cref="IVisualCollection"/>, <see cref="IVisual"/>, <see cref="IGeometryObject"/>, <see cref="IGeometry2D"/>, <see cref="IGeometry3D"/>.
         /// <para>Curves are outlines and closed polygons are not filled. The registered <see cref="Interfaces.IGLTFNodeConverter"/> path (<see cref="Convert.ToGLTF_GLTFNodes(ISerializableObject?, double)"/>) is not used.</para>
         /// </summary>
         /// <param name="serializableObject">The object to convert. This value can be null.</param>
@@ -24,6 +24,25 @@ namespace DiGi.GLTF
             if (serializableObject is GLTFNode gLTFNode)
             {
                 return [new GLTFNode(gLTFNode)];
+            }
+
+            if (serializableObject is View3D view3D)
+            {
+                List<GLTFNode> gLTFNodes_View3D = [];
+                foreach (View3DObject view3DObject_View3D in view3D.Objects ?? [])
+                {
+                    if (GLTFNodes(view3DObject_View3D, null, null, tolerance) is List<GLTFNode> gLTFNodes_Object)
+                    {
+                        gLTFNodes_View3D.AddRange(gLTFNodes_Object);
+                    }
+                }
+
+                return gLTFNodes_View3D.Count == 0 ? null : gLTFNodes_View3D;
+            }
+
+            if (serializableObject is View3DObject view3DObject)
+            {
+                return GLTFNodes(view3DObject, reference, properties, tolerance);
             }
 
             if (serializableObject is IVisualObject visualObject)

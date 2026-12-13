@@ -1812,6 +1812,9 @@ The domain type handled by the converter\.
 
 Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → GLTFNodeConverter\<TSerializableObject\>
 
+Derived  
+↳ [View3DObjectGLTFNodeConverter](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.View3DObjectGLTFNodeConverter 'DiGi\.GLTF\.Classes\.View3DObjectGLTFNodeConverter')
+
 Implements [IGLTFNodeConverter](DiGi.GLTF.Interfaces.md#DiGi.GLTF.Interfaces.IGLTFNodeConverter 'DiGi\.GLTF\.Interfaces\.IGLTFNodeConverter'), [IGLTFObject](DiGi.GLTF.Interfaces.md#DiGi.GLTF.Interfaces.IGLTFObject 'DiGi\.GLTF\.Interfaces\.IGLTFObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject')
 ### Methods
 
@@ -2325,3 +2328,829 @@ public DiGi.Geometry.Spatial.Classes.Point3D? ReferencePoint { get; }
 
 #### Property Value
 [DiGi\.Geometry\.Spatial\.Classes\.Point3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.classes.point3d 'DiGi\.Geometry\.Spatial\.Classes\.Point3D')
+
+<a name='DiGi.GLTF.Classes.View3D'></a>
+
+## View3D Class
+
+Represents a 3D view document: the camera, lighting and settings of the view, its document coordinate system and work plane, and the [View3DObject](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.View3DObject 'DiGi\.GLTF\.Classes\.View3DObject') instances it holds\.
+
+All coordinates are world DiGi coordinates (Z up). Loading the document restores every setting of the view.
+
+```csharp
+public class View3D : DiGi.Core.Classes.SerializableObject, DiGi.GLTF.Interfaces.IGLTFSerializableObject, DiGi.GLTF.Interfaces.IGLTFObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → View3D
+
+Implements [IGLTFSerializableObject](DiGi.GLTF.Interfaces.md#DiGi.GLTF.Interfaces.IGLTFSerializableObject 'DiGi\.GLTF\.Interfaces\.IGLTFSerializableObject'), [IGLTFObject](DiGi.GLTF.Interfaces.md#DiGi.GLTF.Interfaces.IGLTFObject 'DiGi\.GLTF\.Interfaces\.IGLTFObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.GLTF.Classes.View3D.View3D(DiGi.GLTF.Classes.View3D)'></a>
+
+## View3D\(View3D\) Constructor
+
+Initializes a new instance of the [View3D](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.View3D 'DiGi\.GLTF\.Classes\.View3D') class by copying an existing [View3D](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.View3D 'DiGi\.GLTF\.Classes\.View3D') instance\.
+
+```csharp
+public View3D(DiGi.GLTF.Classes.View3D? view3D);
+```
+#### Parameters
+
+<a name='DiGi.GLTF.Classes.View3D.View3D(DiGi.GLTF.Classes.View3D).view3D'></a>
+
+`view3D` [View3D](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.View3D 'DiGi\.GLTF\.Classes\.View3D')
+
+The [View3D](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.View3D 'DiGi\.GLTF\.Classes\.View3D') instance to copy from\. This value can be null\.
+
+<a name='DiGi.GLTF.Classes.View3D.View3D(string,DiGi.GLTF.Classes.GLTFCamera,DiGi.GLTF.Classes.View3DLighting,DiGi.GLTF.Classes.View3DSettings,DiGi.Geometry.Spatial.Classes.CoordinateSystem3D,DiGi.Geometry.Spatial.Classes.Plane,System.Collections.Generic.IEnumerable_DiGi.GLTF.Classes.View3DObject_)'></a>
+
+## View3D\(string, GLTFCamera, View3DLighting, View3DSettings, CoordinateSystem3D, Plane, IEnumerable\<View3DObject\>\) Constructor
+
+Initializes a new instance of the [View3D](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.View3D 'DiGi\.GLTF\.Classes\.View3D') class\.
+
+```csharp
+public View3D(string? name, DiGi.GLTF.Classes.GLTFCamera? camera, DiGi.GLTF.Classes.View3DLighting? lighting, DiGi.GLTF.Classes.View3DSettings? settings, DiGi.Geometry.Spatial.Classes.CoordinateSystem3D? documentCoordinateSystem, DiGi.Geometry.Spatial.Classes.Plane? workPlane, System.Collections.Generic.IEnumerable<DiGi.GLTF.Classes.View3DObject>? objects);
+```
+#### Parameters
+
+<a name='DiGi.GLTF.Classes.View3D.View3D(string,DiGi.GLTF.Classes.GLTFCamera,DiGi.GLTF.Classes.View3DLighting,DiGi.GLTF.Classes.View3DSettings,DiGi.Geometry.Spatial.Classes.CoordinateSystem3D,DiGi.Geometry.Spatial.Classes.Plane,System.Collections.Generic.IEnumerable_DiGi.GLTF.Classes.View3DObject_).name'></a>
+
+`name` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The display name of the view\. This value can be null\.
+
+<a name='DiGi.GLTF.Classes.View3D.View3D(string,DiGi.GLTF.Classes.GLTFCamera,DiGi.GLTF.Classes.View3DLighting,DiGi.GLTF.Classes.View3DSettings,DiGi.Geometry.Spatial.Classes.CoordinateSystem3D,DiGi.Geometry.Spatial.Classes.Plane,System.Collections.Generic.IEnumerable_DiGi.GLTF.Classes.View3DObject_).camera'></a>
+
+`camera` [GLTFCamera](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFCamera 'DiGi\.GLTF\.Classes\.GLTFCamera')
+
+The [GLTFCamera](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFCamera 'DiGi\.GLTF\.Classes\.GLTFCamera') of the view; null frames the whole scene on load\.
+
+<a name='DiGi.GLTF.Classes.View3D.View3D(string,DiGi.GLTF.Classes.GLTFCamera,DiGi.GLTF.Classes.View3DLighting,DiGi.GLTF.Classes.View3DSettings,DiGi.Geometry.Spatial.Classes.CoordinateSystem3D,DiGi.Geometry.Spatial.Classes.Plane,System.Collections.Generic.IEnumerable_DiGi.GLTF.Classes.View3DObject_).lighting'></a>
+
+`lighting` [View3DLighting](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.View3DLighting 'DiGi\.GLTF\.Classes\.View3DLighting')
+
+The [View3DLighting](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.View3DLighting 'DiGi\.GLTF\.Classes\.View3DLighting') of the view; null uses the viewer defaults\.
+
+<a name='DiGi.GLTF.Classes.View3D.View3D(string,DiGi.GLTF.Classes.GLTFCamera,DiGi.GLTF.Classes.View3DLighting,DiGi.GLTF.Classes.View3DSettings,DiGi.Geometry.Spatial.Classes.CoordinateSystem3D,DiGi.Geometry.Spatial.Classes.Plane,System.Collections.Generic.IEnumerable_DiGi.GLTF.Classes.View3DObject_).settings'></a>
+
+`settings` [View3DSettings](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.View3DSettings 'DiGi\.GLTF\.Classes\.View3DSettings')
+
+The [View3DSettings](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.View3DSettings 'DiGi\.GLTF\.Classes\.View3DSettings') of the view; null uses the viewer defaults\.
+
+<a name='DiGi.GLTF.Classes.View3D.View3D(string,DiGi.GLTF.Classes.GLTFCamera,DiGi.GLTF.Classes.View3DLighting,DiGi.GLTF.Classes.View3DSettings,DiGi.Geometry.Spatial.Classes.CoordinateSystem3D,DiGi.Geometry.Spatial.Classes.Plane,System.Collections.Generic.IEnumerable_DiGi.GLTF.Classes.View3DObject_).documentCoordinateSystem'></a>
+
+`documentCoordinateSystem` [DiGi\.Geometry\.Spatial\.Classes\.CoordinateSystem3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.classes.coordinatesystem3d 'DiGi\.Geometry\.Spatial\.Classes\.CoordinateSystem3D')
+
+The document [DiGi\.Geometry\.Spatial\.Classes\.CoordinateSystem3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.classes.coordinatesystem3d 'DiGi\.Geometry\.Spatial\.Classes\.CoordinateSystem3D'); null is World XY at the origin\.
+
+<a name='DiGi.GLTF.Classes.View3D.View3D(string,DiGi.GLTF.Classes.GLTFCamera,DiGi.GLTF.Classes.View3DLighting,DiGi.GLTF.Classes.View3DSettings,DiGi.Geometry.Spatial.Classes.CoordinateSystem3D,DiGi.Geometry.Spatial.Classes.Plane,System.Collections.Generic.IEnumerable_DiGi.GLTF.Classes.View3DObject_).workPlane'></a>
+
+`workPlane` [DiGi\.Geometry\.Spatial\.Classes\.Plane](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.classes.plane 'DiGi\.Geometry\.Spatial\.Classes\.Plane')
+
+The active work [DiGi\.Geometry\.Spatial\.Classes\.Plane](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.classes.plane 'DiGi\.Geometry\.Spatial\.Classes\.Plane'); null is the XY plane of the document coordinate system\.
+
+<a name='DiGi.GLTF.Classes.View3D.View3D(string,DiGi.GLTF.Classes.GLTFCamera,DiGi.GLTF.Classes.View3DLighting,DiGi.GLTF.Classes.View3DSettings,DiGi.Geometry.Spatial.Classes.CoordinateSystem3D,DiGi.Geometry.Spatial.Classes.Plane,System.Collections.Generic.IEnumerable_DiGi.GLTF.Classes.View3DObject_).objects'></a>
+
+`objects` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[View3DObject](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.View3DObject 'DiGi\.GLTF\.Classes\.View3DObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The [View3DObject](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.View3DObject 'DiGi\.GLTF\.Classes\.View3DObject') instances of the view; null entries are skipped\. This value can be null\.
+
+<a name='DiGi.GLTF.Classes.View3D.View3D(System.Text.Json.Nodes.JsonObject)'></a>
+
+## View3D\(JsonObject\) Constructor
+
+Initializes a new instance of the [View3D](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.View3D 'DiGi\.GLTF\.Classes\.View3D') class using the specified [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')\.
+
+```csharp
+public View3D(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.GLTF.Classes.View3D.View3D(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject') containing the data to initialize the view\. This value can be null\.
+### Properties
+
+<a name='DiGi.GLTF.Classes.View3D.Camera'></a>
+
+## View3D\.Camera Property
+
+Gets a copy of the [GLTFCamera](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFCamera 'DiGi\.GLTF\.Classes\.GLTFCamera') of the view; null frames the whole scene on load\.
+
+```csharp
+public DiGi.GLTF.Classes.GLTFCamera? Camera { get; }
+```
+
+#### Property Value
+[GLTFCamera](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFCamera 'DiGi\.GLTF\.Classes\.GLTFCamera')
+
+<a name='DiGi.GLTF.Classes.View3D.DocumentCoordinateSystem'></a>
+
+## View3D\.DocumentCoordinateSystem Property
+
+Gets a copy of the document [DiGi\.Geometry\.Spatial\.Classes\.CoordinateSystem3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.classes.coordinatesystem3d 'DiGi\.Geometry\.Spatial\.Classes\.CoordinateSystem3D'); null is World XY at the origin\.
+
+```csharp
+public DiGi.Geometry.Spatial.Classes.CoordinateSystem3D? DocumentCoordinateSystem { get; }
+```
+
+#### Property Value
+[DiGi\.Geometry\.Spatial\.Classes\.CoordinateSystem3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.classes.coordinatesystem3d 'DiGi\.Geometry\.Spatial\.Classes\.CoordinateSystem3D')
+
+<a name='DiGi.GLTF.Classes.View3D.Lighting'></a>
+
+## View3D\.Lighting Property
+
+Gets a copy of the [View3DLighting](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.View3DLighting 'DiGi\.GLTF\.Classes\.View3DLighting') of the view; null uses the viewer defaults\.
+
+```csharp
+public DiGi.GLTF.Classes.View3DLighting? Lighting { get; }
+```
+
+#### Property Value
+[View3DLighting](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.View3DLighting 'DiGi\.GLTF\.Classes\.View3DLighting')
+
+<a name='DiGi.GLTF.Classes.View3D.Name'></a>
+
+## View3D\.Name Property
+
+Gets the display name of the view\.
+
+```csharp
+public string? Name { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.GLTF.Classes.View3D.Objects'></a>
+
+## View3D\.Objects Property
+
+Gets copies of the [View3DObject](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.View3DObject 'DiGi\.GLTF\.Classes\.View3DObject') instances of the view\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.GLTF.Classes.View3DObject>? Objects { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[View3DObject](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.View3DObject 'DiGi\.GLTF\.Classes\.View3DObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.GLTF.Classes.View3D.Settings'></a>
+
+## View3D\.Settings Property
+
+Gets a copy of the [View3DSettings](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.View3DSettings 'DiGi\.GLTF\.Classes\.View3DSettings') of the view; null uses the viewer defaults\.
+
+```csharp
+public DiGi.GLTF.Classes.View3DSettings? Settings { get; }
+```
+
+#### Property Value
+[View3DSettings](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.View3DSettings 'DiGi\.GLTF\.Classes\.View3DSettings')
+
+<a name='DiGi.GLTF.Classes.View3D.WorkPlane'></a>
+
+## View3D\.WorkPlane Property
+
+Gets a copy of the active work [DiGi\.Geometry\.Spatial\.Classes\.Plane](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.classes.plane 'DiGi\.Geometry\.Spatial\.Classes\.Plane'); null is the XY plane of the document coordinate system\.
+
+```csharp
+public DiGi.Geometry.Spatial.Classes.Plane? WorkPlane { get; }
+```
+
+#### Property Value
+[DiGi\.Geometry\.Spatial\.Classes\.Plane](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.classes.plane 'DiGi\.Geometry\.Spatial\.Classes\.Plane')
+
+<a name='DiGi.GLTF.Classes.View3DLighting'></a>
+
+## View3DLighting Class
+
+Represents the lighting of a 3D view, holding the sun and the ambient light and mirroring the web viewer's `sunState`\.
+
+```csharp
+public class View3DLighting : DiGi.Core.Classes.SerializableObject, DiGi.GLTF.Interfaces.IGLTFSerializableObject, DiGi.GLTF.Interfaces.IGLTFObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → View3DLighting
+
+Implements [IGLTFSerializableObject](DiGi.GLTF.Interfaces.md#DiGi.GLTF.Interfaces.IGLTFSerializableObject 'DiGi\.GLTF\.Interfaces\.IGLTFSerializableObject'), [IGLTFObject](DiGi.GLTF.Interfaces.md#DiGi.GLTF.Interfaces.IGLTFObject 'DiGi\.GLTF\.Interfaces\.IGLTFObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.GLTF.Classes.View3DLighting.View3DLighting(DiGi.GLTF.Classes.View3DLighting)'></a>
+
+## View3DLighting\(View3DLighting\) Constructor
+
+Initializes a new instance of the [View3DLighting](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.View3DLighting 'DiGi\.GLTF\.Classes\.View3DLighting') class by copying an existing [View3DLighting](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.View3DLighting 'DiGi\.GLTF\.Classes\.View3DLighting') instance\.
+
+```csharp
+public View3DLighting(DiGi.GLTF.Classes.View3DLighting? view3DLighting);
+```
+#### Parameters
+
+<a name='DiGi.GLTF.Classes.View3DLighting.View3DLighting(DiGi.GLTF.Classes.View3DLighting).view3DLighting'></a>
+
+`view3DLighting` [View3DLighting](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.View3DLighting 'DiGi\.GLTF\.Classes\.View3DLighting')
+
+The [View3DLighting](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.View3DLighting 'DiGi\.GLTF\.Classes\.View3DLighting') instance to copy from\. This value can be null\.
+
+<a name='DiGi.GLTF.Classes.View3DLighting.View3DLighting(double,double,double,double)'></a>
+
+## View3DLighting\(double, double, double, double\) Constructor
+
+Initializes a new instance of the [View3DLighting](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.View3DLighting 'DiGi\.GLTF\.Classes\.View3DLighting') class\.
+
+```csharp
+public View3DLighting(double azimuth, double altitude, double intensity, double ambientIntensity);
+```
+#### Parameters
+
+<a name='DiGi.GLTF.Classes.View3DLighting.View3DLighting(double,double,double,double).azimuth'></a>
+
+`azimuth` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The sun azimuth in degrees, measured clockwise from north\.
+
+<a name='DiGi.GLTF.Classes.View3DLighting.View3DLighting(double,double,double,double).altitude'></a>
+
+`altitude` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The sun altitude above the horizon in degrees\.
+
+<a name='DiGi.GLTF.Classes.View3DLighting.View3DLighting(double,double,double,double).intensity'></a>
+
+`intensity` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The intensity of the directional sun light\.
+
+<a name='DiGi.GLTF.Classes.View3DLighting.View3DLighting(double,double,double,double).ambientIntensity'></a>
+
+`ambientIntensity` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The intensity of the ambient light\.
+
+<a name='DiGi.GLTF.Classes.View3DLighting.View3DLighting(System.Text.Json.Nodes.JsonObject)'></a>
+
+## View3DLighting\(JsonObject\) Constructor
+
+Initializes a new instance of the [View3DLighting](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.View3DLighting 'DiGi\.GLTF\.Classes\.View3DLighting') class using the specified [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')\.
+
+```csharp
+public View3DLighting(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.GLTF.Classes.View3DLighting.View3DLighting(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject') containing the data to initialize the lighting\. This value can be null\.
+### Properties
+
+<a name='DiGi.GLTF.Classes.View3DLighting.Altitude'></a>
+
+## View3DLighting\.Altitude Property
+
+Gets the sun altitude above the horizon in degrees\.
+
+```csharp
+public double Altitude { get; }
+```
+
+#### Property Value
+[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+<a name='DiGi.GLTF.Classes.View3DLighting.AmbientIntensity'></a>
+
+## View3DLighting\.AmbientIntensity Property
+
+Gets the intensity of the ambient light\.
+
+```csharp
+public double AmbientIntensity { get; }
+```
+
+#### Property Value
+[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+<a name='DiGi.GLTF.Classes.View3DLighting.Azimuth'></a>
+
+## View3DLighting\.Azimuth Property
+
+Gets the sun azimuth in degrees, measured clockwise from north\.
+
+```csharp
+public double Azimuth { get; }
+```
+
+#### Property Value
+[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+<a name='DiGi.GLTF.Classes.View3DLighting.Intensity'></a>
+
+## View3DLighting\.Intensity Property
+
+Gets the intensity of the directional sun light\.
+
+```csharp
+public double Intensity { get; }
+```
+
+#### Property Value
+[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+<a name='DiGi.GLTF.Classes.View3DObject'></a>
+
+## View3DObject Class
+
+Represents one object of a [View3D](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.View3D 'DiGi\.GLTF\.Classes\.View3D') document: a 3D geometry with its name, layer, appearance and Rhino\-style user text\.
+
+The object is the unit of selection, undo and agent references; its [DiGi\.Core\.Classes\.GuidObject\.Guid](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.guidobject.guid 'DiGi\.Core\.Classes\.GuidObject\.Guid') is the reference of the nodes drawn for it.
+
+```csharp
+public class View3DObject : DiGi.Core.Classes.GuidObject, DiGi.GLTF.Interfaces.IGLTFSerializableObject, DiGi.GLTF.Interfaces.IGLTFObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.UniqueObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.uniqueobject 'DiGi\.Core\.Classes\.UniqueObject') → [DiGi\.Core\.Classes\.GuidObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.guidobject 'DiGi\.Core\.Classes\.GuidObject') → View3DObject
+
+Implements [IGLTFSerializableObject](DiGi.GLTF.Interfaces.md#DiGi.GLTF.Interfaces.IGLTFSerializableObject 'DiGi\.GLTF\.Interfaces\.IGLTFSerializableObject'), [IGLTFObject](DiGi.GLTF.Interfaces.md#DiGi.GLTF.Interfaces.IGLTFObject 'DiGi\.GLTF\.Interfaces\.IGLTFObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.GLTF.Classes.View3DObject.View3DObject(DiGi.GLTF.Classes.View3DObject)'></a>
+
+## View3DObject\(View3DObject\) Constructor
+
+Initializes a new instance of the [View3DObject](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.View3DObject 'DiGi\.GLTF\.Classes\.View3DObject') class by copying an existing [View3DObject](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.View3DObject 'DiGi\.GLTF\.Classes\.View3DObject') instance, its [DiGi\.Core\.Classes\.GuidObject\.Guid](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.guidobject.guid 'DiGi\.Core\.Classes\.GuidObject\.Guid') included\.
+
+```csharp
+public View3DObject(DiGi.GLTF.Classes.View3DObject? view3DObject);
+```
+#### Parameters
+
+<a name='DiGi.GLTF.Classes.View3DObject.View3DObject(DiGi.GLTF.Classes.View3DObject).view3DObject'></a>
+
+`view3DObject` [View3DObject](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.View3DObject 'DiGi\.GLTF\.Classes\.View3DObject')
+
+The [View3DObject](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.View3DObject 'DiGi\.GLTF\.Classes\.View3DObject') instance to copy from\. This value can be null\.
+
+<a name='DiGi.GLTF.Classes.View3DObject.View3DObject(System.Guid,DiGi.Geometry.Spatial.Interfaces.IGeometry3D,string,string,DiGi.Geometry.Visual.Core.Interfaces.IAppearance,System.Collections.Generic.Dictionary_string,string_)'></a>
+
+## View3DObject\(Guid, IGeometry3D, string, string, IAppearance, Dictionary\<string,string\>\) Constructor
+
+Initializes a new instance of the [View3DObject](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.View3DObject 'DiGi\.GLTF\.Classes\.View3DObject') class\.
+
+```csharp
+public View3DObject(System.Guid guid, DiGi.Geometry.Spatial.Interfaces.IGeometry3D? geometry, string? name, string? layer, DiGi.Geometry.Visual.Core.Interfaces.IAppearance? appearance, System.Collections.Generic.Dictionary<string,string>? properties);
+```
+#### Parameters
+
+<a name='DiGi.GLTF.Classes.View3DObject.View3DObject(System.Guid,DiGi.Geometry.Spatial.Interfaces.IGeometry3D,string,string,DiGi.Geometry.Visual.Core.Interfaces.IAppearance,System.Collections.Generic.Dictionary_string,string_).guid'></a>
+
+`guid` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The unique identifier of the object\.
+
+<a name='DiGi.GLTF.Classes.View3DObject.View3DObject(System.Guid,DiGi.Geometry.Spatial.Interfaces.IGeometry3D,string,string,DiGi.Geometry.Visual.Core.Interfaces.IAppearance,System.Collections.Generic.Dictionary_string,string_).geometry'></a>
+
+`geometry` [DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.igeometry3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D')
+
+The [DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.igeometry3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D') of the object in world coordinates\. This value can be null\.
+
+<a name='DiGi.GLTF.Classes.View3DObject.View3DObject(System.Guid,DiGi.Geometry.Spatial.Interfaces.IGeometry3D,string,string,DiGi.Geometry.Visual.Core.Interfaces.IAppearance,System.Collections.Generic.Dictionary_string,string_).name'></a>
+
+`name` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The display name of the object\. This value can be null\.
+
+<a name='DiGi.GLTF.Classes.View3DObject.View3DObject(System.Guid,DiGi.Geometry.Spatial.Interfaces.IGeometry3D,string,string,DiGi.Geometry.Visual.Core.Interfaces.IAppearance,System.Collections.Generic.Dictionary_string,string_).layer'></a>
+
+`layer` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the layer the object belongs to\. This value can be null\.
+
+<a name='DiGi.GLTF.Classes.View3DObject.View3DObject(System.Guid,DiGi.Geometry.Spatial.Interfaces.IGeometry3D,string,string,DiGi.Geometry.Visual.Core.Interfaces.IAppearance,System.Collections.Generic.Dictionary_string,string_).appearance'></a>
+
+`appearance` [DiGi\.Geometry\.Visual\.Core\.Interfaces\.IAppearance](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.iappearance 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.IAppearance')
+
+The [DiGi\.Geometry\.Visual\.Core\.Interfaces\.IAppearance](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.iappearance 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.IAppearance') styling the object; null uses the default colours\.
+
+<a name='DiGi.GLTF.Classes.View3DObject.View3DObject(System.Guid,DiGi.Geometry.Spatial.Interfaces.IGeometry3D,string,string,DiGi.Geometry.Visual.Core.Interfaces.IAppearance,System.Collections.Generic.Dictionary_string,string_).properties'></a>
+
+`properties` [System\.Collections\.Generic\.Dictionary&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[,](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')
+
+The user text of the object as key\-value pairs\. This value can be null\.
+
+<a name='DiGi.GLTF.Classes.View3DObject.View3DObject(System.Text.Json.Nodes.JsonObject)'></a>
+
+## View3DObject\(JsonObject\) Constructor
+
+Initializes a new instance of the [View3DObject](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.View3DObject 'DiGi\.GLTF\.Classes\.View3DObject') class using the specified [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')\.
+
+```csharp
+public View3DObject(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.GLTF.Classes.View3DObject.View3DObject(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject') containing the data to initialize the object\. This value can be null\.
+### Properties
+
+<a name='DiGi.GLTF.Classes.View3DObject.Appearance'></a>
+
+## View3DObject\.Appearance Property
+
+Gets a copy of the [DiGi\.Geometry\.Visual\.Core\.Interfaces\.IAppearance](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.iappearance 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.IAppearance') styling the object; null when the default colours are used\.
+
+```csharp
+public DiGi.Geometry.Visual.Core.Interfaces.IAppearance? Appearance { get; }
+```
+
+#### Property Value
+[DiGi\.Geometry\.Visual\.Core\.Interfaces\.IAppearance](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.visual.core.interfaces.iappearance 'DiGi\.Geometry\.Visual\.Core\.Interfaces\.IAppearance')
+
+<a name='DiGi.GLTF.Classes.View3DObject.Geometry'></a>
+
+## View3DObject\.Geometry Property
+
+Gets a copy of the [DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.igeometry3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D') of the object in world coordinates\.
+
+```csharp
+public DiGi.Geometry.Spatial.Interfaces.IGeometry3D? Geometry { get; }
+```
+
+#### Property Value
+[DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.igeometry3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D')
+
+<a name='DiGi.GLTF.Classes.View3DObject.Layer'></a>
+
+## View3DObject\.Layer Property
+
+Gets the name of the layer the object belongs to\.
+
+```csharp
+public string? Layer { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.GLTF.Classes.View3DObject.Name'></a>
+
+## View3DObject\.Name Property
+
+Gets the display name of the object\.
+
+```csharp
+public string? Name { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.GLTF.Classes.View3DObject.Properties'></a>
+
+## View3DObject\.Properties Property
+
+Gets a copy of the user text of the object as key\-value pairs\.
+
+```csharp
+public System.Collections.Generic.Dictionary<string,string>? Properties { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.Dictionary&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[,](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')
+
+<a name='DiGi.GLTF.Classes.View3DObjectGLTFNodeConverter'></a>
+
+## View3DObjectGLTFNodeConverter Class
+
+Converts a [View3DObject](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.View3DObject 'DiGi\.GLTF\.Classes\.View3DObject') into [GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Classes\.GLTFNode') instances through [GLTFNodes\(this View3DObject, string, string, double\)](DiGi.GLTF.md#DiGi.GLTF.Create.GLTFNodes(thisDiGi.GLTF.Classes.View3DObject,string,string,double) 'DiGi\.GLTF\.Create\.GLTFNodes\(this DiGi\.GLTF\.Classes\.View3DObject, string, string, double\)'): the node reference is the object's [DiGi\.Core\.Classes\.GuidObject\.Guid](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.guidobject.guid 'DiGi\.Core\.Classes\.GuidObject\.Guid'), its appearance is honoured and a [DiGi\.Geometry\.Spatial\.Classes\.Plane](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.classes.plane 'DiGi\.Geometry\.Spatial\.Classes\.Plane') is drawn as its origin and three axes\.
+
+```csharp
+public class View3DObjectGLTFNodeConverter : DiGi.GLTF.Classes.GLTFNodeConverter<DiGi.GLTF.Classes.View3DObject>
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.GLTF\.Classes\.GLTFNodeConverter&lt;](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNodeConverter_TSerializableObject_ 'DiGi\.GLTF\.Classes\.GLTFNodeConverter\<TSerializableObject\>')[View3DObject](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.View3DObject 'DiGi\.GLTF\.Classes\.View3DObject')[&gt;](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNodeConverter_TSerializableObject_ 'DiGi\.GLTF\.Classes\.GLTFNodeConverter\<TSerializableObject\>') → View3DObjectGLTFNodeConverter
+### Methods
+
+<a name='DiGi.GLTF.Classes.View3DObjectGLTFNodeConverter.Convert(DiGi.GLTF.Classes.View3DObject,double)'></a>
+
+## View3DObjectGLTFNodeConverter\.Convert\(View3DObject, double\) Method
+
+Converts the specified [View3DObject](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.View3DObject 'DiGi\.GLTF\.Classes\.View3DObject') into [GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Classes\.GLTFNode') instances holding geometry in world coordinates\.
+
+```csharp
+public override System.Collections.Generic.List<DiGi.GLTF.Classes.GLTFNode>? Convert(DiGi.GLTF.Classes.View3DObject serializableObject, double tolerance);
+```
+#### Parameters
+
+<a name='DiGi.GLTF.Classes.View3DObjectGLTFNodeConverter.Convert(DiGi.GLTF.Classes.View3DObject,double).serializableObject'></a>
+
+`serializableObject` [View3DObject](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.View3DObject 'DiGi\.GLTF\.Classes\.View3DObject')
+
+The [View3DObject](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.View3DObject 'DiGi\.GLTF\.Classes\.View3DObject') to be converted\.
+
+<a name='DiGi.GLTF.Classes.View3DObjectGLTFNodeConverter.Convert(DiGi.GLTF.Classes.View3DObject,double).tolerance'></a>
+
+`tolerance` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The distance tolerance used during triangulation\.
+
+#### Returns
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Classes\.GLTFNode')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
+A list with one [GLTFNode](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.GLTFNode 'DiGi\.GLTF\.Classes\.GLTFNode'), or null if the object cannot be drawn\.
+
+<a name='DiGi.GLTF.Classes.View3DSettings'></a>
+
+## View3DSettings Class
+
+Represents the display and edit settings of a 3D view; the first eight members mirror the web viewer's `environmentState` and the last four are edit settings\.
+
+```csharp
+public class View3DSettings : DiGi.Core.Classes.SerializableObject, DiGi.GLTF.Interfaces.IGLTFSerializableObject, DiGi.GLTF.Interfaces.IGLTFObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → View3DSettings
+
+Implements [IGLTFSerializableObject](DiGi.GLTF.Interfaces.md#DiGi.GLTF.Interfaces.IGLTFSerializableObject 'DiGi\.GLTF\.Interfaces\.IGLTFSerializableObject'), [IGLTFObject](DiGi.GLTF.Interfaces.md#DiGi.GLTF.Interfaces.IGLTFObject 'DiGi\.GLTF\.Interfaces\.IGLTFObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.GLTF.Classes.View3DSettings.View3DSettings(bool,bool,bool,bool,bool,double,double,bool,bool,double,System.Collections.Generic.List_string_,bool)'></a>
+
+## View3DSettings\(bool, bool, bool, bool, bool, double, double, bool, bool, double, List\<string\>, bool\) Constructor
+
+Initializes a new instance of the [View3DSettings](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.View3DSettings 'DiGi\.GLTF\.Classes\.View3DSettings') class\.
+
+```csharp
+public View3DSettings(bool gizmoVisible, bool terrainVisible, bool groundVisible, bool terminalVisible, bool shadowsVisible, double fog, double viewRange, bool unlitColors, bool gridVisible, double gridSpacing, System.Collections.Generic.List<string>? snaps, bool ortho);
+```
+#### Parameters
+
+<a name='DiGi.GLTF.Classes.View3DSettings.View3DSettings(bool,bool,bool,bool,bool,double,double,bool,bool,double,System.Collections.Generic.List_string_,bool).gizmoVisible'></a>
+
+`gizmoVisible` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+A value indicating whether the gizmo is visible\.
+
+<a name='DiGi.GLTF.Classes.View3DSettings.View3DSettings(bool,bool,bool,bool,bool,double,double,bool,bool,double,System.Collections.Generic.List_string_,bool).terrainVisible'></a>
+
+`terrainVisible` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+A value indicating whether the terrain is visible\.
+
+<a name='DiGi.GLTF.Classes.View3DSettings.View3DSettings(bool,bool,bool,bool,bool,double,double,bool,bool,double,System.Collections.Generic.List_string_,bool).groundVisible'></a>
+
+`groundVisible` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+A value indicating whether the ground is visible\.
+
+<a name='DiGi.GLTF.Classes.View3DSettings.View3DSettings(bool,bool,bool,bool,bool,double,double,bool,bool,double,System.Collections.Generic.List_string_,bool).terminalVisible'></a>
+
+`terminalVisible` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+A value indicating whether the status terminal is visible\.
+
+<a name='DiGi.GLTF.Classes.View3DSettings.View3DSettings(bool,bool,bool,bool,bool,double,double,bool,bool,double,System.Collections.Generic.List_string_,bool).shadowsVisible'></a>
+
+`shadowsVisible` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+A value indicating whether shadows are visible\.
+
+<a name='DiGi.GLTF.Classes.View3DSettings.View3DSettings(bool,bool,bool,bool,bool,double,double,bool,bool,double,System.Collections.Generic.List_string_,bool).fog'></a>
+
+`fog` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The fog density where 0 is no fog\.
+
+<a name='DiGi.GLTF.Classes.View3DSettings.View3DSettings(bool,bool,bool,bool,bool,double,double,bool,bool,double,System.Collections.Generic.List_string_,bool).viewRange'></a>
+
+`viewRange` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The view range; [System\.Double\.NaN](https://learn.microsoft.com/en-us/dotnet/api/system.double.nan 'System\.Double\.NaN') keeps the range configured by the hosting page\.
+
+<a name='DiGi.GLTF.Classes.View3DSettings.View3DSettings(bool,bool,bool,bool,bool,double,double,bool,bool,double,System.Collections.Generic.List_string_,bool).unlitColors'></a>
+
+`unlitColors` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+A value indicating whether flat colours without shading are used\.
+
+<a name='DiGi.GLTF.Classes.View3DSettings.View3DSettings(bool,bool,bool,bool,bool,double,double,bool,bool,double,System.Collections.Generic.List_string_,bool).gridVisible'></a>
+
+`gridVisible` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+A value indicating whether the grid on the active work plane is visible\.
+
+<a name='DiGi.GLTF.Classes.View3DSettings.View3DSettings(bool,bool,bool,bool,bool,double,double,bool,bool,double,System.Collections.Generic.List_string_,bool).gridSpacing'></a>
+
+`gridSpacing` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The spacing of the work plane grid in metres\.
+
+<a name='DiGi.GLTF.Classes.View3DSettings.View3DSettings(bool,bool,bool,bool,bool,double,double,bool,bool,double,System.Collections.Generic.List_string_,bool).snaps'></a>
+
+`snaps` [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+The enabled object snaps such as End, Mid, Vertex and Grid; null enables none\.
+
+<a name='DiGi.GLTF.Classes.View3DSettings.View3DSettings(bool,bool,bool,bool,bool,double,double,bool,bool,double,System.Collections.Generic.List_string_,bool).ortho'></a>
+
+`ortho` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+A value indicating whether picked points are constrained to the work plane axes\.
+
+<a name='DiGi.GLTF.Classes.View3DSettings.View3DSettings(DiGi.GLTF.Classes.View3DSettings)'></a>
+
+## View3DSettings\(View3DSettings\) Constructor
+
+Initializes a new instance of the [View3DSettings](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.View3DSettings 'DiGi\.GLTF\.Classes\.View3DSettings') class by copying an existing [View3DSettings](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.View3DSettings 'DiGi\.GLTF\.Classes\.View3DSettings') instance\.
+
+```csharp
+public View3DSettings(DiGi.GLTF.Classes.View3DSettings? view3DSettings);
+```
+#### Parameters
+
+<a name='DiGi.GLTF.Classes.View3DSettings.View3DSettings(DiGi.GLTF.Classes.View3DSettings).view3DSettings'></a>
+
+`view3DSettings` [View3DSettings](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.View3DSettings 'DiGi\.GLTF\.Classes\.View3DSettings')
+
+The [View3DSettings](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.View3DSettings 'DiGi\.GLTF\.Classes\.View3DSettings') instance to copy from\. This value can be null\.
+
+<a name='DiGi.GLTF.Classes.View3DSettings.View3DSettings(System.Text.Json.Nodes.JsonObject)'></a>
+
+## View3DSettings\(JsonObject\) Constructor
+
+Initializes a new instance of the [View3DSettings](DiGi.GLTF.Classes.md#DiGi.GLTF.Classes.View3DSettings 'DiGi\.GLTF\.Classes\.View3DSettings') class using the specified [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')\.
+
+```csharp
+public View3DSettings(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.GLTF.Classes.View3DSettings.View3DSettings(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject') containing the data to initialize the settings\. This value can be null\.
+### Properties
+
+<a name='DiGi.GLTF.Classes.View3DSettings.Fog'></a>
+
+## View3DSettings\.Fog Property
+
+Gets the fog density where 0 is no fog\.
+
+```csharp
+public double Fog { get; }
+```
+
+#### Property Value
+[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+<a name='DiGi.GLTF.Classes.View3DSettings.GizmoVisible'></a>
+
+## View3DSettings\.GizmoVisible Property
+
+Gets a value indicating whether the gizmo is visible\.
+
+```csharp
+public bool GizmoVisible { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.GLTF.Classes.View3DSettings.GridSpacing'></a>
+
+## View3DSettings\.GridSpacing Property
+
+Gets the spacing of the work plane grid in metres\.
+
+```csharp
+public double GridSpacing { get; }
+```
+
+#### Property Value
+[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+<a name='DiGi.GLTF.Classes.View3DSettings.GridVisible'></a>
+
+## View3DSettings\.GridVisible Property
+
+Gets a value indicating whether the grid on the active work plane is visible\.
+
+```csharp
+public bool GridVisible { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.GLTF.Classes.View3DSettings.GroundVisible'></a>
+
+## View3DSettings\.GroundVisible Property
+
+Gets a value indicating whether the ground is visible\.
+
+```csharp
+public bool GroundVisible { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.GLTF.Classes.View3DSettings.Ortho'></a>
+
+## View3DSettings\.Ortho Property
+
+Gets a value indicating whether picked points are constrained to the work plane axes\.
+
+```csharp
+public bool Ortho { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.GLTF.Classes.View3DSettings.ShadowsVisible'></a>
+
+## View3DSettings\.ShadowsVisible Property
+
+Gets a value indicating whether shadows are visible\.
+
+```csharp
+public bool ShadowsVisible { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.GLTF.Classes.View3DSettings.Snaps'></a>
+
+## View3DSettings\.Snaps Property
+
+Gets the enabled object snaps such as End, Mid, Vertex and Grid, or null if none are enabled\.
+
+```csharp
+public System.Collections.Generic.List<string>? Snaps { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.GLTF.Classes.View3DSettings.TerminalVisible'></a>
+
+## View3DSettings\.TerminalVisible Property
+
+Gets a value indicating whether the status terminal is visible\.
+
+```csharp
+public bool TerminalVisible { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.GLTF.Classes.View3DSettings.TerrainVisible'></a>
+
+## View3DSettings\.TerrainVisible Property
+
+Gets a value indicating whether the terrain is visible\.
+
+```csharp
+public bool TerrainVisible { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.GLTF.Classes.View3DSettings.UnlitColors'></a>
+
+## View3DSettings\.UnlitColors Property
+
+Gets a value indicating whether flat colours without shading are used\.
+
+```csharp
+public bool UnlitColors { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.GLTF.Classes.View3DSettings.ViewRange'></a>
+
+## View3DSettings\.ViewRange Property
+
+Gets the view range; [System\.Double\.NaN](https://learn.microsoft.com/en-us/dotnet/api/system.double.nan 'System\.Double\.NaN') keeps the range configured by the hosting page\.
+
+```csharp
+public double ViewRange { get; }
+```
+
+#### Property Value
+[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
