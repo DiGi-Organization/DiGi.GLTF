@@ -7,7 +7,7 @@
 
 ## Default Class
 
-Default values of the `View3D` document: the viewer lighting and settings it mirrors, the edit settings and the drawing of planes\.
+Default values of the `View3D` document: the viewer lighting and settings it mirrors, the edit settings, the drawing of planes and infinite lines, and the colours of geometry drawn with no appearance\.
 
 ```csharp
 public static class Default
@@ -55,6 +55,21 @@ public const double Azimuth = 144;
 #### Field Value
 [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
 
+<a name='DiGi.GLTF.Constants.Default.CurveColor'></a>
+
+## Default\.CurveColor Field
+
+The default colour of curves and points drawn with no appearance, an amber \#d9822b, in ARGB integer form\.
+
+Mid-luminance and saturated, so it reads on the viewer's dark ground plate (#44464c), the light [SurfaceColor](DiGi.GLTF.Constants.md#DiGi.GLTF.Constants.Default.SurfaceColor 'DiGi\.GLTF\.Constants\.Default\.SurfaceColor') and the #171a21 background, and stays distinct from the blue selection and hover tint.
+
+```csharp
+public const int CurveColor = -2522581;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
 <a name='DiGi.GLTF.Constants.Default.Fog'></a>
 
 ## Default\.Fog Field
@@ -89,6 +104,34 @@ The default intensity of the directional sun light; mirrors the viewer's `sunSta
 
 ```csharp
 public const double Intensity = 2.4;
+```
+
+#### Field Value
+[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+<a name='DiGi.GLTF.Constants.Default.Line3DLength'></a>
+
+## Default\.Line3DLength Field
+
+The length in metres of the segment drawn for an infinite [DiGi\.Geometry\.Spatial\.Classes\.Line3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.classes.line3d 'DiGi\.Geometry\.Spatial\.Classes\.Line3D'), centred on its origin along its direction\.
+
+Finite and short because the viewer frames the camera and sizes the ground plate from the scene bounds.
+
+```csharp
+public const double Line3DLength = 10;
+```
+
+#### Field Value
+[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+<a name='DiGi.GLTF.Constants.Default.Line3DOpacity'></a>
+
+## Default\.Line3DOpacity Field
+
+The opacity factor applied to a [DiGi\.Geometry\.Spatial\.Classes\.Line3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.classes.line3d 'DiGi\.Geometry\.Spatial\.Classes\.Line3D'), multiplied by the opacity of its appearance, so the drawn segment reads as a construction line rather than a bounded curve\.
+
+```csharp
+public const double Line3DOpacity = 0.6;
 ```
 
 #### Field Value
@@ -132,6 +175,19 @@ public const double PlaneOriginSize = 8;
 
 #### Field Value
 [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+<a name='DiGi.GLTF.Constants.Default.SurfaceColor'></a>
+
+## Default\.SurfaceColor Field
+
+The default colour of surfaces drawn with no appearance or colour, a light grey \#d2d2d7, in ARGB integer form\.
+
+```csharp
+public const int SurfaceColor = -2960681;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 <a name='DiGi.GLTF.Constants.Default.ViewRange'></a>
 
