@@ -1,7 +1,7 @@
 namespace DiGi.GLTF.Constants
 {
     /// <summary>
-    /// Default values of the <c>View3D</c> document: the viewer lighting and settings it mirrors, the edit settings and the drawing of planes.
+    /// Default values of the <c>View3D</c> document: the viewer lighting and settings it mirrors, the edit settings, the drawing of planes and infinite lines, and the colours of geometry drawn with no appearance.
     /// </summary>
     public static class Default
     {
@@ -54,5 +54,27 @@ namespace DiGi.GLTF.Constants
         /// The thickness in screen pixels of the axis segments drawn for a <see cref="Geometry.Spatial.Classes.Plane"/>.
         /// </summary>
         public const double PlaneAxisThickness = 2;
+
+        /// <summary>
+        /// The length in metres of the segment drawn for an infinite <see cref="Geometry.Spatial.Classes.Line3D"/>, centred on its origin along its direction.
+        /// <para>Finite and short because the viewer frames the camera and sizes the ground plate from the scene bounds.</para>
+        /// </summary>
+        public const double Line3DLength = 10;
+
+        /// <summary>
+        /// The opacity factor applied to a <see cref="Geometry.Spatial.Classes.Line3D"/>, multiplied by the opacity of its appearance, so the drawn segment reads as a construction line rather than a bounded curve.
+        /// </summary>
+        public const double Line3DOpacity = 0.6;
+
+        /// <summary>
+        /// The default colour of curves and points drawn with no appearance, an amber #d9822b, in ARGB integer form.
+        /// <para>Mid-luminance and saturated, so it reads on the viewer's dark ground plate (#44464c), the light <see cref="SurfaceColor"/> and the #171a21 background, and stays distinct from the blue selection and hover tint.</para>
+        /// </summary>
+        public const int CurveColor = unchecked((int)0xFFD9822B);
+
+        /// <summary>
+        /// The default colour of surfaces drawn with no appearance or colour, a light grey #d2d2d7, in ARGB integer form.
+        /// </summary>
+        public const int SurfaceColor = unchecked((int)0xFFD2D2D7);
     }
 }

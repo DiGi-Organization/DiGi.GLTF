@@ -26,7 +26,7 @@ namespace DiGi.GLTF
                 return null;
             }
 
-            Color color_Temp = color ?? new Color(byte.MaxValue, 210, 210, 215);
+            Color color_Temp = color ?? new Color(Constants.Default.SurfaceColor);
 
             return new GLTFNode(name, reference, mesh3D, color_Temp, opacity, properties);
         }

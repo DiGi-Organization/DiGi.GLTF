@@ -11,7 +11,7 @@ namespace DiGi.GLTF
     {
         /// <summary>
         /// Converts a <see cref="Classes.View3DObject"/> to <see cref="Classes.GLTFNode"/> instances in WORLD coordinates, honouring its <see cref="IAppearance"/>.
-        /// <para>The geometry is drawn by <see cref="GLTFNode(IGeometry3D?, IAppearance?, string?, string?, string?, double)"/>; a <see cref="Plane"/> is drawn as one node holding a point at its origin and three segments along its X, Y and Z axes coloured red, green and blue, each <see cref="Constants.Default.PlaneAxisLength"/> long. The node is named after the geometry type.</para>
+        /// <para>The geometry is drawn by <see cref="GLTFNode(IGeometry3D?, IAppearance?, string?, string?, string?, double)"/>, an infinite <see cref="Line3D"/> as a segment <see cref="Constants.Default.Line3DLength"/> long; a <see cref="Plane"/> is drawn as one node holding a point at its origin and three segments along its X, Y and Z axes coloured red, green and blue, each <see cref="Constants.Default.PlaneAxisLength"/> long. The node is named after the geometry type.</para>
         /// </summary>
         /// <param name="view3DObject">The <see cref="Classes.View3DObject"/> to convert. This value can be null.</param>
         /// <param name="reference">The unique reference of the nodes; null uses the <see cref="GuidObject.Guid"/> of the object.</param>
@@ -54,7 +54,7 @@ namespace DiGi.GLTF
             double opacity = appearance?.Opacity ?? 1;
             double length = Constants.Default.PlaneAxisLength;
 
-            Color color_Origin = appearance?.Color ?? new Color(byte.MaxValue, 64, 64, 64);
+            Color color_Origin = appearance?.Color ?? new Color(Constants.Default.CurveColor);
             Color color_AxisX = new(byte.MaxValue, 220, 50, 47);
             Color color_AxisY = new(byte.MaxValue, 60, 170, 60);
             Color color_AxisZ = new(byte.MaxValue, 40, 100, 220);

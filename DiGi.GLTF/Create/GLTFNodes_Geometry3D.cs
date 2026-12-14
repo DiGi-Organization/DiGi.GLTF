@@ -8,7 +8,7 @@ namespace DiGi.GLTF
     {
         /// <summary>
         /// Converts 3D geometry to <see cref="Classes.GLTFNode"/> instances in WORLD coordinates with default colours.
-        /// <para>Surfaces are filled; curves, closed <see cref="IPolygonal3D"/> included, are drawn as outlines; points as points (see <see cref="GLTFNode(IGeometry3D?, Geometry.Visual.Core.Interfaces.IAppearance?, string?, string?, string?, double)"/>). Unlike <see cref="GLTFNode(IGeometry3D?, string?, string?, Core.Classes.Color?, double, string?, double)"/>, a closed polygon is not filled.</para>
+        /// <para>Surfaces are filled; curves, closed <see cref="IPolygonal3D"/> included, are drawn as outlines; an infinite <see cref="Geometry.Spatial.Classes.Line3D"/> as a segment <see cref="Constants.Default.Line3DLength"/> long, as in the <c>View3D</c> path; points as points (see <see cref="GLTFNode(IGeometry3D?, Geometry.Visual.Core.Interfaces.IAppearance?, string?, string?, string?, double)"/>). Unlike <see cref="GLTFNode(IGeometry3D?, string?, string?, Core.Classes.Color?, double, string?, double)"/>, a closed polygon is not filled.</para>
         /// </summary>
         /// <param name="geometry3D">The <see cref="IGeometry3D"/> to convert. This value can be null.</param>
         /// <param name="reference">The unique reference identifying the source object.</param>

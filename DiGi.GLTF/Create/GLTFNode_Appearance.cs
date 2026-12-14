@@ -11,7 +11,7 @@ namespace DiGi.GLTF
     {
         /// <summary>
         /// Creates one <see cref="Classes.GLTFNode"/> from 3D geometry styled by an optional <see cref="IAppearance"/>, in WORLD coordinates.
-        /// <para>Surfaces (<see cref="Mesh3D"/>, <see cref="Polyhedron"/>, <see cref="PolygonalFaceExtrusion"/>, <see cref="IPolygonalFace3D"/>) become the node surface, with edge line sets when the appearance asks for them: <see cref="IFaceAppearance"/> external and internal edges, <see cref="IMeshAppearance"/> boundary and auxiliary edges, <see cref="ISurfaceAppearance.CurveAppearance"/> face edges. Curves (<see cref="ISegmentable3D"/>, closed <see cref="IPolygonal3D"/> included) become an outline line set, plus a point set on their vertices when an <see cref="ICurveAppearance"/> has a point appearance. A <see cref="Point3D"/> becomes a point set. The thickness of an <see cref="IPointAppearance"/> is the line thickness or point size in screen pixels.</para>
+        /// <para>Surfaces (<see cref="Mesh3D"/>, <see cref="Polyhedron"/>, <see cref="PolygonalFaceExtrusion"/>, <see cref="IPolygonalFace3D"/>) become the node surface, with edge line sets when the appearance asks for them: <see cref="IFaceAppearance"/> external and internal edges, <see cref="IMeshAppearance"/> boundary and auxiliary edges, <see cref="ISurfaceAppearance.CurveAppearance"/> face edges. Curves (<see cref="ISegmentable3D"/>, closed <see cref="IPolygonal3D"/> included) become an outline line set, plus a point set on their vertices when an <see cref="ICurveAppearance"/> has a point appearance. An infinite <see cref="Line3D"/> becomes a line set of one segment centred on its origin along its direction, <see cref="Constants.Default.Line3DLength"/> long, its opacity multiplied by <see cref="Constants.Default.Line3DOpacity"/>. A <see cref="Point3D"/> becomes a point set. With no appearance, surfaces use <see cref="Constants.Default.SurfaceColor"/> and curves and points <see cref="Constants.Default.CurveColor"/>. The thickness of an <see cref="IPointAppearance"/> is the line thickness or point size in screen pixels.</para>
         /// </summary>
         /// <param name="geometry3D">The <see cref="IGeometry3D"/> in world coordinates. This value can be null.</param>
         /// <param name="appearance">The <see cref="IAppearance"/> styling the geometry. If this value is null, default colours are used.</param>
@@ -27,8 +27,8 @@ namespace DiGi.GLTF
                 return null;
             }
 
-            Color color_Surface = new(byte.MaxValue, 210, 210, 215);
-            Color color_Curve = new(byte.MaxValue, 64, 64, 64);
+            Color color_Surface = new(Constants.Default.SurfaceColor);
+            Color color_Curve = new(Constants.Default.CurveColor);
 
             double opacity = appearance?.Opacity ?? 1;
             double thickness = appearance is IPointAppearance pointAppearance ? pointAppearance.Thickness : double.NaN;
@@ -97,6 +97,35 @@ namespace DiGi.GLTF
                 }
 
                 return GLTFNode(null, [gLTFLineSet], [gLTFPointSet], name, reference, color, opacity, properties);
+            }
+
+            if (geometry3D is Line3D line3D)
+            {
+                Point3D? origin = line3D.Origin;
+                Vector3D? direction = line3D.Direction;
+                if (origin is null || direction is null || double.IsNaN(direction.Length) || direction.Length <= 0)
+                {
+                    return null;
+                }
+
+                Vector3D? vector3D = direction.Unit * (Constants.Default.Line3DLength / 2);
+                Point3D? point3D_Start = origin - vector3D;
+                Point3D? point3D_End = origin + vector3D;
+                if (point3D_Start is null || point3D_End is null)
+                {
+                    return null;
+                }
+
+                Color color = appearance?.Color ?? color_Curve;
+                double opacity_Line3D = opacity * Constants.Default.Line3DOpacity;
+
+                GLTFLineSet? gLTFLineSet = GLTFLineSet([new Segment3D(point3D_Start, point3D_End)], color, opacity_Line3D, thickness);
+                if (gLTFLineSet is null)
+                {
+                    return null;
+                }
+
+                return GLTFNode(null, [gLTFLineSet], null, name, reference, color, opacity_Line3D, properties);
             }
 
             if (geometry3D is Point3D point3D)
