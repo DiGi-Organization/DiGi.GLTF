@@ -189,7 +189,7 @@ public const string Line3D = "Line3D";
 
 ## Geometry3DType\.Plane Field
 
-A [DiGi\.Geometry\.Spatial\.Classes\.Plane](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.classes.plane 'DiGi\.Geometry\.Spatial\.Classes\.Plane') from a planar object, three points, an origin point and a normal vector, or a plane moved to an origin point\.
+A [DiGi\.Geometry\.Spatial\.Classes\.Plane](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.classes.plane 'DiGi\.Geometry\.Spatial\.Classes\.Plane') from a planar object, three points \(origin, point on X, point on the positive Y side\), an origin point and a normal vector, or a plane moved to an origin point\.
 
 ```csharp
 public const string Plane = "Plane";

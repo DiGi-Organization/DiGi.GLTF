@@ -9,7 +9,7 @@ namespace DiGi.GLTF
     {
         /// <summary>
         /// Creates the 3D geometry of one Create tool of the 3D view; the single factory behind every Create tool.
-        /// <para>The inputs each type reads are listed on the constants of <see cref="Constants.Geometry3DType"/>: <see cref="Constants.Geometry3DType.Point3D"/> one point; <see cref="Constants.Geometry3DType.Segment3D"/> two points; <see cref="Constants.Geometry3DType.Segment3DFromMidpoint"/> the midpoint and the end point; <see cref="Constants.Geometry3DType.Line3D"/> an origin point and <paramref name="vector3D"/>, or two points; <see cref="Constants.Geometry3DType.Polyline3D"/> at least two points; <see cref="Constants.Geometry3DType.Polygon3D"/> at least three coplanar, non-collinear points; <see cref="Constants.Geometry3DType.Rectangle3D"/> and <see cref="Constants.Geometry3DType.PolygonalFace3DRectangle"/> <paramref name="plane"/> and two opposite corners (projected onto the plane); <see cref="Constants.Geometry3DType.Triangle3D"/> three non-collinear points; <see cref="Constants.Geometry3DType.Plane"/> the first of: a planar <paramref name="source"/>, three non-collinear points, one point and <paramref name="vector3D"/> as the normal, <paramref name="plane"/> moved to the first point when one is given; <see cref="Constants.Geometry3DType.PolygonalFace3D"/> a closed planar <paramref name="source"/>, or at least three points (projected onto <paramref name="plane"/> when it is given, otherwise coplanar); <see cref="Constants.Geometry3DType.PolygonalFaceExtrusion"/> a polygonal face or closed planar polygon <paramref name="source"/> and <paramref name="vector3D"/>; <see cref="Constants.Geometry3DType.Box"/> <paramref name="plane"/>, two opposite corners and the component of <paramref name="vector3D"/> along the plane normal as the height.</para>
+        /// <para>The inputs each type reads are listed on the constants of <see cref="Constants.Geometry3DType"/>: <see cref="Constants.Geometry3DType.Point3D"/> one point; <see cref="Constants.Geometry3DType.Segment3D"/> two points; <see cref="Constants.Geometry3DType.Segment3DFromMidpoint"/> the midpoint and the end point; <see cref="Constants.Geometry3DType.Line3D"/> an origin point and <paramref name="vector3D"/>, or two points; <see cref="Constants.Geometry3DType.Polyline3D"/> at least two points; <see cref="Constants.Geometry3DType.Polygon3D"/> at least three coplanar, non-collinear points; <see cref="Constants.Geometry3DType.Rectangle3D"/> and <see cref="Constants.Geometry3DType.PolygonalFace3DRectangle"/> <paramref name="plane"/> and two opposite corners (projected onto the plane); <see cref="Constants.Geometry3DType.Triangle3D"/> three non-collinear points; <see cref="Constants.Geometry3DType.Plane"/> the first of: a planar <paramref name="source"/>, three non-collinear points (the origin, a point on the X axis and a point on the positive Y side), one point and <paramref name="vector3D"/> as the normal, <paramref name="plane"/> moved to the first point when one is given; <see cref="Constants.Geometry3DType.PolygonalFace3D"/> a closed planar <paramref name="source"/>, or at least three points (projected onto <paramref name="plane"/> when it is given, otherwise coplanar); <see cref="Constants.Geometry3DType.PolygonalFaceExtrusion"/> a polygonal face or closed planar polygon <paramref name="source"/> and <paramref name="vector3D"/>; <see cref="Constants.Geometry3DType.Box"/> <paramref name="plane"/>, two opposite corners and the component of <paramref name="vector3D"/> along the plane normal as the height.</para>
         /// </summary>
         /// <param name="type">The type to create, one of the <see cref="Constants.Geometry3DType"/> names (case-sensitive).</param>
         /// <param name="point3Ds">The picked points in world coordinates; null entries are skipped. This value can be null.</param>
@@ -162,7 +162,20 @@ namespace DiGi.GLTF
                             return null;
                         }
 
-                        return Geometry.Spatial.Create.Plane(point3Ds_Temp[0], point3Ds_Temp[1], point3Ds_Temp[2]);
+                        Vector3D? axisX = (point3Ds_Temp[1] - point3Ds_Temp[0])?.Unit;
+                        Vector3D? vector3D_InPlane = point3Ds_Temp[2] - point3Ds_Temp[0];
+                        if (axisX is null || vector3D_InPlane is null)
+                        {
+                            return null;
+                        }
+
+                        Vector3D? axisY = vector3D_InPlane - (axisX * vector3D_InPlane.DotProduct(axisX));
+                        if (axisY is null || axisY.Length <= tolerance)
+                        {
+                            return null;
+                        }
+
+                        return new Plane(point3Ds_Temp[0], axisX, axisY);
                     }
 
                     if (point3Ds_Temp.Count >= 1 && vectorValid)

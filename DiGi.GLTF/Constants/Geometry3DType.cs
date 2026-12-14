@@ -46,7 +46,7 @@ namespace DiGi.GLTF.Constants
         public const string Triangle3D = "Triangle3D";
 
         /// <summary>
-        /// A <see cref="Geometry.Spatial.Classes.Plane"/> from a planar object, three points, an origin point and a normal vector, or a plane moved to an origin point.
+        /// A <see cref="Geometry.Spatial.Classes.Plane"/> from a planar object, three points (origin, point on X, point on the positive Y side), an origin point and a normal vector, or a plane moved to an origin point.
         /// </summary>
         public const string Plane = "Plane";
 
